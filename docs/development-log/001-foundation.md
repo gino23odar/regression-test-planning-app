@@ -1,19 +1,15 @@
 # PR 01 – Foundation
 
-Status: in progress.
+Merged 7 December 2026: [PR #11](https://github.com/gino23odar/regression-test-planning-app/pull/11).
 
-## Implementation scope
+The first increment establishes a local Axum server, configuration, Askama templates, embedded CSS, a liveness endpoint and SQLite initialisation. Database initialisation runs on a blocking task; foreign keys are enabled per connection. The conception feedback was incorporated into the project plan, quality requirements, glossary, technology rationale and test catalogue.
 
-The foundation source contains a local Axum server, environment-based configuration, an Askama landing page, embedded CSS, a liveness endpoint and SQLite startup initialization. Database initialization uses a blocking task outside the async executor. The connection helper enables foreign key enforcement for each connection.
+## Local verification
 
-The initial documentation revision incorporates the conception feedback received on 6 December. The functional scope is unchanged; the quality targets, dated plan, glossary, technology rationale and test catalogue have been refined.
+Ubuntu 24.04.3 LTS, Rust and Cargo 1.100.1. All nine automated tests passed. Formatting and Clippy passed; the release build completed in 34.26 seconds. The landing page was verified in the browser and SQLite initialisation succeeded. The first startup attempt encountered an occupied port; the subsequent attempt started successfully on 127.0.0.1:8080.
 
-## Verification status
+The merged PR records the repository history and CI checks. These local results do not establish hosted security, portability or end-to-end performance.
 
-The development environment is Ubuntu 24.04.3 LTS with Rust and Cargo 1.100.1. A separate Cargo smoke project compiled and ran successfully, and its formatting and lint checks completed. This confirms toolchain availability, not TestPilot correctness.
+## Remaining scope
 
-Nine foundation tests are present in the source. TestPilot-specific compilation, automated tests, HTTP and database smoke checks, CI and PR review have not yet been verified.
-
-## Remaining work
-
-The foundation does not contain business tables, CRUD operations or analysis algorithms. The next increment introduces requirements management and the first schema migration. Hosted access protection and container deployment remain outside the foundation scope.
+Business tables and CRUD operations begin in PR 02. Relationships, analysis, hosted access protection and deployment are later increments.
