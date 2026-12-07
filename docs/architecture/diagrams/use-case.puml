@@ -1,0 +1,24 @@
+@startuml
+left to right direction
+actor "QA engineer / developer" as QA
+actor "Test lead / tutor" as Lead
+rectangle TestPilot {
+  usecase "Manage requirements" as R
+  usecase "Manage test cases and status" as T
+  usecase "Link tests and requirements" as L
+  usecase "Define requirement dependencies" as D
+  usecase "Review coverage" as C
+  usecase "Analyse requirement changes" as A
+  usecase "Generate and export regression plan" as P
+}
+QA -- R
+QA -- T
+QA -- L
+QA -- D
+QA -- C
+QA -- A
+QA -- P
+Lead -- C
+Lead -- A
+Lead -- P
+@enduml

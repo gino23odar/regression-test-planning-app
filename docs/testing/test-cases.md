@@ -1,0 +1,54 @@
+# Test catalogue
+
+Expected results are specifications, not observed outcomes. FND-001–009 have corresponding foundation test source; execution is pending. Functional and quality cases are planned.
+
+| ID | Input / action | Expected result | Implementation |
+|---|---|---|---|
+| FND-001 | Parse 127.0.0.1:8080 and data/example.db | Parsed port and path match | src/config.rs: accepts_valid_settings |
+| FND-002 | Parse invalid address | Error returned | src/config.rs: rejects_invalid_address |
+| FND-003 | Blank path or :memory: | Error returned | src/config.rs: rejects_empty_or_in_memory_database |
+| FND-004 | GET / | 200 HTML, TestPilot and foundation notice | tests/foundation.rs: home_renders_html |
+| FND-005 | GET /health | 200 and ok | tests/foundation.rs: health_reports_liveness |
+| FND-006 | GET /static/css/styles.css | 200, CSS content type | tests/foundation.rs: stylesheet_is_served_as_css |
+| FND-007 | GET /missing | 404 | tests/foundation.rs: unknown_route_returns_404 |
+| FND-008 | Initialize nested temp file twice, reconnect | File exists; foreign_keys = 1 | tests/foundation.rs: database_initialization_is_repeatable_and_enables_foreign_keys |
+| FND-009 | Initialize using directory as file | Error returned | tests/foundation.rs: database_initialization_rejects_directory_as_file |
+
+## Functional acceptance catalogue (planned)
+
+| ID | Requirement | Input / action | Expected result |
+|---|---|---|---|
+| TC-001 | FR-01 | Create R1 with title, description, criticality 3; edit title; reopen DB | New title persisted |
+| TC-002 | FR-01 | Insert R1 twice | Duplicate rejected; original unchanged |
+| TC-003 | FR-01 | Set criticality 4 or omit mandatory title | Rejected; no invalid record |
+| TC-004 | FR-02 | Create T1 with steps/expected result; change not run to fail; reopen DB | Fail persisted; invalid statuses and duplicate ID rejected; edit/delete work |
+| TC-005 | FR-03 | Link T1 to R1 and R2, then unlink R2 | Both views agree; only R1 remains linked |
+| TC-006 | FR-03 | Link T1 to R1 twice | Duplicate rejected |
+| TC-007 | FR-04 | A depends on A; then A depends on B and B depends on A | Self-link rejected; two-node cycle permitted; duplicate rejected |
+| TC-008 | FR-01,03,04 | Delete a requirement with links and dependency edges; delete linked test | Related edges/links removed; unrelated records preserved |
+| TC-009 | FR-05 | Four requirements, three linked; one has two tests | 75% coverage; one gap |
+| TC-010 | FR-05 | Zero requirements; then four with none linked; then all linked | N/A, 0%, 100% respectively |
+| TC-011 | FR-06 | B depends on A; C depends on B; D disconnected; change A | A,B,C returned, path A→B→C; D excluded |
+| TC-012 | FR-06 | A↔B cycle; change A | A and B exactly once; terminates |
+| TC-013 | FR-06 | B and C depend on A, D depends on B and C; E isolated; change A and E | A,B,C,D,E once; stable explanatory path |
+| TC-014 | FR-07 | T1 linked to impacted R1 and R2 | T1 appears once with both affected IDs |
+| TC-015 | FR-07 | T1 linked to criticalities 1 and 3; T2 linked to 2 | T1 first even if T2 failed; maximum 3 used |
+| TC-016 | FR-07 | Equal criticality tests with all four outcomes; two failed IDs T01 and T02 | Fail (T01 then T02), blocked, not run, pass |
+| TC-017 | FR-07 | Impacted R3 has no tests; unrelated R4 linked to T4 | R3 listed as gap; T4 excluded |
+| TC-018 | FR-07 | Export displayed plan containing comma/quote title and gap | Parsed CSV matches rows, ordering, reasons and gaps; safe spreadsheet text handling |
+| TC-019 | FR-08 | Seed fictional payment workspace; repeat start after edit | Expected fixtures and gaps exist; restart does not overwrite edits |
+
+## Quality cases (planned)
+
+| ID | Requirement | Procedure | Expected result |
+|---|---|---|---|
+| TC-020 | NFR-01 | Time first-time representative user selecting changes, reviewing plan, exporting; inspect control names | ≤120 s without guidance; accessible names present |
+| TC-021 | NFR-02 | 100 requirements, 300 edges, 200 tests; 30 measured HTTP impact requests; document host | Nearest-rank p95 (29th sorted duration) ≤2 s |
+| TC-022 | NFR-03 | Store fixture; compare records after three restarts | Identical data |
+| TC-023 | NFR-03 | Reject invalid writes and force failure in multi-record operation | No partial changes |
+| TC-024 | NFR-04 | Request each protected hosted route without valid access | Access denied; no mutation |
+| TC-025 | NFR-04 | Check HTTPS/HTTP behaviour and scan version history for active secrets | Secure traffic and no active committed credentials found |
+| TC-026 | NFR-05 | Run full CI, Clippy and tests | All specified checks pass, no warnings |
+| TC-027 | NFR-05 | Inspect ranking dependencies; change ranking order in isolated verification if needed | No HTTP/persistence changes necessary |
+| TC-028 | NFR-06 | Fresh clone, documented container installation and startup | App usable, data persistent |
+| TC-029 | NFR-06 | Run core Playwright flow in Google Chrome and Firefox | All scenarios pass; versions recorded |
