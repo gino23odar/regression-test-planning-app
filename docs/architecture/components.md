@@ -1,14 +1,12 @@
 # Components and source code mapping
 
-The following mapping distinguishes foundation source files from components planned for later increments. Local verification of the foundation is pending.
-
 | Component | Responsibility | Current source / planned location |
 |---|---|---|
-| Browser / presentation | Render HTML/CSS, accept input and show analysis outputs. | [base](../../templates/base.html), [overview](../../templates/index.html), [styles](../../static/css/styles.css); forms and results planned |
-| Web layer | Handle HTTP routing, render templates, validate request shape and coordinate domain/persistence operations. | [router](../../src/web/mod.rs), [render error](../../src/error.rs); feature routes planned |
-| Domain logic | Represent requirements/tests; enforce business rules; calculate coverage, impact and ranking without HTTP or SQL. | Planned `src/domain/` (PR 02–07); not present in PR 01 |
-| Persistence | Open SQLite connections and retrieve/store records; enforce relational constraints and atomic writes. | [database helper](../../src/persistence/database.rs); business repositories and migrations planned |
-| SQLite file / volume | Persist four business tables and relationships between restarts. | Default `data/testpilot.db` (runtime, ignored); schema and persistent container volume planned |
-| Application entry / configuration | Read settings, initialize database off the async executor, start server and handle shutdown. | [main](../../src/main.rs), [config](../../src/config.rs) |
+| Browser / presentation | Render forms, lists and confirmation pages; accept input. | [base](../../templates/base.html), [overview](../../templates/index.html), [requirements](../../templates/requirements/), [styles](../../static/css/styles.css) |
+| Web layer | Route requests, validate input via the domain, coordinate storage and render responses. | [router](../../src/web/mod.rs), [requirements handlers](../../src/web/requirements.rs), [render error](../../src/error.rs) |
+| Domain logic | Represent requirements and validate business fields. Coverage, impact and ranking remain planned. | [requirement model](../../src/domain/requirement.rs) |
+| Persistence | Open connections, apply schema migrations and read/write requirements using parameterised SQL. | [database](../../src/persistence/database.rs), [requirements repository](../../src/persistence/requirements.rs), [migration](../../migrations/001_requirements.sql) |
+| SQLite file / volume | Persist the workspace. One of four business tables exists; container volume remains planned. | `data/testpilot.db` (runtime, ignored); [data model](data-model.md) |
+| Application entry / configuration | Read settings, migrate the database off the async executor, start the router with the database path and handle shutdown. | [main](../../src/main.rs), [config](../../src/config.rs) |
 
-The component diagram describes the target architecture; the table records the current source mapping.
+The component diagram describes the target architecture. The source mapping reflects the requirements-management increment. Request handlers run synchronous SQL on blocking tasks; domain types do not depend on Axum or rusqlite.

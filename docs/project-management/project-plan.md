@@ -27,7 +27,7 @@ The conception estimate was 6 hours for Phase 1, 20 hours for Phase 2 and 8 hour
 | PR 10 – Development baseline | 2026-12-08 | 2 h |
 | Phase 2 presentation and written summary | 2026-12-08 | 4 h |
 
-PR 01 is in progress. The remaining increments have not started. Actual completion dates are tracked through merged pull requests and subsequent plan revisions.
+PR 01 was merged on 7 December 2026 ([PR #11](https://github.com/gino23odar/regression-test-planning-app/pull/11)), one day after its planned completion. PR 02 is the next increment. Actual completion dates are tracked through merged pull requests and subsequent plan revisions.
 
 ## Finalisation
 

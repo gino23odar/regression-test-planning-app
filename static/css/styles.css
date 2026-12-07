@@ -23,3 +23,15 @@ h3 { font-size: 1.1rem; margin-top: 0; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; }
 .cards article { padding: 1.25rem; background: white; border: 1px solid #d3dde6; border-radius: 8px; }
 .footer { padding-block: 3rem; color: #526579; font-size: .9rem; }
+
+.button, button { display: inline-block; border: 0; border-radius: 5px; background: #245b85; color: white; padding: .6rem 1rem; font: inherit; text-decoration: none; cursor: pointer; }
+button.danger { background: #a22c36; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #f2c14e; outline-offset: 2px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { text-align: left; padding: .8rem; border-bottom: 1px solid #d3dde6; vertical-align: top; overflow-wrap: anywhere; }
+.editor { display: grid; gap: .6rem; max-width: 640px; }
+.editor label { font-weight: 650; }
+.editor input, .editor textarea { font: inherit; padding: .55rem; border: 1px solid #8498ab; border-radius: 4px; width: 100%; }
+.actions { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
+.form-error { border-left: 4px solid #a22c36; background: #fce8e9; padding: .8rem; }

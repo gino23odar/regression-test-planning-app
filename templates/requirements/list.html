@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Requirements | TestPilot{% endblock %}
+{% block content %}
+<section class="intro">
+    <h1>Requirements</h1>
+    <p>Manage the requirements and their business criticality.</p>
+    <a class="button" href="/requirements/new">New requirement</a>
+</section>
+{% if requirements.is_empty() %}
+<p class="notice">No requirements yet. Create a requirement to start the workspace.</p>
+{% else %}
+<div class="table-wrap"><table>
+    <thead><tr><th scope="col">Code</th><th scope="col">Title</th><th scope="col">Description</th><th scope="col">Criticality</th><th scope="col">Actions</th></tr></thead>
+    <tbody>
+    {% for requirement in requirements %}
+    <tr><td>{{ requirement.code }}</td><td>{{ requirement.title }}</td><td>{{ requirement.description }}</td><td>{{ requirement.criticality }}</td><td class="actions"><a href="/requirements/{{ requirement.id }}/edit">Edit {{ requirement.code }}</a> <a href="/requirements/{{ requirement.id }}/delete">Delete {{ requirement.code }}</a></td></tr>
+    {% endfor %}
+    </tbody>
+</table></div>
+{% endif %}
+{% endblock %}

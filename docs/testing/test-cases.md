@@ -1,20 +1,20 @@
 # Test catalogue
 
-Expected results are specifications, not observed outcomes. FND-001–009 have corresponding foundation test source; execution is pending. Functional and quality cases are planned.
+Expected results are specifications, not observed outcomes. FND-001–009 passed locally on 7 December 2026. The functional and quality cases below specify expected behaviour; results are recorded in the development logs.
 
 | ID | Input / action | Expected result | Implementation |
 |---|---|---|---|
 | FND-001 | Parse 127.0.0.1:8080 and data/example.db | Parsed port and path match | src/config.rs: accepts_valid_settings |
 | FND-002 | Parse invalid address | Error returned | src/config.rs: rejects_invalid_address |
 | FND-003 | Blank path or :memory: | Error returned | src/config.rs: rejects_empty_or_in_memory_database |
-| FND-004 | GET / | 200 HTML, TestPilot and foundation notice | tests/foundation.rs: home_renders_html |
+| FND-004 | GET / | 200 HTML, TestPilot and current workspace notice | tests/foundation.rs: home_renders_html |
 | FND-005 | GET /health | 200 and ok | tests/foundation.rs: health_reports_liveness |
 | FND-006 | GET /static/css/styles.css | 200, CSS content type | tests/foundation.rs: stylesheet_is_served_as_css |
 | FND-007 | GET /missing | 404 | tests/foundation.rs: unknown_route_returns_404 |
 | FND-008 | Initialize nested temp file twice, reconnect | File exists; foreign_keys = 1 | tests/foundation.rs: database_initialization_is_repeatable_and_enables_foreign_keys |
 | FND-009 | Initialize using directory as file | Error returned | tests/foundation.rs: database_initialization_rejects_directory_as_file |
 
-## Functional acceptance catalogue (planned)
+## Functional acceptance catalogue
 
 | ID | Requirement | Input / action | Expected result |
 |---|---|---|---|
@@ -52,3 +52,23 @@ Expected results are specifications, not observed outcomes. FND-001–009 have c
 | TC-027 | NFR-05 | Inspect ranking dependencies; change ranking order in isolated verification if needed | No HTTP/persistence changes necessary |
 | TC-028 | NFR-06 | Fresh clone, documented container installation and startup | App usable, data persistent |
 | TC-029 | NFR-06 | Run core Playwright flow in Google Chrome and Firefox | All scenarios pass; versions recorded |
+
+## PR 02 detailed cases
+
+| ID | Input / action | Expected result |
+|---|---|---|
+| REQ-001 | Parse ` R1 `, ` Authorise payment `, ` Validate card `, `3` | Trimmed fields; criticality 3 |
+| REQ-002 | Blank code, title or description | Validation error |
+| REQ-003 | Criticality 0, 4, nonnumeric or fractional | Validation error |
+| REQ-004 | Create R1, edit code/title/criticality, reopen file | Stable numeric key; edited fields persisted |
+| REQ-005 | Insert R1 twice; change R2 code to R1 | Both duplicate writes fail; existing records unchanged |
+| REQ-006 | Delete R1; query/update/delete missing ID | R1 absent; other records unchanged; missing operations reported |
+| REQ-007 | Initialise twice with data already stored | Schema version 1; data retained |
+| REQ-008 | Open an empty PR 01 SQLite file | Requirements table created without manual reset |
+| REQ-009 | GET list/new form, POST valid creation, GET edit, POST edit | Empty state; labelled form; redirects; updated data visible |
+| REQ-010 | POST duplicate or invalid fields | 409 or 422; readable feedback; original data unchanged |
+| REQ-011 | GET confirmation, then POST deletion | GET does not mutate; POST removes record; missing ID gives 404 |
+| REQ-012 | Store a title containing HTML markup | Markup escaped in rendered output |
+| REQ-013 | Direct SQL insert with criticality 4 | Database constraint rejects insert |
+
+REQ-001–003 cover domain validation; REQ-004–008 and REQ-013 cover persistence; REQ-009–012 cover the HTTP workflow. TC-008 remains open until relationships exist.

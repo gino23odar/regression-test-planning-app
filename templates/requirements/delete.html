@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Delete requirement | TestPilot{% endblock %}
+{% block content %}
+<section class="intro"><h1>Delete requirement</h1><p>Delete {{ requirement.code }} — {{ requirement.title }}?</p></section>
+<form method="post" action="/requirements/{{ requirement.id }}/delete" class="actions">
+    <button class="danger" type="submit">Confirm deletion</button><a href="/requirements">Cancel</a>
+</form>
+{% endblock %}
