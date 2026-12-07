@@ -6,12 +6,12 @@ async fn main() -> Result<(), BoxError> {
     let config = Config::from_env()?;
     let db_path = config.db_path.clone();
 
-    // rusqlite uses blocking I/O; do not block the async executor
+    // rusqlite uses blocking I/O; do not block the async executor.
     tokio::task::spawn_blocking(move || database::initialize(&db_path)).await??;
 
     let listener = tokio::net::TcpListener::bind(config.addr).await?;
     tracing::info!(address = %listener.local_addr()?, "TestPilot started");
-    axum::serve(listener, web::router())
+    axum::serve(listener, web::router(config.db_path))
         .with_graceful_shutdown(shutdown())
         .await?;
     Ok(())

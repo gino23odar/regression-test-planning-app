@@ -6,7 +6,7 @@ use testpilot::{persistence::database, web};
 use tower::ServiceExt;
 
 async fn get(path: &str) -> axum::response::Response {
-    web::router()
+    web::router(std::path::PathBuf::from("unused.db"))
         .oneshot(Request::builder().uri(path).body(Body::empty()).unwrap())
         .await
         .unwrap()
@@ -25,7 +25,7 @@ async fn home_renders_html() {
     let body = to_bytes(response.into_body(), 64 * 1024).await.unwrap();
     let html = std::str::from_utf8(&body).unwrap();
     assert!(html.contains("TestPilot"));
-    assert!(html.contains("Workspace features are not implemented yet"));
+    assert!(html.contains("Requirements management is available"));
 }
 
 #[tokio::test]

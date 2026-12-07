@@ -1,3 +1,7 @@
+mod requirements;
+
+use std::path::PathBuf;
+
 use askama::Template;
 use axum::{
     Router,
@@ -14,12 +18,19 @@ struct IndexTemplate {
     version: &'static str,
 }
 
-pub fn router() -> Router {
+#[derive(Clone)]
+pub struct AppState {
+    pub db_path: PathBuf,
+}
+
+pub fn router(db_path: PathBuf) -> Router {
     Router::new()
         .route("/", get(index))
         .route("/health", get(health))
         .route("/static/css/styles.css", get(styles))
+        .merge(requirements::routes())
         .fallback(not_found)
+        .with_state(AppState { db_path })
 }
 
 async fn index() -> Result<Html<String>, RenderError> {
@@ -29,7 +40,7 @@ async fn index() -> Result<Html<String>, RenderError> {
     page.render().map(Html).map_err(RenderError)
 }
 
-// Liveness only: this endpoint does not check database readiness after startup
+// Liveness only: this endpoint does not check database readiness after startup.
 async fn health() -> &'static str {
     "ok"
 }
