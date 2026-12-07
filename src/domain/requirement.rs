@@ -40,3 +40,36 @@ impl RequirementInput {
         })
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn trims_valid_fields() {
+        let input =
+            RequirementInput::parse(" R1 ", " Authorise payment ", " Validate card ", "3").unwrap();
+        assert_eq!(input.code, "R1");
+        assert_eq!(input.title, "Authorise payment");
+        assert_eq!(input.description, "Validate card");
+        assert_eq!(input.criticality, 3);
+    }
+
+    #[test]
+    fn rejects_blank_fields() {
+        for (code, title, description) in [
+            (" ", "Title", "Description"),
+            ("R1", " ", "Description"),
+            ("R1", "Title", " "),
+        ] {
+            assert!(RequirementInput::parse(code, title, description, "2").is_err());
+        }
+    }
+
+    #[test]
+    fn rejects_invalid_criticality() {
+        for value in ["0", "4", "high", "2.5", "", "-1"] {
+            assert!(RequirementInput::parse("R1", "Title", "Description", value).is_err());
+        }
+    }
+}
