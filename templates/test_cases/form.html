@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} | TestPilot{% endblock %}
+{% block content %}
+<section class="intro"><h1>{{ heading }}</h1></section>
+{% if !error.is_empty() %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+<form class="editor" method="post" action="{{ action }}">
+    <label for="code">Code</label><input id="code" name="code" value="{{ fields.code }}" required>
+    <label for="title">Title</label><input id="title" name="title" value="{{ fields.title }}" required>
+    <label for="steps">Test steps</label><textarea id="steps" name="steps" rows="5" required>{{ fields.steps }}</textarea>
+    <label for="expected_result">Expected result</label><textarea id="expected_result" name="expected_result" rows="3" required>{{ fields.expected_result }}</textarea>
+    <label for="status">Latest outcome</label>
+    <select id="status" name="status" required>
+        <option value="not run"{% if fields.status.as_str() == "not run" %} selected{% endif %}>Not run</option>
+        <option value="pass"{% if fields.status.as_str() == "pass" %} selected{% endif %}>Pass</option>
+        <option value="fail"{% if fields.status.as_str() == "fail" %} selected{% endif %}>Fail</option>
+        <option value="blocked"{% if fields.status.as_str() == "blocked" %} selected{% endif %}>Blocked</option>
+    </select>
+    <div class="actions"><button type="submit">Save test case</button> <a href="/test-cases">Cancel</a></div>
+</form>
+{% endblock %}
