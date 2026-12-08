@@ -4,7 +4,7 @@ A lightweight web application for tracing requirements to tests and planning reg
 
 ## Status
 
-The initial foundation contains a local HTTP server, server-rendered HTML and SQLite initialization. Requirements management, test case management and analysis are planned. The foundation is not intended for public deployment.
+Requirements and test cases can be created, edited, listed and deleted. Test cases store the latest manually recorded outcome. Relationship management, coverage and regression planning are not yet available. The application is intended for local development until hosted access protection is configured.
 
 ## Local development
 
@@ -14,7 +14,7 @@ Requirements: stable Rust with Cargo, rustfmt and Clippy, Git and a C compiler. 
 cargo run --locked
 ```
 
-Default address: http://127.0.0.1:8080/. The `/health` route reports process liveness. The server terminates on Ctrl+C.
+Default address: http://127.0.0.1:8080/. The workspace pages are `/requirements` and `/test-cases`. The `/health` route reports process liveness. The server terminates on Ctrl+C.
 
 | Environment variable | Default |
 |---|---|
@@ -41,3 +41,6 @@ Dependency versions are resolved in `Cargo.lock`.
 - [Architecture](docs/architecture/overview.md), [components](docs/architecture/components.md) and [technology selection](docs/architecture/technology-selection.md)
 - [Testing strategy](docs/testing/strategy.md) and [test catalogue](docs/testing/test-cases.md)
 - [Foundation specification](docs/specifications/001-foundation.md) and [development record](docs/development-log/001-foundation.md)
+
+- [Requirements specification](docs/specifications/002-requirements.md) and [test case specification](docs/specifications/003-test-cases.md)
+- [Data model](docs/architecture/data-model.md)

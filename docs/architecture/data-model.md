@@ -1,17 +1,23 @@
 # Data model
 
-## Schema version 1
+## Schema version 2
 
 | Table | Field | Type and constraints |
 |---|---|---|
-| requirements | id | INTEGER primary key, generated and never reused |
+| requirements | id | INTEGER primary key, autoincrement |
 | requirements | code | TEXT, unique, nonblank, case-sensitive |
 | requirements | title | TEXT, nonblank |
 | requirements | description | TEXT, nonblank |
 | requirements | criticality | INTEGER, 1–3 |
+| test_cases | id | INTEGER primary key, autoincrement |
+| test_cases | code | TEXT, unique, nonblank, case-sensitive |
+| test_cases | title | TEXT, nonblank |
+| test_cases | steps | TEXT, nonblank |
+| test_cases | expected_result | TEXT, nonblank |
+| test_cases | status | TEXT, one of not run, pass, fail or blocked; default not run |
 
-The internal key is used in URLs and future relationship tables. The visible code can change without changing the internal key. The domain trims input before saving; SQLite enforces uniqueness and valid criticality even if the repository is called outside the web layer.
+The internal keys are independent of editable visible codes. Uniqueness is scoped to each table. Domain validation trims text and the database enforces field and status constraints. Only the latest manually recorded test outcome is stored.
 
-Migration [001](../../migrations/001_requirements.sql) upgrades an empty version-0 database. The migration and `PRAGMA user_version` update share an immediate transaction. Startup skips the migration if version 1 is already present and rejects unsupported versions. The database path remains configurable. Each connection enables foreign keys and has a five-second busy timeout.
+[Migration 001](../../migrations/001_requirements.sql) creates the requirements table; [migration 002](../../migrations/002_test_cases.sql) adds the test case table. Startup applies outstanding migrations in order using `PRAGMA user_version`. Schema changes and version updates share an immediate transaction. Unsupported versions are rejected. Each connection enables foreign keys and has a five-second busy timeout.
 
-Test cases, requirement-to-test links and directed dependencies will extend this schema in PR 03–04. Deletion of related records cannot yet be verified because there are no relationship tables.
+The target model includes two additional relationship tables. Link cleanup is not yet implemented because those tables do not exist.
