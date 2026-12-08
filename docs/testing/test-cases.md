@@ -53,7 +53,7 @@ Expected results are specifications, not observed outcomes. FND-001–009 passed
 | TC-028 | NFR-06 | Fresh clone, documented container installation and startup | App usable, data persistent |
 | TC-029 | NFR-06 | Run core Playwright flow in Google Chrome and Firefox | All scenarios pass; versions recorded |
 
-## PR 02 detailed cases
+## Requirements management cases
 
 | ID | Input / action | Expected result |
 |---|---|---|
@@ -63,8 +63,8 @@ Expected results are specifications, not observed outcomes. FND-001–009 passed
 | REQ-004 | Create R1, edit code/title/criticality, reopen file | Stable numeric key; edited fields persisted |
 | REQ-005 | Insert R1 twice; change R2 code to R1 | Both duplicate writes fail; existing records unchanged |
 | REQ-006 | Delete R1; query/update/delete missing ID | R1 absent; other records unchanged; missing operations reported |
-| REQ-007 | Initialise twice with data already stored | Schema version 1; data retained |
-| REQ-008 | Open an empty PR 01 SQLite file | Requirements table created without manual reset |
+| REQ-007 | Initialise twice with data already stored | Current schema version; data retained |
+| REQ-008 | Open an empty PR 01 SQLite file | Requirements table created without manual reset; current schema applied |
 | REQ-009 | GET list/new form, POST valid creation, GET edit, POST edit | Empty state; labelled form; redirects; updated data visible |
 | REQ-010 | POST duplicate or invalid fields | 409 or 422; readable feedback; original data unchanged |
 | REQ-011 | GET confirmation, then POST deletion | GET does not mutate; POST removes record; missing ID gives 404 |
@@ -72,3 +72,23 @@ Expected results are specifications, not observed outcomes. FND-001–009 passed
 | REQ-013 | Direct SQL insert with criticality 4 | Database constraint rejects insert |
 
 REQ-001–003 cover domain validation; REQ-004–008 and REQ-013 cover persistence; REQ-009–012 cover the HTTP workflow. TC-008 remains open until relationships exist.
+
+## Test case management cases
+
+| ID | Input / action | Expected result |
+|---|---|---|
+| CASE-001 | Parse a case with surrounding whitespace | Text fields trimmed; valid outcome retained |
+| CASE-002 | Blank code, title, steps or expected result | Validation error |
+| CASE-003 | Parse all four outcomes and invalid alternatives | Four accepted; invalid alternatives rejected |
+| CASE-004 | Create, edit and reopen test case | Stable key; all edited fields persisted |
+| CASE-005 | Create duplicate code; edit another case to that code | Both writes rejected; existing data unchanged |
+| CASE-006 | Delete one case, repeat deletion and update missing key | Missing record reported; unrelated record retained |
+| CASE-007 | Upgrade version 1 containing a requirement | Version 2; existing requirement preserved; test table available |
+| CASE-008 | Repeat initialization with a stored test | Version 2; test retained |
+| CASE-009 | Direct SQL write with invalid outcome | Database rejects write |
+| CASE-010 | GET list/new, POST create, GET edit, POST update | Labelled form with not run default; redirect; updated outcome visible |
+| CASE-011 | POST duplicate, missing fields and invalid outcome | 409 or 422; readable feedback; existing data unchanged |
+| CASE-012 | GET deletion confirmation, then POST; access deleted record | GET does not mutate; POST deletes; missing record returns 404 |
+| CASE-013 | Store HTML markup in a test title | Markup escaped in rendered list |
+
+CASE-001–003 are domain tests; CASE-004–009 exercise persistence; CASE-010–013 exercise HTTP. They support TC-004 and the relevant reliability checks. Relationship deletion remains unverified until relationships exist.
