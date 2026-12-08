@@ -21,19 +21,21 @@ pub fn initialize(path: &Path) -> Result<(), BoxError> {
     let mut connection = connect(path)?;
     let tx = connection.transaction_with_behavior(TransactionBehavior::Immediate)?;
     let version: i64 = tx.query_row("PRAGMA user_version", [], |row| row.get(0))?;
-    match version {
-        0 => {
-            tx.execute_batch(include_str!("../../migrations/001_requirements.sql"))?;
-            tx.pragma_update(None, "user_version", 1)?;
-        }
-        1 => {}
-        _ => {
-            return Err(io::Error::new(
-                io::ErrorKind::InvalidData,
-                format!("Unsupported database schema version: {version}"),
-            )
-            .into());
-        }
+    let migrations = [
+        include_str!("../../migrations/001_requirements.sql"),
+        include_str!("../../migrations/002_test_cases.sql"),
+    ];
+    let latest = migrations.len() as i64;
+    if !(0..=latest).contains(&version) {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            format!("Unsupported database schema version: {version}"),
+        )
+        .into());
+    }
+    for (index, sql) in migrations.iter().enumerate().skip(version as usize) {
+        tx.execute_batch(sql)?;
+        tx.pragma_update(None, "user_version", (index + 1) as i64)?;
     }
     tx.commit()?;
     Ok(())
