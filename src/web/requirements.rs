@@ -3,16 +3,18 @@ use axum::{
     Form, Router,
     extract::{Path, State},
     http::StatusCode,
-    response::{Html, IntoResponse, Redirect, Response},
+    response::{IntoResponse, Redirect},
     routing::get,
 };
-use rusqlite::Connection;
 use serde::Deserialize;
 
-use super::AppState;
+use super::{
+    AppState,
+    common::{WebError, WebResult, db, render},
+};
 use crate::{
     domain::requirement::{Requirement, RequirementInput},
-    persistence::{database, requirements as repo},
+    persistence::requirements as repo,
 };
 
 #[derive(Template)]
@@ -64,56 +66,6 @@ pub(super) fn routes() -> Router<AppState> {
         .route("/requirements/{id}/delete", get(delete_form).post(delete))
 }
 
-#[derive(Debug)]
-enum WebError {
-    Missing,
-    Database(rusqlite::Error),
-    Task(tokio::task::JoinError),
-    Render(askama::Error),
-}
-
-impl IntoResponse for WebError {
-    fn into_response(self) -> Response {
-        if matches!(&self, Self::Missing) {
-            return (StatusCode::NOT_FOUND, "Requirement not found.").into_response();
-        }
-        match &self {
-            Self::Database(error) => {
-                tracing::error!(%error, "Requirement database operation failed")
-            }
-            Self::Task(error) => tracing::error!(%error, "Database task failed"),
-            Self::Render(error) => tracing::error!(%error, "Template rendering failed"),
-            Self::Missing => {}
-        }
-        (
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "Could not complete the request.",
-        )
-            .into_response()
-    }
-}
-
-type WebResult = Result<Response, WebError>;
-
-async fn db<T, F>(state: AppState, operation: F) -> Result<T, WebError>
-where
-    T: Send + 'static,
-    F: FnOnce(&Connection) -> rusqlite::Result<T> + Send + 'static,
-{
-    tokio::task::spawn_blocking(move || {
-        let connection = database::connect(&state.db_path)?;
-        operation(&connection)
-    })
-    .await
-    .map_err(WebError::Task)?
-    .map_err(WebError::Database)
-}
-
-fn render(page: impl Template, status: StatusCode) -> WebResult {
-    let html = page.render().map_err(WebError::Render)?;
-    Ok((status, Html(html)).into_response())
-}
-
 fn form(id: Option<i64>, fields: RequirementForm, error: &str, status: StatusCode) -> WebResult {
     let (heading, action) = match id {
         Some(id) => ("Edit requirement", format!("/requirements/{id}/edit")),
@@ -154,7 +106,7 @@ async fn new_form() -> WebResult {
 async fn edit_form(State(state): State<AppState>, Path(id): Path<i64>) -> WebResult {
     let requirement = db(state, move |conn| repo::get(conn, id))
         .await?
-        .ok_or(WebError::Missing)?;
+        .ok_or(WebError::Missing("Requirement not found."))?;
     form(Some(id), requirement.into(), "", StatusCode::OK)
 }
 
@@ -187,7 +139,7 @@ async fn save(state: AppState, id: Option<i64>, fields: RequirementForm) -> WebR
     .await;
     match result {
         Ok(true) => Ok(Redirect::to("/requirements").into_response()),
-        Ok(false) => Err(WebError::Missing),
+        Ok(false) => Err(WebError::Missing("Requirement not found.")),
         Err(WebError::Database(rusqlite::Error::SqliteFailure(error, _)))
             if error.extended_code == rusqlite::ffi::SQLITE_CONSTRAINT_UNIQUE =>
         {
@@ -205,13 +157,13 @@ async fn save(state: AppState, id: Option<i64>, fields: RequirementForm) -> WebR
 async fn delete_form(State(state): State<AppState>, Path(id): Path<i64>) -> WebResult {
     let requirement = db(state, move |conn| repo::get(conn, id))
         .await?
-        .ok_or(WebError::Missing)?;
+        .ok_or(WebError::Missing("Requirement not found."))?;
     render(DeletePage { requirement }, StatusCode::OK)
 }
 
 async fn delete(State(state): State<AppState>, Path(id): Path<i64>) -> WebResult {
     if !db(state, move |conn| repo::delete(conn, id)).await? {
-        return Err(WebError::Missing);
+        return Err(WebError::Missing("Requirement not found."));
     }
     Ok(Redirect::to("/requirements").into_response())
 }

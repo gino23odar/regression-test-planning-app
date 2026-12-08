@@ -1,4 +1,6 @@
+mod common;
 mod requirements;
+mod test_cases;
 
 use std::path::PathBuf;
 
@@ -29,6 +31,7 @@ pub fn router(db_path: PathBuf) -> Router {
         .route("/health", get(health))
         .route("/static/css/styles.css", get(styles))
         .merge(requirements::routes())
+        .merge(test_cases::routes())
         .fallback(not_found)
         .with_state(AppState { db_path })
 }

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Delete test case | TestPilot{% endblock %}
+{% block content %}
+<section class="intro"><h1>Delete test case</h1><p>Delete {{ test_case.code }} — {{ test_case.title }}?</p></section>
+<form method="post" action="/test-cases/{{ test_case.id }}/delete" class="actions">
+    <button class="danger" type="submit">Confirm deletion</button><a href="/test-cases">Cancel</a>
+</form>
+{% endblock %}
