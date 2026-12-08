@@ -81,3 +81,48 @@ impl TestCaseInput {
         })
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn trims_valid_fields() {
+        let input =
+            TestCaseInput::parse(" T1 ", " Payment ", " Enter card ", " Approved ", " pass ")
+                .unwrap();
+        assert_eq!(input.code, "T1");
+        assert_eq!(input.title, "Payment");
+        assert_eq!(input.steps, "Enter card");
+        assert_eq!(input.expected_result, "Approved");
+        assert_eq!(input.status, TestStatus::Pass);
+    }
+
+    #[test]
+    fn rejects_blank_fields() {
+        for (code, title, steps, expected) in [
+            (" ", "Title", "Steps", "Expected"),
+            ("T1", " ", "Steps", "Expected"),
+            ("T1", "Title", " ", "Expected"),
+            ("T1", "Title", "Steps", " "),
+        ] {
+            assert!(TestCaseInput::parse(code, title, steps, expected, "not run").is_err());
+        }
+    }
+
+    #[test]
+    fn validates_all_statuses() {
+        for (text, status) in [
+            ("not run", TestStatus::NotRun),
+            ("pass", TestStatus::Pass),
+            ("fail", TestStatus::Fail),
+            ("blocked", TestStatus::Blocked),
+        ] {
+            assert_eq!(TestStatus::parse(text), Ok(status));
+            assert_eq!(status.as_str(), text);
+        }
+        for text in ["", "passed", "unknown", "PASS", "1"] {
+            assert!(TestCaseInput::parse("T1", "Title", "Steps", "Expected", text).is_err());
+        }
+    }
+}
