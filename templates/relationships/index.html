@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Relationships | TestPilot{% endblock %}
+{% block content %}
+<section class="intro"><h1>Relationships</h1><p>Connect requirements to tests and define how requirements depend on each other.</p></section>
+{% if !error.is_empty() %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+<section aria-labelledby="test-links"><h2 id="test-links">Requirement-to-test links</h2>
+{% if requirements.is_empty() || test_cases.is_empty() %}
+<p class="notice">Create at least one requirement and one test case to add a link.</p>
+{% else %}
+<form class="editor" method="post" action="/relationships/test-links">
+<label for="requirement_id">Requirement</label><select id="requirement_id" name="requirement_id" required>
+{% for item in requirements %}<option value="{{ item.id }}">{{ item.code }} — {{ item.title }}</option>{% endfor %}</select>
+<label for="test_case_id">Test case</label><select id="test_case_id" name="test_case_id" required>
+{% for item in test_cases %}<option value="{{ item.id }}">{{ item.code }} — {{ item.title }}</option>{% endfor %}</select>
+<div><button type="submit">Link test case</button></div></form>
+{% endif %}
+{% if links.is_empty() %}<p>No test links yet.</p>{% else %}
+<div class="table-wrap"><table><thead><tr><th scope="col">Requirement</th><th scope="col">Test case</th><th scope="col">Actions</th></tr></thead><tbody>
+{% for link in links %}<tr><td>{{ link.requirement_code }}</td><td>{{ link.test_case_code }}</td><td>
+<form method="post" action="/relationships/test-links/remove"><input type="hidden" name="requirement_id" value="{{ link.requirement_id }}"><input type="hidden" name="test_case_id" value="{{ link.test_case_id }}"><button type="submit" class="danger" aria-label="Unlink {{ link.test_case_code }} from {{ link.requirement_code }}">Unlink</button></form></td></tr>{% endfor %}
+</tbody></table></div>{% endif %}</section>
+<section aria-labelledby="dependencies"><h2 id="dependencies">Requirement dependencies</h2>
+<p>If A depends on B, changes to B may affect A.</p>
+{% if requirements.len() < 2 %}<p class="notice">Create at least two requirements to add a dependency.</p>{% else %}
+<form class="editor" method="post" action="/relationships/dependencies">
+<label for="dependent_id">Dependent requirement (A)</label><select id="dependent_id" name="dependent_id" required>{% for item in requirements %}<option value="{{ item.id }}">{{ item.code }} — {{ item.title }}</option>{% endfor %}</select>
+<label for="prerequisite_id">Depends on (B)</label><select id="prerequisite_id" name="prerequisite_id" required>{% for item in requirements %}<option value="{{ item.id }}">{{ item.code }} — {{ item.title }}</option>{% endfor %}</select>
+<div><button type="submit">Add dependency</button></div></form>{% endif %}
+{% if dependencies.is_empty() %}<p>No dependencies yet.</p>{% else %}
+<div class="table-wrap"><table><thead><tr><th scope="col">Dependent</th><th scope="col">Depends on</th><th scope="col">Actions</th></tr></thead><tbody>
+{% for item in dependencies %}<tr><td>{{ item.dependent_code }}</td><td>{{ item.prerequisite_code }}</td><td><form method="post" action="/relationships/dependencies/remove"><input type="hidden" name="dependent_id" value="{{ item.dependent_id }}"><input type="hidden" name="prerequisite_id" value="{{ item.prerequisite_id }}"><button class="danger" type="submit" aria-label="Remove dependency {{ item.dependent_code }} on {{ item.prerequisite_code }}">Remove</button></form></td></tr>{% endfor %}
+</tbody></table></div>{% endif %}</section>
+{% endblock %}

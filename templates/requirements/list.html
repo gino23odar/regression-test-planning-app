@@ -4,16 +4,16 @@
 <section class="intro">
     <h1>Requirements</h1>
     <p>Manage the requirements and their business criticality.</p>
-    <a class="button" href="/requirements/new">New requirement</a>
+    <a class="button" href="/requirements/new">New requirement</a> <a href="/relationships">Manage relationships</a>
 </section>
 {% if requirements.is_empty() %}
 <p class="notice">No requirements yet. Create a requirement to start the workspace.</p>
 {% else %}
 <div class="table-wrap"><table>
-    <thead><tr><th scope="col">Code</th><th scope="col">Title</th><th scope="col">Description</th><th scope="col">Criticality</th><th scope="col">Actions</th></tr></thead>
+    <thead><tr><th scope="col">Code</th><th scope="col">Title</th><th scope="col">Description</th><th scope="col">Criticality</th><th scope="col">Linked tests</th><th scope="col">Depends on</th><th scope="col">Actions</th></tr></thead>
     <tbody>
-    {% for requirement in requirements %}
-    <tr><td>{{ requirement.code }}</td><td>{{ requirement.title }}</td><td>{{ requirement.description }}</td><td>{{ requirement.criticality }}</td><td class="actions"><a href="/requirements/{{ requirement.id }}/edit">Edit {{ requirement.code }}</a> <a href="/requirements/{{ requirement.id }}/delete">Delete {{ requirement.code }}</a></td></tr>
+    {% for row in requirements %}
+    <tr><td>{{ row.requirement.code }}</td><td>{{ row.requirement.title }}</td><td>{{ row.requirement.description }}</td><td>{{ row.requirement.criticality }}</td><td>{% if row.linked_tests.is_empty() %}—{% else %}{{ row.linked_tests }}{% endif %}</td><td>{% if row.depends_on.is_empty() %}—{% else %}{{ row.depends_on }}{% endif %}</td><td class="actions"><a href="/requirements/{{ row.requirement.id }}/edit">Edit {{ row.requirement.code }}</a> <a href="/requirements/{{ row.requirement.id }}/delete">Delete {{ row.requirement.code }}</a></td></tr>
     {% endfor %}
     </tbody>
 </table></div>
