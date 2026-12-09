@@ -128,3 +128,23 @@ REL-001–007 cover SQLite persistence and constraints. REL-008–011 exercise t
 | COV-011 | Remove last link through HTTP; GET /coverage and /requirements | Both views show uncovered; coverage becomes 0.0% |
 
 COV-001–005 exercise the domain calculation, COV-006–008 exercise SQLite input loading and COV-009–011 exercise rendered HTTP behaviour. They refine TC-009 and TC-010.
+
+## Change impact cases
+
+| ID | Input / action | Expected result |
+|---|---|---|
+| IMP-001 | Chain A → B → C, isolated D; select A and then C | Transitive dependents included; upstream prerequisites excluded |
+| IMP-002 | Two-node cycle; select A | A and B once, finite traversal |
+| IMP-003 | Diamond graph; reorder input and edges | Same shortest path through B rather than C |
+| IMP-004 | Multiple roots, one reachable from another; repeat a root | Each root appears once with its own one-node path |
+| IMP-005 | Direct and longer route to D | Direct route selected |
+| IMP-006 | No selection, unknown selection, or invalid dependency endpoint | Error returned |
+| IMP-007 | Select an isolated requirement | Only that requirement appears |
+| IMP-008 | Read requirements and directed dependencies from SQLite | Correct propagation direction and path |
+| IMP-009 | Remove a dependency; repeat snapshot | Result reflects the change; no derived data persisted |
+| IMP-010 | GET /impact in empty workspace | 200; empty-state explanation |
+| IMP-011 | POST /impact with one root and a chain | 200; expected count and explanatory path |
+| IMP-012 | POST empty, malformed or stale selection | 422; readable error |
+| IMP-013 | POST multiple roots in a cyclic graph | 200; deduplicated result and selected controls retained |
+
+IMP-001–007 exercise the domain algorithm; IMP-008–009 exercise persistence; IMP-010–013 exercise the HTTP interface. These refine TC-011–013.
