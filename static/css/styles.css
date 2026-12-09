@@ -40,3 +40,9 @@ th, td { text-align: left; padding: .8rem; border-bottom: 1px solid #d3dde6; ver
 .site-header nav { flex-wrap: wrap; gap: 1rem; padding-block: .75rem; }
 
 section + section { margin-top: 2rem; }
+
+.metrics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+.metric-value { font-size: 1.8rem; font-weight: 700; margin: 0; }
+.outcomes { display: flex; flex-wrap: wrap; gap: 1rem; }
+.outcomes div { background: white; border: 1px solid #d3dde6; border-radius: 8px; padding: .75rem 1rem; min-width: 110px; }
+.outcomes dd { margin: 0; font-size: 1.25rem; font-weight: 700; }
