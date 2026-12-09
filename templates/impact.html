@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Change impact | TestPilot{% endblock %}
+{% block content %}
+<section class="intro">
+    <h1>Change impact analysis</h1>
+    <p>Select changed requirements to find their direct and transitive dependents.</p>
+    <p>Paths follow the direction of potential impact, from a changed requirement to an affected dependent.</p>
+</section>
+{% if !error.is_empty() %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+{% if choices.is_empty() %}
+<p class="notice">No requirements yet. <a href="/requirements/new">Create a requirement</a> to analyse changes.</p>
+{% else %}
+<form method="post" action="/impact" class="impact-form">
+    <fieldset>
+        <legend>Changed requirements</legend>
+        {% for choice in choices %}
+        <label class="check-option">
+            <input type="checkbox" name="changed_{{ choice.requirement.id }}" value="1"{% if choice.selected %} checked{% endif %}>
+            {{ choice.requirement.code }} — {{ choice.requirement.title }} (criticality {{ choice.requirement.criticality }})
+        </label>
+        {% endfor %}
+    </fieldset>
+    <div class="actions"><button type="submit">Analyse impact</button><a href="/impact">Clear selection</a></div>
+</form>
+{% endif %}
+{% if analyzed %}
+<section aria-labelledby="impact-results">
+    <h2 id="impact-results">Affected requirements: {{ entries.len() }}</h2>
+    <p>Selected requirements are included in the total. Each affected requirement has one shortest explanatory path.</p>
+    <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Code</th><th scope="col">Title</th><th scope="col">Criticality</th><th scope="col">Classification</th><th scope="col">Impact path</th></tr></thead>
+        <tbody>
+        {% for entry in entries %}
+        <tr><td>{{ entry.requirement.code }}</td><td>{{ entry.requirement.title }}</td><td>{{ entry.requirement.criticality }}</td><td>{% if entry.changed %}Changed{% else %}Dependent{% endif %}</td><td>{{ entry.path_text() }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+    <p><a href="/relationships">Review dependencies</a> · <a href="/coverage">Review coverage</a></p>
+</section>
+{% endif %}
+{% endblock %}

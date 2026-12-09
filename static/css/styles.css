@@ -46,3 +46,9 @@ section + section { margin-top: 2rem; }
 .outcomes { display: flex; flex-wrap: wrap; gap: 1rem; }
 .outcomes div { background: white; border: 1px solid #d3dde6; border-radius: 8px; padding: .75rem 1rem; min-width: 110px; }
 .outcomes dd { margin: 0; font-size: 1.25rem; font-weight: 700; }
+
+.impact-form { display: grid; gap: 1rem; }
+.impact-form fieldset { border: 1px solid #8498ab; border-radius: 5px; background: white; padding: 1rem; }
+.impact-form legend { font-weight: 650; }
+.check-option { display: flex; align-items: baseline; gap: .6rem; padding: .35rem 0; }
+.check-option input { flex: 0 0 auto; }

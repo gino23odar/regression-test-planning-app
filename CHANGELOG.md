@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Multi-source change impact analysis with cycle-safe traversal and deterministic shortest paths.
+- Change selection and explanatory results page; domain, persistence and HTTP tests.
+
+## Coverage analysis — 9 December 2026
+
 - Requirements coverage metrics, uncovered requirements and latest outcome summary.
 - Independent coverage calculation and read-only workspace snapshot.
 - Coverage page, coverage status in the requirements list and automated tests.
