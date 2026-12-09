@@ -60,3 +60,83 @@ pub fn summarize(
         outcomes,
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn requirements(n: i64) -> Vec<Requirement> {
+        (1..=n)
+            .map(|id| Requirement {
+                id,
+                code: format!("R{id}"),
+                title: "Payment".into(),
+                description: "Validate payment".into(),
+                criticality: 3,
+            })
+            .collect()
+    }
+
+    fn test_case(id: i64, status: TestStatus) -> TestCase {
+        TestCase {
+            id,
+            code: format!("T{id}"),
+            title: "Payment test".into(),
+            steps: "Enter card".into(),
+            expected_result: "Approved".into(),
+            status,
+        }
+    }
+
+    #[test]
+    fn empty_requirements_have_no_percentage() {
+        let report = summarize(vec![], &[test_case(1, TestStatus::Pass)], []);
+        assert_eq!(report.percentage(), None);
+        assert!(report.uncovered.is_empty());
+        assert_eq!(report.total_tests, 1);
+    }
+
+    #[test]
+    fn no_links_means_zero_coverage() {
+        let report = summarize(requirements(4), &[], []);
+        assert_eq!(report.percentage(), Some(0.0));
+        assert_eq!(report.uncovered.len(), 4);
+    }
+
+    #[test]
+    fn repeated_links_count_only_once() {
+        let report = summarize(requirements(4), &[], [1, 1, 2, 3]);
+        assert_eq!(report.percentage(), Some(75.0));
+        assert_eq!(report.covered_requirements, 3);
+        assert_eq!(report.uncovered[0].id, 4);
+    }
+
+    #[test]
+    fn all_requirements_covered() {
+        let report = summarize(requirements(2), &[], [1, 2]);
+        assert_eq!(report.percentage(), Some(100.0));
+        assert!(report.uncovered.is_empty());
+    }
+
+    #[test]
+    fn outcomes_are_independent_of_coverage() {
+        let tests = [
+            test_case(1, TestStatus::NotRun),
+            test_case(2, TestStatus::Pass),
+            test_case(3, TestStatus::Fail),
+            test_case(4, TestStatus::Blocked),
+        ];
+        let report = summarize(requirements(2), &tests, [1, 999]);
+        assert_eq!(report.percentage(), Some(50.0));
+        assert_eq!(report.total_tests, 4);
+        assert_eq!(
+            report.outcomes,
+            OutcomeCounts {
+                not_run: 1,
+                pass: 1,
+                fail: 1,
+                blocked: 1
+            }
+        );
+    }
+}
