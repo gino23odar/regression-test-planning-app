@@ -4,7 +4,7 @@ A lightweight web application for tracing requirements to tests and planning reg
 
 ## Status
 
-Requirements and test cases can be created, edited, listed and deleted. Test cases store the latest manually recorded outcome. Relationship management, coverage and regression planning are not yet available. The application is intended for local development until hosted access protection is configured.
+Requirements and test cases can be created, edited, listed and deleted. Test cases store the latest manually recorded outcome. Requirement-to-test links and directed requirement dependencies can be managed in the workspace. Coverage and regression planning are not yet available. The application is intended for local development until hosted access protection is configured.
 
 ## Local development
 
@@ -14,7 +14,7 @@ Requirements: stable Rust with Cargo, rustfmt and Clippy, Git and a C compiler. 
 cargo run --locked
 ```
 
-Default address: http://127.0.0.1:8080/. The workspace pages are `/requirements` and `/test-cases`. The `/health` route reports process liveness. The server terminates on Ctrl+C.
+Default address: http://127.0.0.1:8080/. The workspace pages are `/requirements`, `/test-cases` and `/relationships`. The `/health` route reports process liveness. The server terminates on Ctrl+C.
 
 | Environment variable | Default |
 |---|---|
@@ -44,3 +44,5 @@ Dependency versions are resolved in `Cargo.lock`.
 
 - [Requirements specification](docs/specifications/002-requirements.md) and [test case specification](docs/specifications/003-test-cases.md)
 - [Data model](docs/architecture/data-model.md)
+
+- [Relationship specification](docs/specifications/004-relationships.md)

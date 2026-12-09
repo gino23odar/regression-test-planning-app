@@ -1,0 +1,28 @@
+erDiagram
+    REQUIREMENTS ||--o{ REQUIREMENT_TEST_LINKS : covered_by
+    TEST_CASES ||--o{ REQUIREMENT_TEST_LINKS : covers
+    REQUIREMENTS ||--o{ REQUIREMENT_DEPENDENCIES : dependent
+    REQUIREMENTS ||--o{ REQUIREMENT_DEPENDENCIES : prerequisite
+    REQUIREMENTS {
+        integer id PK
+        string code UK
+        string title
+        string description
+        integer criticality
+    }
+    TEST_CASES {
+        integer id PK
+        string code UK
+        string title
+        string steps
+        string expected_result
+        string status
+    }
+    REQUIREMENT_TEST_LINKS {
+        integer requirement_id PK,FK
+        integer test_case_id PK,FK
+    }
+    REQUIREMENT_DEPENDENCIES {
+        integer dependent_id PK,FK
+        integer prerequisite_id PK,FK
+    }
