@@ -7,3 +7,11 @@ Let R be the set of stored requirements and L the set of requirement IDs appeari
 For example, four requirements with links for R1, R2 and R3 have 75% coverage even when R1 has two tests. R4 is the uncovered requirement. A failing linked test still contributes to structural coverage.
 
 `src/persistence/coverage.rs` reads requirements, tests and distinct linked requirement IDs in one read transaction. `src/domain/coverage.rs` builds a hash set, partitions requirements and counts the four latest test outcomes. Its expected running time is O(R + T + L) and auxiliary space is O(R + L), where R, T and L are the numbers of requirements, tests and linked IDs; database query costs are excluded. Inputs are ordered by the existing repository queries. `src/web/coverage.rs` renders the result to one decimal place or N/A. Results are recomputed rather than stored, so removals and updates are reflected without maintaining derived data.
+
+## Change impact
+
+Each stored pair (dependent, prerequisite) becomes an adjacency edge from prerequisite to dependent. Multi-source breadth-first search starts with every selected requirement marked visited and queued. A newly discovered node records its predecessor and enters the queue once. Consequently cycles terminate and a selected requirement always keeps its own one-node path. Following predecessor links backwards and reversing them yields one shortest path from a changed requirement.
+
+Roots, neighbours and output are ordered by requirement code (numeric key breaks a tie), so equal-length paths are reproducible. For a diamond A → B, A → C, B → D and C → D, selecting A gives the path A → B → D. The paths represent potential propagation, not proof of a defect. Disconnected requirements remain excluded unless selected.
+
+The BFS traversal itself takes O(V + E) time and O(V + E) space for V requirements and E dependency edges. Sorting adds O(V log V + Σ d(v) log d(v)), where d(v) is the number of outgoing impact edges. Materialising explanatory paths adds O(P) time and space in total path elements; P can be quadratic for a long chain. These costs exclude SQL queries and HTML rendering. The snapshot is loaded by `src/persistence/impact.rs`, the independent algorithm is in `src/domain/impact.rs`, and `src/web/impact.rs` validates the selection and renders the report. No analysis result is persisted.
