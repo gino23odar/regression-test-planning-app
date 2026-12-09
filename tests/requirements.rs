@@ -83,7 +83,7 @@ fn migration_preserves_records_on_restart() {
     drop(connection);
     let path = dir.path().join("testpilot.db");
     database::initialize(&path).unwrap();
-    assert_eq!(version(&path), 2);
+    assert_eq!(version(&path), 3);
     assert_eq!(
         repo::list(&database::connect(&path).unwrap())
             .unwrap()
@@ -99,7 +99,7 @@ fn upgrades_foundation_database() {
     drop(Connection::open(&path).unwrap());
     assert_eq!(version(&path), 0);
     database::initialize(&path).unwrap();
-    assert_eq!(version(&path), 2);
+    assert_eq!(version(&path), 3);
     assert!(
         repo::list(&database::connect(&path).unwrap())
             .unwrap()
