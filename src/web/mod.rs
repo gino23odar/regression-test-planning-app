@@ -1,5 +1,6 @@
 mod common;
 mod coverage;
+mod impact;
 mod relationships;
 mod requirements;
 mod test_cases;
@@ -33,6 +34,7 @@ pub fn router(db_path: PathBuf) -> Router {
         .route("/health", get(health))
         .route("/static/css/styles.css", get(styles))
         .merge(coverage::routes())
+        .merge(impact::routes())
         .merge(requirements::routes())
         .merge(relationships::routes())
         .merge(test_cases::routes())
