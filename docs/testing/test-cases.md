@@ -71,7 +71,7 @@ Expected results are specifications, not observed outcomes. FND-001–009 passed
 | REQ-012 | Store a title containing HTML markup | Markup escaped in rendered output |
 | REQ-013 | Direct SQL insert with criticality 4 | Database constraint rejects insert |
 
-REQ-001–003 cover domain validation; REQ-004–008 and REQ-013 cover persistence; REQ-009–012 cover the HTTP workflow. TC-008 remains open until relationships exist.
+REQ-001–003 cover domain validation; REQ-004–008 and REQ-013 cover persistence; REQ-009–012 cover the HTTP workflow. TC-008 covers relationship cleanup.
 
 ## Test case management cases
 
@@ -92,3 +92,21 @@ REQ-001–003 cover domain validation; REQ-004–008 and REQ-013 cover persisten
 | CASE-013 | Store HTML markup in a test title | Markup escaped in rendered list |
 
 CASE-001–003 are domain tests; CASE-004–009 exercise persistence; CASE-010–013 exercise HTTP. They support TC-004 and the relevant reliability checks. Relationship deletion remains unverified until relationships exist.
+
+## Relationship cases
+
+| ID | Input / action | Expected result |
+|---|---|---|
+| REL-001 | Link T1 to R1 and R2, then remove one link | Both links initially present; only the requested link removed |
+| REL-002 | Insert the same test link twice; use a nonexistent endpoint | Constraints reject both; valid links unchanged |
+| REL-003 | Add A depends on B and B depends on A; remove one direction | Both directions valid; removal preserves the opposite direction |
+| REL-004 | Insert duplicate, self or nonexistent dependency | Invalid writes rejected |
+| REL-005 | Delete a requirement with incoming/outgoing edges and test links | All its links removed; unrelated rows preserved |
+| REL-006 | Delete a linked test case | Only its links removed; requirements remain |
+| REL-007 | Upgrade a version-2 database with requirement and test records; add link and restart | Version 3; records and relationships retained |
+| REL-008 | Create test links via HTTP; visit both management views; remove one | Links displayed in both views; redirect after mutation; remaining link retained |
+| REL-009 | Create a dependency via HTTP; visit requirements and relationships views; remove it | Direction displayed correctly; no remaining edge |
+| REL-010 | Submit duplicate links, self-dependency and missing endpoint through HTTP | 409, 422 and 404 respectively; readable errors |
+| REL-011 | Delete linked records through existing confirmation routes | Cascading cleanup verified; GET confirmation does not mutate |
+
+REL-001–007 cover SQLite persistence and constraints. REL-008–011 exercise the HTTP workflow. These cases refine TC-005–008.
