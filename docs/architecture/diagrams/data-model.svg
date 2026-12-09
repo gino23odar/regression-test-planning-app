@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460">
+<rect width="920" height="460" fill="#fff"/>
+<g font-family="Arial, sans-serif" font-size="14" fill="#172b42">
+<rect x="20" y="24" width="280" height="165" rx="5" fill="#f4f7fa" stroke="#375571"/><rect x="20" y="24" width="280" height="34" rx="5" fill="#17364f"/><text x="32" y="46" fill="white" font-weight="bold">requirements</text>
+<text x="32" y="78">PK id</text>
+<text x="32" y="103">UK code</text>
+<text x="32" y="128">title</text>
+<text x="32" y="153">description</text>
+<text x="32" y="178">criticality</text>
+<rect x="620" y="24" width="280" height="190" rx="5" fill="#f4f7fa" stroke="#375571"/><rect x="620" y="24" width="280" height="34" rx="5" fill="#17364f"/><text x="632" y="46" fill="white" font-weight="bold">test_cases</text>
+<text x="632" y="78">PK id</text>
+<text x="632" y="103">UK code</text>
+<text x="632" y="128">title</text>
+<text x="632" y="153">steps</text>
+<text x="632" y="178">expected_result</text>
+<text x="632" y="203">status</text>
+<rect x="330" y="265" width="260" height="90" rx="5" fill="#f4f7fa" stroke="#375571"/><rect x="330" y="265" width="260" height="34" rx="5" fill="#17364f"/><text x="342" y="287" fill="white" font-weight="bold">requirement_test_links</text>
+<text x="342" y="319">PK, FK requirement_id</text>
+<text x="342" y="344">PK, FK test_case_id</text>
+<rect x="20" y="345" width="280" height="90" rx="5" fill="#f4f7fa" stroke="#375571"/><rect x="20" y="345" width="280" height="34" rx="5" fill="#17364f"/><text x="32" y="367" fill="white" font-weight="bold">requirement_dependencies</text>
+<text x="32" y="399">PK, FK dependent_id</text>
+<text x="32" y="424">PK, FK prerequisite_id</text>
+<g fill="none" stroke="#375571" stroke-width="2"><path d="M300 120 H390 V265"/><path d="M620 125 H530 V265"/><path d="M90 189 V345"/><path d="M235 189 V345"/></g>
+<g font-size="13"><text x="309" y="110">1</text><text x="394" y="254">0..*</text><text x="600" y="115">1</text><text x="536" y="254">0..*</text><text x="72" y="207">1</text><text x="240" y="207">1</text><text x="26" y="265">dependent</text><text x="239" y="285">prerequisite</text><text x="96" y="335">0..*</text><text x="240" y="335">0..*</text></g>
+</g></svg>

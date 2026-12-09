@@ -24,6 +24,7 @@ pub fn initialize(path: &Path) -> Result<(), BoxError> {
     let migrations = [
         include_str!("../../migrations/001_requirements.sql"),
         include_str!("../../migrations/002_test_cases.sql"),
+        include_str!("../../migrations/003_relationships.sql"),
     ];
     let latest = migrations.len() as i64;
     if !(0..=latest).contains(&version) {

@@ -38,3 +38,5 @@ th, td { text-align: left; padding: .8rem; border-bottom: 1px solid #d3dde6; ver
 
 .multiline { white-space: pre-wrap; }
 .site-header nav { flex-wrap: wrap; gap: 1rem; padding-block: .75rem; }
+
+section + section { margin-top: 2rem; }

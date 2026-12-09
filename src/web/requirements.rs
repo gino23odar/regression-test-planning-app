@@ -14,13 +14,19 @@ use super::{
 };
 use crate::{
     domain::requirement::{Requirement, RequirementInput},
-    persistence::requirements as repo,
+    persistence::{relationships, requirements as repo},
 };
 
 #[derive(Template)]
 #[template(path = "requirements/list.html")]
 struct ListPage {
-    requirements: Vec<Requirement>,
+    requirements: Vec<RequirementRow>,
+}
+
+struct RequirementRow {
+    requirement: Requirement,
+    linked_tests: String,
+    depends_on: String,
 }
 
 #[derive(Template)]
@@ -85,7 +91,33 @@ fn form(id: Option<i64>, fields: RequirementForm, error: &str, status: StatusCod
 async fn list(State(state): State<AppState>) -> WebResult {
     render(
         ListPage {
-            requirements: db(state, repo::list).await?,
+            requirements: db(state, |conn| {
+                let links = relationships::list_test_links(conn)?;
+                let dependencies = relationships::list_dependencies(conn)?;
+                Ok(repo::list(conn)?
+                    .into_iter()
+                    .map(|requirement| {
+                        let linked_tests = links
+                            .iter()
+                            .filter(|link| link.requirement_id == requirement.id)
+                            .map(|link| link.test_case_code.as_str())
+                            .collect::<Vec<_>>()
+                            .join(", ");
+                        let depends_on = dependencies
+                            .iter()
+                            .filter(|edge| edge.dependent_id == requirement.id)
+                            .map(|edge| edge.prerequisite_code.as_str())
+                            .collect::<Vec<_>>()
+                            .join(", ");
+                        RequirementRow {
+                            requirement,
+                            linked_tests,
+                            depends_on,
+                        }
+                    })
+                    .collect())
+            })
+            .await?,
         },
         StatusCode::OK,
     )

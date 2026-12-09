@@ -12,7 +12,8 @@ The original estimates were 6 hours for conception, 20 hours for development and
 | Conception review | — | 6 December 2026 |
 | Foundation and revised specifications | 6 December 2026 | 7 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/11)) |
 | Requirements management | 7 December 2026 | 7 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/12)) |
-| Test management and relationships | 7 December 2026 | In progress from 8 December 2026 |
+| Test management | 7 December 2026 | 8 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/13)) |
+| Relationships | 7 December 2026 | In progress from 8 December 2026 |
 | Coverage, impact analysis and regression planning | 7–8 December 2026 | Outstanding |
 | Integration, quality verification and development submission | 8 December 2026 | Target retained; subject to actual progress |
 

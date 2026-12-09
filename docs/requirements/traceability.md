@@ -2,10 +2,10 @@
 
 | ID | Implementation / evidence | Verification | Status |
 |---|---|---|---|
-| FR-01 | `src/domain/requirement.rs`, `src/persistence/requirements.rs`, `src/web/requirements.rs` | TC-001–003, REQ-001–013 | CRUD tests passed; related-link cleanup outstanding (TC-008) |
-| FR-02 | `src/domain/test_case.rs`, `src/persistence/test_cases.rs`, `src/web/test_cases.rs` | TC-004, CASE-001–013 | Implementation and tests added; execution not recorded yet |
-| FR-03 | Not implemented | TC-005–006, TC-008 | Open |
-| FR-04 | Not implemented | TC-007–008 | Open |
+| FR-01 | `src/domain/requirement.rs`, `src/persistence/requirements.rs`, `src/web/requirements.rs` | TC-001–003, REQ-001–013 | CRUD tests passed; link cleanup implemented (REL-005, REL-011); execution not recorded |
+| FR-02 | `src/domain/test_case.rs`, `src/persistence/test_cases.rs`, `src/web/test_cases.rs` | TC-004, CASE-001–013 | Merged; Rust CI passed |
+| FR-03 | `src/persistence/relationships.rs`, `src/web/relationships.rs` and both management views | TC-005–006, TC-008, REL-001–002, REL-005–008, REL-010–011 | Implemented; execution not recorded |
+| FR-04 | `src/persistence/relationships.rs`, `src/web/relationships.rs`, `migrations/003_relationships.sql` | TC-007–008, REL-003–005, REL-007, REL-009–011 | Implemented; execution not recorded |
 | FR-05 | Not implemented | TC-009–010 | Open |
 | FR-06 | Not implemented | TC-011–013 | Open |
 | FR-07 | Not implemented | TC-014–018 | Open |
@@ -14,7 +14,7 @@
 | NFR-02 | Not measured | TC-021 | Open |
 | NFR-03 | Startup, migration and CRUD checks | TC-022–023, FND-008–009, REQ-004–008, CASE-004–009 | Partial evidence; restart and rollback checks outstanding |
 | NFR-04 | Local binding and form validation | TC-024–025 | Hosted access and HTTPS outstanding |
-| NFR-05 | Domain separation, CI, automated tests | TC-026–027 | 22 tests passed at requirements baseline; current increment pending verification |
+| NFR-05 | Domain separation, CI, automated tests | TC-026–027 | Management baseline Rust CI passed; relationship verification pending |
 | NFR-06 | Not verified | TC-028–029 | Open |
 
 See the [test catalogue](../testing/test-cases.md) and [development records](../development-log/) for concrete cases and recorded outcomes.

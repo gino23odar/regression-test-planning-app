@@ -8,7 +8,7 @@ The blocking database task, template rendering and web error handling are shared
 
 ## Verification
 
-The previous baseline passed 22 automated tests. The new suite covers status validation, CRUD, migration from an existing database, invalid and duplicate writes, confirmation, missing records and escaped output. Execution results for this increment are not yet recorded.
+The previous baseline passed 22 automated tests. The new suite covers status validation, CRUD, migration from an existing database, invalid and duplicate writes, confirmation, missing records and escaped output. The test case increment was merged on 8 December 2026 ([PR #13](https://github.com/gino23odar/regression-test-planning-app/pull/13)); its Rust CI workflow completed successfully. Local execution counts and manual browser results were not recorded here.
 
 ## Remaining scope
 

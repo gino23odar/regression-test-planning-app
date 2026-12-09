@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Many-to-many requirement-to-test links and directed requirement dependencies.
+- Cascading relationship cleanup and third SQLite migration.
+- Relationship management page and linked records in both management views.
+- Constraint, migration and HTTP workflow tests.
+
+## Test case management — 8 December 2026
+
 - Test case creation, editing, listing and confirmed deletion, with manually recorded outcomes.
 - Typed test status and second transactional SQLite migration.
 - Shared database task and web response helpers for the two management workflows.

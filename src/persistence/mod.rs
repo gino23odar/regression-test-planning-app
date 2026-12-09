@@ -1,3 +1,4 @@
 pub mod database;
+pub mod relationships;
 pub mod requirements;
 pub mod test_cases;

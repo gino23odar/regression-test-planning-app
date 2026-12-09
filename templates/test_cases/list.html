@@ -4,16 +4,16 @@
 <section class="intro">
     <h1>Test cases</h1>
     <p>Manage test steps, expected results and the latest recorded outcome.</p>
-    <a class="button" href="/test-cases/new">New test case</a>
+    <a class="button" href="/test-cases/new">New test case</a> <a href="/relationships">Manage relationships</a>
 </section>
 {% if test_cases.is_empty() %}
 <p class="notice">No test cases yet. Create a test case to start recording outcomes.</p>
 {% else %}
 <div class="table-wrap"><table>
-    <thead><tr><th scope="col">Code</th><th scope="col">Title</th><th scope="col">Steps</th><th scope="col">Expected result</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+    <thead><tr><th scope="col">Code</th><th scope="col">Title</th><th scope="col">Steps</th><th scope="col">Expected result</th><th scope="col">Status</th><th scope="col">Linked requirements</th><th scope="col">Actions</th></tr></thead>
     <tbody>
-    {% for test_case in test_cases %}
-    <tr><td>{{ test_case.code }}</td><td>{{ test_case.title }}</td><td class="multiline">{{ test_case.steps }}</td><td class="multiline">{{ test_case.expected_result }}</td><td>{{ test_case.status }}</td><td class="actions"><a href="/test-cases/{{ test_case.id }}/edit">Edit {{ test_case.code }}</a> <a href="/test-cases/{{ test_case.id }}/delete">Delete {{ test_case.code }}</a></td></tr>
+    {% for row in test_cases %}
+    <tr><td>{{ row.test_case.code }}</td><td>{{ row.test_case.title }}</td><td class="multiline">{{ row.test_case.steps }}</td><td class="multiline">{{ row.test_case.expected_result }}</td><td>{{ row.test_case.status }}</td><td>{% if row.linked_requirements.is_empty() %}—{% else %}{{ row.linked_requirements }}{% endif %}</td><td class="actions"><a href="/test-cases/{{ row.test_case.id }}/edit">Edit {{ row.test_case.code }}</a> <a href="/test-cases/{{ row.test_case.id }}/delete">Delete {{ row.test_case.code }}</a></td></tr>
     {% endfor %}
     </tbody>
 </table></div>

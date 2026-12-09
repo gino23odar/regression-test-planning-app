@@ -14,13 +14,18 @@ use super::{
 };
 use crate::{
     domain::test_case::{TestCase, TestCaseInput},
-    persistence::test_cases as repo,
+    persistence::{relationships, test_cases as repo},
 };
 
 #[derive(Template)]
 #[template(path = "test_cases/list.html")]
 struct ListPage {
-    test_cases: Vec<TestCase>,
+    test_cases: Vec<TestCaseRow>,
+}
+
+struct TestCaseRow {
+    test_case: TestCase,
+    linked_requirements: String,
 }
 
 #[derive(Template)]
@@ -87,7 +92,25 @@ fn form(id: Option<i64>, fields: TestCaseForm, error: &str, status: StatusCode) 
 async fn list(State(state): State<AppState>) -> WebResult {
     render(
         ListPage {
-            test_cases: db(state, repo::list).await?,
+            test_cases: db(state, |conn| {
+                let links = relationships::list_test_links(conn)?;
+                Ok(repo::list(conn)?
+                    .into_iter()
+                    .map(|test_case| {
+                        let linked_requirements = links
+                            .iter()
+                            .filter(|link| link.test_case_id == test_case.id)
+                            .map(|link| link.requirement_code.as_str())
+                            .collect::<Vec<_>>()
+                            .join(", ");
+                        TestCaseRow {
+                            test_case,
+                            linked_requirements,
+                        }
+                    })
+                    .collect())
+            })
+            .await?,
         },
         StatusCode::OK,
     )

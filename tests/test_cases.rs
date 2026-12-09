@@ -104,7 +104,7 @@ fn upgrades_version_one_without_losing_requirements() {
     drop(connection);
     database::initialize(&path).unwrap();
     let connection = database::connect(&path).unwrap();
-    assert_eq!(version(&connection), 2);
+    assert_eq!(version(&connection), 3);
     assert_eq!(requirements::list(&connection).unwrap()[0].code, "R1");
     assert!(repo::list(&connection).unwrap().is_empty());
     repo::create(&connection, &input("T1", "not run")).unwrap();
@@ -118,7 +118,7 @@ fn migration_preserves_cases_on_restart() {
     let path = dir.path().join("testpilot.db");
     database::initialize(&path).unwrap();
     let connection = database::connect(&path).unwrap();
-    assert_eq!(version(&connection), 2);
+    assert_eq!(version(&connection), 3);
     assert_eq!(repo::list(&connection).unwrap()[0].status, TestStatus::Fail);
 }
 
