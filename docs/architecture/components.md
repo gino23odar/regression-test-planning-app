@@ -3,9 +3,9 @@
 | Component | Responsibility | Source |
 |---|---|---|
 | Browser / presentation | Render management lists, forms, confirmation and relationship views. | [templates](../../templates/), [styles](../../static/css/styles.css) |
-| Web layer | Route HTTP requests, validate input, coordinate storage and render responses. | [router](../../src/web/mod.rs), [requirements](../../src/web/requirements.rs), [test cases](../../src/web/test_cases.rs), [relationships](../../src/web/relationships.rs), [shared helpers](../../src/web/common.rs) |
-| Domain logic | Represent and validate requirements, test cases and outcomes. Coverage, impact and ranking are outstanding. | [requirements](../../src/domain/requirement.rs), [test cases](../../src/domain/test_case.rs) |
-| Persistence | Open connections, apply migrations, read and write records and relationship pairs. | [database](../../src/persistence/database.rs), [requirements](../../src/persistence/requirements.rs), [test cases](../../src/persistence/test_cases.rs), [relationships](../../src/persistence/relationships.rs) |
+| Web layer | Route HTTP requests, validate input, coordinate storage and render responses. | [router](../../src/web/mod.rs), [requirements](../../src/web/requirements.rs), [test cases](../../src/web/test_cases.rs), [relationships](../../src/web/relationships.rs), [coverage](../../src/web/coverage.rs), [shared helpers](../../src/web/common.rs) |
+| Domain logic | Represent and validate requirements, test cases and outcomes. Calculate structural coverage and count test outcomes. Impact and ranking are outstanding. | [requirements](../../src/domain/requirement.rs), [test cases](../../src/domain/test_case.rs), [coverage](../../src/domain/coverage.rs) |
+| Persistence | Open connections, apply migrations, read and write records and relationship pairs; load coverage inputs in a read transaction. | [database](../../src/persistence/database.rs), [requirements](../../src/persistence/requirements.rs), [test cases](../../src/persistence/test_cases.rs), [relationships](../../src/persistence/relationships.rs), [coverage snapshot](../../src/persistence/coverage.rs) |
 | SQLite file / volume | Enforce relational constraints and persist workspace data. | [migrations](../../migrations/), [data model](data-model.md); runtime `data/testpilot.db`, deployment volume outstanding |
 | Entry / configuration | Read settings, initialise the database, start the server and handle shutdown. | [main](../../src/main.rs), [configuration](../../src/config.rs) |
 

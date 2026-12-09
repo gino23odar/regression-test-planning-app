@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Requirements coverage metrics, uncovered requirements and latest outcome summary.
+- Independent coverage calculation and read-only workspace snapshot.
+- Coverage page, coverage status in the requirements list and automated tests.
+
+## Relationships — 8 December 2026
+
 - Many-to-many requirement-to-test links and directed requirement dependencies.
 - Cascading relationship cleanup and third SQLite migration.
 - Relationship management page and linked records in both management views.
