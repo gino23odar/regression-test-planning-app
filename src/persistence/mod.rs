@@ -1,3 +1,4 @@
+pub mod coverage;
 pub mod database;
 pub mod relationships;
 pub mod requirements;
