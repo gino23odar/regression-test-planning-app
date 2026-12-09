@@ -4,6 +4,6 @@ TestPilot is a modular Rust web application with server-rendered HTML and a loca
 
 The management views support requirements, test cases and their relationships. A shared relationships page creates and removes test associations and directed dependencies. The persistence layer enforces referential integrity and duplicate prevention; endpoint deletion relies on cascading foreign keys rather than manual cleanup in HTTP handlers. The four-table schema is described in the [data model](data-model.md).
 
-Coverage calculation, dependency traversal and regression ranking remain part of the target domain component. The application does not execute managed tests or integrate with external services. Local development binds to loopback by default; hosted HTTPS, access protection and persistent deployment storage remain outstanding.
+Coverage calculation is implemented as a domain function, using a consistent read snapshot from SQLite. The web layer renders the percentage, gaps and outcome counts. Dependency traversal and regression ranking remain outstanding. The application does not execute managed tests or integrate with external services. Local development binds to loopback by default; hosted HTTPS, access protection and persistent deployment storage remain outstanding.
 
 See [component mapping](components.md), [UML views](diagrams/) and [technology selection](technology-selection.md).

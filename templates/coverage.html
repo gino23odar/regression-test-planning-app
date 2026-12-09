@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Coverage | TestPilot{% endblock %}
+{% block content %}
+<section class="intro">
+    <h1>Requirements coverage</h1>
+    <p>Coverage measures requirements with at least one linked test, regardless of its latest outcome.</p>
+    <a href="/relationships">Manage relationships</a>
+</section>
+<section aria-labelledby="coverage-summary">
+    <h2 id="coverage-summary">Workspace summary</h2>
+    <div class="cards metrics">
+        <article><h3>Coverage</h3><p class="metric-value" id="coverage-percentage">{{ percentage }}</p></article>
+        <article><h3>Total requirements</h3><p class="metric-value">{{ report.total_requirements }}</p></article>
+        <article><h3>Covered requirements</h3><p class="metric-value">{{ report.covered_requirements }}</p></article>
+        <article><h3>Uncovered requirements</h3><p class="metric-value">{{ report.uncovered.len() }}</p></article>
+    </div>
+</section>
+<section aria-labelledby="gaps-heading">
+    <h2 id="gaps-heading">Coverage gaps</h2>
+    {% if report.total_requirements == 0 %}
+    <p class="notice">No requirements yet. Coverage is not applicable.</p>
+    {% else if report.uncovered.is_empty() %}
+    <p class="notice">All requirements have at least one associated test.</p>
+    {% else %}
+    <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Code</th><th scope="col">Title</th><th scope="col">Criticality</th></tr></thead>
+        <tbody>
+        {% for requirement in report.uncovered %}
+        <tr><td><a href="/requirements/{{ requirement.id }}/edit">{{ requirement.code }}</a></td><td>{{ requirement.title }}</td><td>{{ requirement.criticality }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+    {% endif %}
+</section>
+<section aria-labelledby="outcomes-heading">
+    <h2 id="outcomes-heading">Latest test outcomes</h2>
+    <p>Total test cases: {{ report.total_tests }}. These counts include unlinked tests.</p>
+    <dl class="outcomes">
+        <div><dt>Pass</dt><dd>{{ report.outcomes.pass }}</dd></div>
+        <div><dt>Fail</dt><dd>{{ report.outcomes.fail }}</dd></div>
+        <div><dt>Blocked</dt><dd>{{ report.outcomes.blocked }}</dd></div>
+        <div><dt>Not run</dt><dd>{{ report.outcomes.not_run }}</dd></div>
+    </dl>
+    <a href="/test-cases">Manage test cases</a>
+</section>
+{% endblock %}

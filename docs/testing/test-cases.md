@@ -91,7 +91,7 @@ REQ-001–003 cover domain validation; REQ-004–008 and REQ-013 cover persisten
 | CASE-012 | GET deletion confirmation, then POST; access deleted record | GET does not mutate; POST deletes; missing record returns 404 |
 | CASE-013 | Store HTML markup in a test title | Markup escaped in rendered list |
 
-CASE-001–003 are domain tests; CASE-004–009 exercise persistence; CASE-010–013 exercise HTTP. They support TC-004 and the relevant reliability checks. Relationship deletion remains unverified until relationships exist.
+CASE-001–003 are domain tests; CASE-004–009 exercise persistence; CASE-010–013 exercise HTTP. They support TC-004 and the relevant reliability checks. Relationship deletion is covered by REL-005, REL-006 and REL-011.
 
 ## Relationship cases
 
@@ -110,3 +110,21 @@ CASE-001–003 are domain tests; CASE-004–009 exercise persistence; CASE-010�
 | REL-011 | Delete linked records through existing confirmation routes | Cascading cleanup verified; GET confirmation does not mutate |
 
 REL-001–007 cover SQLite persistence and constraints. REL-008–011 exercise the HTTP workflow. These cases refine TC-005–008.
+
+## Coverage cases
+
+| ID | Input / action | Expected result |
+|---|---|---|
+| COV-001 | Empty requirements; one unlinked test | N/A, zero gaps, one test |
+| COV-002 | Four requirements without links | 0%; four gaps |
+| COV-003 | Four requirements, three covered; repeated linked ID | 75%; one gap |
+| COV-004 | Two requirements, both covered | 100%; no gaps |
+| COV-005 | Four tests with different outcomes; one covered requirement; unknown linked ID | All outcome counts equal one; unknown ID ignored |
+| COV-006 | Read three requirements, shared test and second link on one requirement | Two covered, one gap, two tests |
+| COV-007 | Unlink one of two tests, then delete the remaining linked test | Covered until last link removed; then uncovered |
+| COV-008 | Delete an uncovered requirement and then a covered requirement | Denominator recalculates; empty workspace N/A |
+| COV-009 | GET /coverage in empty workspace | 200; N/A and empty-state explanation |
+| COV-010 | GET /coverage with four requirements, three covered | 75.0%, uncovered code visible and latest outcomes counted |
+| COV-011 | Remove last link through HTTP; GET /coverage and /requirements | Both views show uncovered; coverage becomes 0.0% |
+
+COV-001–005 exercise the domain calculation, COV-006–008 exercise SQLite input loading and COV-009–011 exercise rendered HTTP behaviour. They refine TC-009 and TC-010.
