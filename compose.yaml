@@ -1,0 +1,11 @@
+services:
+  testpilot:
+    build: .
+    ports:
+      - "127.0.0.1:${TESTPILOT_PORT:-8080}:8080"
+    volumes:
+      - workspace:/app/data
+    init: true
+    stop_signal: SIGINT
+volumes:
+  workspace:

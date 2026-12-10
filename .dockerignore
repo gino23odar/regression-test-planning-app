@@ -1,0 +1,11 @@
+target
+data
+.git
+.env
+.env.*
+quality-results
+.venv-quality
+**/__pycache__
+*.db
+*.db-wal
+*.db-shm
