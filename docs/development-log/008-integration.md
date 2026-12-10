@@ -1,0 +1,7 @@
+# Workflow integration and demonstration
+
+The regression page creates a downloadable CSV directly from the plan and affected entries used to render its HTML. This avoids mismatches if records change between generation and download. The serializer emits test rows, gap rows and affected requirement rows under a common header. Fields are quoted and formula-like prefixes are neutralised for spreadsheet consumers. No result storage, additional dependency or schema change is needed.
+
+A separate fictional payment fixture supports repeatable demonstrations. The explicit seed command initializes the selected database and inserts all records and links in an immediate transaction only when both management tables are empty. Existing data is not overwritten and ordinary startup never reseeds it. The demonstration uses a separate database in the documented workflow.
+
+Four serialization tests, four seed integration tests and three HTTP tests cover the CSV structure, safety transformation, seeded graph, no-overwrite behaviour, rollback and the exported snapshot. Execution results and browser download verification have not yet been recorded for this increment. Impact and regression planning were merged on 9 December after successful Rust CI. All functional features are represented in the implementation; final acceptance verification, performance measurement and hosted deployment evidence remain outstanding.
