@@ -166,4 +166,22 @@ IMP-001–007 exercise the domain algorithm; IMP-008–009 exercise persistence;
 | REG-011 | POST empty, malformed or stale selection | 422; readable feedback; no mutation |
 | REG-012 | POST multiple roots through /impact, follow planner handoff | Selected roots retained; cycle-safe, deduplicated plan |
 
-REG-001–006 exercise the ranking domain, REG-007–008 exercise persistence and REG-009–012 exercise HTTP. These refine TC-014–017. TC-018 remains outstanding until export is available.
+REG-001–006 exercise the ranking domain, REG-007–008 exercise persistence and REG-009–012 exercise HTTP. These refine TC-014–017. TC-018 is covered by the integration cases below.
+
+## Integration and demonstration cases
+
+| ID | Input / action | Expected result |
+|---|---|---|
+| INT-001 | Export ranked tests, gaps and affected entries | Ordered records, ranks, reasons and paths retained |
+| INT-002 | Export text containing comma, quote, CRLF and Unicode | Fields quoted, embedded quotes doubled, UTF-8 retained |
+| INT-003 | Export text starting with formula-like or control characters | Apostrophe prefix neutralises common spreadsheet formula triggers |
+| INT-004 | Export a plan with no eligible tests and one gap | Header, gap and affected row retained |
+| INT-005 | Seed empty workspace; analyse R01 | Expected fixture counts, 66.7% coverage, six ranked tests and two gaps |
+| INT-006 | Edit seeded records, repeat seed and reopen database | No overwrites or duplicate records |
+| INT-007 | Seed a workspace containing only a user-created test | No fixture inserted |
+| INT-008 | Force an insertion failure during seeding | All fixture changes rolled back |
+| INT-009 | Generate demo plan through HTTP and decode download | Rendered order, reasons, gaps and paths match export |
+| INT-010 | Request initial planner or submit invalid selection | No download link |
+| INT-011 | Change a test after generating a plan | Original download remains the original snapshot; regenerated plan changes |
+
+INT-001–004 cover serialization; INT-005–008 cover transactional demo data; INT-009–011 cover integration through the rendered planner. They refine TC-018 and TC-019. Browser download compatibility remains subject to browser verification.

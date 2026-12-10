@@ -12,7 +12,7 @@ FR-07: identify a prioritised set of tests for selected changed requirements and
 - Display the ranking reason, test title, latest outcome and linked affected codes. Report affected requirements without tests separately, including their criticality.
 - A valid selection with no linked tests produces an empty plan and a gap list. Empty, malformed or stale selections are rejected with readable feedback. Repeated analysis of unchanged data yields the same ordering.
 - The planner accepts changed requirements directly or from the change impact results. The selected controls remain checked. All inputs are retrieved in a consistent read transaction; no results are persisted.
-- CSV export remains an outstanding acceptance criterion of FR-07.
+- CSV export serialises the displayed result as specified in [integration](008-integration.md).
 
 ## Acceptance criteria
 
@@ -25,4 +25,4 @@ FR-07: identify a prioritised set of tests for selected changed requirements and
 | REG-AC-05 | Affected requirement with no test and an unrelated test | Gap listed; unrelated test excluded |
 | REG-AC-06 | Multiple roots or cycles | No duplicate affected requirements or tests |
 | REG-AC-07 | Invalid selection or empty workspace | Readable validation or empty-state guidance |
-| REG-AC-08 | Export the displayed plan | Equivalent CSV rows, order, reasons and gaps (outstanding) |
+| REG-AC-08 | Export the displayed plan | Equivalent CSV rows, order, reasons and gaps |
