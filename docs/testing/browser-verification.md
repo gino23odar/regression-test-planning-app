@@ -1,0 +1,9 @@
+# Browser and usability verification
+
+The core scenario is executed against the installed Google Chrome and Mozilla Firefox through Selenium WebDriver. Each browser receives its own freshly seeded database. Browser and driver setup may require network access. The script records browser versions and actual outcomes; a driver setup failure is not a successful browser test.
+
+The browser checks cover requirement and test case creation, editing and deletion, links and dependency creation/removal, coverage, impact, regression ranking and CSV download. Results are saved locally as JSON. The fixture uses fictional data only.
+
+## Independent usability procedure (TC-020)
+
+A consenting first-time representative QA engineer or developer receives a seeded workspace and the task: identify the regression tests affected by a change to R01, review the result and download the plan. Start timing when the participant receives the task and stop when the CSV is downloaded. Do not provide navigation instructions. Record elapsed time, completion, any help and observed difficulties without identifying the participant. Inspect visible labels and accessible names of interactive controls separately. A developer self-test does not satisfy this criterion.

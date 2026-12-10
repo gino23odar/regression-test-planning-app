@@ -65,3 +65,12 @@ Dependency versions are resolved in `Cargo.lock`.
 - [Regression planning specification](docs/specifications/007-regression.md)
 
 - [Integrated workflow and export specification](docs/specifications/008-integration.md)
+
+## Quality and container verification
+
+```sh
+cargo build --locked --release
+python3 scripts/verify_quality.py
+```
+
+For actual Chrome and Firefox verification, create a Python virtual environment and install Selenium (`python -m pip install selenium`), then run `python scripts/verify_browsers.py`. Both scripts write local JSON evidence under `quality-results/`. See [quality verification](docs/testing/quality-verification.md), [browser procedure](docs/testing/browser-verification.md) and [container setup](docs/deployment.md). The Compose configuration is local-only until hosted access protection is verified.
