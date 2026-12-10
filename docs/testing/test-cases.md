@@ -148,3 +148,22 @@ COV-001–005 exercise the domain calculation, COV-006–008 exercise SQLite inp
 | IMP-013 | POST multiple roots in a cyclic graph | 200; deduplicated result and selected controls retained |
 
 IMP-001–007 exercise the domain algorithm; IMP-008–009 exercise persistence; IMP-010–013 exercise the HTTP interface. These refine TC-011–013.
+
+## Regression planning cases
+
+| ID | Input / action | Expected result |
+|---|---|---|
+| REG-001 | Shared test linked to two affected requirements, duplicate links and unrelated test | One row, both affected codes, unrelated test excluded |
+| REG-002 | Criticality 3 pass versus criticality 2 fail | Criticality 3 first |
+| REG-003 | Equal criticalities and all four statuses; two failed tests | Fail in code order, blocked, not run, pass |
+| REG-004 | Test also linked to an unaffected criticality 3 requirement | Only affected criticality used |
+| REG-005 | No eligible tests; links to missing test IDs | Empty plan; all affected requirements listed as gaps |
+| REG-006 | Reverse affected, test and link input order | Identical ranking and gap order |
+| REG-007 | Load linked tests, requirements and dependency chain from SQLite | Transitive impact feeds ranking; shared test deduplicated |
+| REG-008 | Update status and remove last link, repeat snapshot | New order and gap list reflect current data |
+| REG-009 | GET /regression in empty workspace | 200; guidance to create requirements |
+| REG-010 | POST selected root with linked tests, shared test and gap | Ranked tests, reasons, explanatory paths and gap visible |
+| REG-011 | POST empty, malformed or stale selection | 422; readable feedback; no mutation |
+| REG-012 | POST multiple roots through /impact, follow planner handoff | Selected roots retained; cycle-safe, deduplicated plan |
+
+REG-001–006 exercise the ranking domain, REG-007–008 exercise persistence and REG-009–012 exercise HTTP. These refine TC-014–017. TC-018 remains outstanding until export is available.
