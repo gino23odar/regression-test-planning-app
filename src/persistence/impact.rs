@@ -8,19 +8,25 @@ pub struct ImpactData {
     pub dependencies: Vec<DependencyEdge>,
 }
 
-pub fn load(connection: &Connection) -> rusqlite::Result<ImpactData> {
-    let tx = connection.unchecked_transaction()?;
-    let requirements = requirements::list(&tx)?;
-    let dependencies = relationships::list_dependencies(&tx)?
+// Reuse the same graph loader inside larger read transactions
+pub(super) fn read_graph(connection: &Connection) -> rusqlite::Result<ImpactData> {
+    let requirements = requirements::list(connection)?;
+    let dependencies = relationships::list_dependencies(connection)?
         .into_iter()
         .map(|edge| DependencyEdge {
             dependent_id: edge.dependent_id,
             prerequisite_id: edge.prerequisite_id,
         })
         .collect();
-    tx.commit()?;
     Ok(ImpactData {
         requirements,
         dependencies,
     })
+}
+
+pub fn load(connection: &Connection) -> rusqlite::Result<ImpactData> {
+    let tx = connection.unchecked_transaction()?;
+    let data = read_graph(&tx)?;
+    tx.commit()?;
+    Ok(data)
 }
