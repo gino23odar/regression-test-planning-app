@@ -1,0 +1,5 @@
+# Quality verification and deployment preparation
+
+The complete functional baseline was merged on 9 December 2026 after successful Rust CI. The quality increment introduces a release-binary HTTP benchmark with a synthetic graph of 100 requirements, 300 directed dependency edges and 200 tests, followed by three restart checks comparing all four business tables. Each script run uses an isolated database. The benchmark records host information and all measured durations rather than only a summary.
+
+Browser automation uses installed Chrome and Firefox with separate seeded workspaces and exercises record management, associations, dependencies, coverage, impact, ranking and CSV download. The container uses a multi-stage build, an unprivileged runtime and persistent SQLite storage, with host access limited to loopback. No public deployment is claimed. Observed benchmark, browser and container outcomes remain to be recorded. The independent usability test and hosted access/HTTPS checks are separate acceptance activities.

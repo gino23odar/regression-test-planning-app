@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Reproducible HTTP benchmark, three-restart persistence check and Chrome/Firefox acceptance automation.
+- Local container configuration and quality verification procedures.
+
+## Workflow integration — 9 December 2026
+
 - CSV download of displayed regression plan, including ranking, gaps and explanatory paths.
 - Explicit transactional seed of a fictional payment workflow; existing workspace data retained.
 - Export and demo integration tests.
