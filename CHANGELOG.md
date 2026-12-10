@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Prioritised regression planning, deduplicated linked tests and affected coverage gaps.
+- Shared graph snapshot loader and impact-to-planner workflow; domain, persistence and HTTP tests.
+
+## Change impact analysis — implementation ready for merge
+
 - Multi-source change impact analysis with cycle-safe traversal and deterministic shortest paths.
 - Change selection and explanatory results page; domain, persistence and HTTP tests.
 
