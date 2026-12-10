@@ -1,6 +1,6 @@
 # Project plan
 
-Planning revision: 9 December 2026 (Lima time).
+Planning revision: 10 December 2026 (Lima time).
 
 The original estimates were 6 hours for conception, 20 hours for development and 8 hours for finalisation. The development estimate was revised to 24 hours including submission preparation. The development submission target is revised from 8 to 10 December 2026 to allow completion and verification of the analytical workflow.
 
@@ -17,7 +17,8 @@ The original estimates were 6 hours for conception, 20 hours for development and
 | Coverage analysis | 7–8 December 2026 | 9 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/15)) |
 | Change impact analysis | 7–8 December 2026 | 9 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/16)) |
 | Regression planning | 7–8 December 2026 | 9 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/17)) |
-| Integration, quality verification and development submission | 8 December 2026 | Revised target: 10 December 2026 |
+| Workflow integration | 8 December 2026 | 9 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/18)) |
+| Quality verification and development submission | 8 December 2026 | Revised target: 10 December 2026 |
 
 The original dates are retained to show schedule variance. Core functionality and its verification take precedence over visual polish and hosted deployment verification. Unverified quality targets remain open.
 

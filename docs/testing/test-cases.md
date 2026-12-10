@@ -185,3 +185,7 @@ REG-001–006 exercise the ranking domain, REG-007–008 exercise persistence an
 | INT-011 | Change a test after generating a plan | Original download remains the original snapshot; regenerated plan changes |
 
 INT-001–004 cover serialization; INT-005–008 cover transactional demo data; INT-009–011 cover integration through the rendered planner. They refine TC-018 and TC-019. Browser download compatibility remains subject to browser verification.
+
+## Quality verification procedures
+
+The [quality specification](../specifications/009-quality.md) defines the unchanged acceptance criteria. The HTTP benchmark and restart check use isolated databases. The browser suite uses separate seeded workspaces for each browser. Actual results are recorded independently.
