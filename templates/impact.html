@@ -35,6 +35,10 @@
         {% endfor %}
         </tbody>
     </table></div>
+    <form method="post" action="/regression" class="actions">
+        {% for choice in choices %}{% if choice.selected %}<input type="hidden" name="changed_{{ choice.requirement.id }}" value="1">{% endif %}{% endfor %}
+        <button type="submit">Generate regression plan</button>
+    </form>
     <p><a href="/relationships">Review dependencies</a> · <a href="/coverage">Review coverage</a></p>
 </section>
 {% endif %}
