@@ -15,9 +15,9 @@ use crate::{
     persistence::impact,
 };
 
-struct Choice {
-    requirement: Requirement,
-    selected: bool,
+pub(super) struct Choice {
+    pub(super) requirement: Requirement,
+    pub(super) selected: bool,
 }
 
 #[derive(Template)]
@@ -50,7 +50,7 @@ pub(super) fn parse_selection(fields: HashMap<String, String>) -> Result<Vec<i64
     Ok(ids)
 }
 
-fn choices(requirements: Vec<Requirement>, selected: &[i64]) -> Vec<Choice> {
+pub(super) fn choices(requirements: Vec<Requirement>, selected: &[i64]) -> Vec<Choice> {
     let selected: HashSet<_> = selected.iter().copied().collect();
     requirements
         .into_iter()

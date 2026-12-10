@@ -7,14 +7,14 @@
 | FR-03 | `src/persistence/relationships.rs`, `src/web/relationships.rs` and both management views | TC-005–006, TC-008, REL-001–002, REL-005–008, REL-010–011 | Merged; Rust CI passed |
 | FR-04 | `src/persistence/relationships.rs`, `src/web/relationships.rs`, `migrations/003_relationships.sql` | TC-007–008, REL-003–005, REL-007, REL-009–011 | Merged; Rust CI passed |
 | FR-05 | `src/domain/coverage.rs`, `src/persistence/coverage.rs`, `src/web/coverage.rs`, `templates/coverage.html` | TC-009–010, COV-001–011 | Merged; Rust CI passed |
-| FR-06 | `src/domain/impact.rs`, `src/persistence/impact.rs`, `src/web/impact.rs`, `templates/impact.html` | TC-011–013, IMP-001–013 | Implemented; execution not recorded |
-| FR-07 | Not implemented | TC-014–018 | Open |
+| FR-06 | `src/domain/impact.rs`, `src/persistence/impact.rs`, `src/web/impact.rs`, `templates/impact.html` | TC-011–013, IMP-001–013 | Implementation ready for merge; CI not yet recorded |
+| FR-07 | `src/domain/regression.rs`, `src/persistence/regression.rs`, `src/web/regression.rs`, `templates/regression.html` | TC-014–017, REG-001–012; TC-018 | Ranking and gaps implemented; execution and CSV export outstanding |
 | FR-08 | Fictional payment test fixtures | TC-019 | Full seed outstanding |
 | NFR-01 | Labelled forms | TC-020 | Core workflow timing outstanding |
 | NFR-02 | Not measured | TC-021 | Open |
 | NFR-03 | Startup, migration and CRUD checks | TC-022–023, FND-008–009, REQ-004–008, CASE-004–009 | Partial evidence; restart and rollback checks outstanding |
 | NFR-04 | Local binding and form validation | TC-024–025 | Hosted access and HTTPS outstanding |
-| NFR-05 | Domain separation, CI, automated tests | TC-026–027 | Coverage baseline Rust CI passed; impact verification outstanding |
+| NFR-05 | Domain separation, CI, automated tests | TC-026–027 | Coverage baseline Rust CI passed; impact and regression verification records outstanding |
 | NFR-06 | Not verified | TC-028–029 | Open |
 
 See the [test catalogue](../testing/test-cases.md) and [development records](../development-log/) for concrete cases and recorded outcomes.
