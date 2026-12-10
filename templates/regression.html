@@ -21,6 +21,10 @@
 </form>
 {% endif %}
 {% if analyzed %}
+<div class="actions">
+    <a class="button" href="{{ csv_url }}" download="testpilot-regression.csv">Download CSV</a>
+    <span>Exports this displayed plan.</span>
+</div>
 <section aria-labelledby="ranked-tests">
     <h2 id="ranked-tests">Ranked tests: {{ plan.tests.len() }}</h2>
     <p>Each test appears once. The plan is advisory and does not execute tests.</p>

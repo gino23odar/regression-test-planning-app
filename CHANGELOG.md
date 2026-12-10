@@ -2,10 +2,16 @@
 
 ## Unreleased
 
+- CSV download of displayed regression plan, including ranking, gaps and explanatory paths.
+- Explicit transactional seed of a fictional payment workflow; existing workspace data retained.
+- Export and demo integration tests.
+
+## Regression planning — 9 December 2026
+
 - Prioritised regression planning, deduplicated linked tests and affected coverage gaps.
 - Shared graph snapshot loader and impact-to-planner workflow; domain, persistence and HTTP tests.
 
-## Change impact analysis — implementation ready for merge
+## Change impact analysis — 9 December 2026
 
 - Multi-source change impact analysis with cycle-safe traversal and deterministic shortest paths.
 - Change selection and explanatory results page; domain, persistence and HTTP tests.

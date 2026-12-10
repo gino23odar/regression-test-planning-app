@@ -4,7 +4,7 @@ A lightweight web application for tracing requirements to tests and planning reg
 
 ## Status
 
-Requirements and test cases can be created, edited, listed and deleted. Test cases store the latest manually recorded outcome. Requirement-to-test links and directed requirement dependencies can be managed in the workspace. Coverage shows linked requirements, gaps and latest test outcomes. Change impact analysis identifies selected requirements and their transitive dependents with explanatory paths. Regression planning ranks linked tests by affected criticality, outcome and code, with uncovered affected requirements shown separately. CSV export remains outstanding. The application is intended for local development until hosted access protection is configured.
+Requirements and test cases can be created, edited, listed and deleted. Test cases store the latest manually recorded outcome. Requirement-to-test links and directed requirement dependencies can be managed in the workspace. Coverage shows linked requirements, gaps and latest test outcomes. Change impact analysis identifies selected requirements and their transitive dependents with explanatory paths. Regression planning ranks linked tests by affected criticality, outcome and code, with uncovered affected requirements shown separately. A CSV download captures the displayed plan, including ranking reasons, coverage gaps and impact paths. Fictional demo data can be loaded explicitly into an empty workspace. The application is intended for local development until hosted access protection is configured.
 
 ## Local development
 
@@ -22,6 +22,17 @@ Default address: http://127.0.0.1:8080/. The workspace pages are `/requirements`
 | `TESTPILOT_DB` | `data/testpilot.db` |
 
 Relative database paths resolve from the working directory. Settings are read from the process environment; `.env.example` documents them. Local databases are excluded from version control.
+
+## Demonstration workspace
+
+The optional demo uses a separate database file and does not modify the default workspace:
+
+```sh
+TESTPILOT_DB=data/demo.db cargo run --locked -- --seed-demo
+TESTPILOT_DB=data/demo.db cargo run --locked
+```
+
+The seed command exits after inserting the data. It skips any nonempty workspace; normal startup never reseeds records. Selecting R01 in the regression planner produces six ranked tests and two coverage gaps. The download is a snapshot of the displayed plan. Spreadsheet formula-like text is prefixed for safety. See [demonstration scenario](docs/demo-workflow.md) for expected results.
 
 ## Verification
 
@@ -52,3 +63,5 @@ Dependency versions are resolved in `Cargo.lock`.
 - [Change impact specification](docs/specifications/006-impact.md)
 
 - [Regression planning specification](docs/specifications/007-regression.md)
+
+- [Integrated workflow and export specification](docs/specifications/008-integration.md)

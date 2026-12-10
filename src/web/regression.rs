@@ -10,6 +10,7 @@ use super::{
 };
 use crate::{
     domain::{
+        export,
         impact::{ImpactEntry, analyze},
         regression::{RegressionPlan, rank},
     },
@@ -24,6 +25,7 @@ struct RegressionPage {
     plan: RegressionPlan,
     analyzed: bool,
     error: String,
+    csv_url: String,
 }
 
 pub(super) fn routes() -> Router<AppState> {
@@ -39,6 +41,7 @@ async fn show(State(state): State<AppState>) -> WebResult {
             plan: RegressionPlan::default(),
             analyzed: false,
             error: String::new(),
+            csv_url: String::new(),
         },
         StatusCode::OK,
     )
@@ -69,6 +72,11 @@ async fn calculate(
             StatusCode::UNPROCESSABLE_ENTITY,
         ),
     };
+    let csv_url = if analyzed {
+        export::download_url(&export::serialize(&plan, &entries))
+    } else {
+        String::new()
+    };
     render(
         RegressionPage {
             choices: choices(data.graph.requirements, &selected),
@@ -76,6 +84,7 @@ async fn calculate(
             plan,
             analyzed,
             error,
+            csv_url,
         },
         status,
     )
