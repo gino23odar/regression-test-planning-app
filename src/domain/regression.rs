@@ -114,3 +114,118 @@ pub fn rank(
         gaps,
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn requirement(id: i64, criticality: u8) -> ImpactEntry {
+        ImpactEntry {
+            requirement: Requirement {
+                id,
+                code: format!("R{id}"),
+                title: "Payment".into(),
+                description: "Validate payment".into(),
+                criticality,
+            },
+            changed: true,
+            path: vec![format!("R{id}")],
+        }
+    }
+
+    fn test(id: i64, status: TestStatus) -> TestCase {
+        TestCase {
+            id,
+            code: format!("T{id:02}"),
+            title: "Payment test".into(),
+            steps: "Enter card".into(),
+            expected_result: "Approved".into(),
+            status,
+        }
+    }
+
+    fn link(requirement_id: i64, test_case_id: i64) -> TestAssociation {
+        TestAssociation {
+            requirement_id,
+            test_case_id,
+        }
+    }
+
+    fn ids(plan: &RegressionPlan) -> Vec<i64> {
+        plan.tests.iter().map(|row| row.test_case.id).collect()
+    }
+
+    #[test]
+    fn shared_tests_appear_once_with_all_affected_codes() {
+        let plan = rank(
+            &[requirement(1, 2), requirement(2, 3)],
+            &[test(1, TestStatus::Pass), test(2, TestStatus::Fail)],
+            &[link(2, 1), link(1, 1), link(1, 1), link(99, 2)],
+        );
+        assert_eq!(ids(&plan), vec![1]);
+        assert_eq!(plan.tests[0].affected_codes, vec!["R1", "R2"]);
+        assert_eq!(plan.tests[0].max_criticality, 3);
+        assert!(plan.gaps.is_empty());
+    }
+
+    #[test]
+    fn criticality_takes_precedence_over_status() {
+        let plan = rank(
+            &[requirement(1, 3), requirement(2, 2)],
+            &[test(1, TestStatus::Pass), test(2, TestStatus::Fail)],
+            &[link(1, 1), link(2, 2)],
+        );
+        assert_eq!(ids(&plan), vec![1, 2]);
+    }
+
+    #[test]
+    fn equal_criticality_orders_all_statuses_then_code() {
+        let tests = [
+            test(4, TestStatus::NotRun),
+            test(5, TestStatus::Pass),
+            test(2, TestStatus::Fail),
+            test(3, TestStatus::Blocked),
+            test(1, TestStatus::Fail),
+        ];
+        let links: Vec<_> = tests.iter().map(|test| link(1, test.id)).collect();
+        let plan = rank(&[requirement(1, 2)], &tests, &links);
+        assert_eq!(ids(&plan), vec![1, 2, 3, 4, 5]);
+    }
+
+    #[test]
+    fn unaffected_links_do_not_contribute_to_rank() {
+        let plan = rank(
+            &[requirement(1, 1), requirement(2, 2)],
+            &[test(1, TestStatus::Fail), test(2, TestStatus::Pass)],
+            &[link(1, 1), link(99, 1), link(2, 2)],
+        );
+        assert_eq!(ids(&plan), vec![2, 1]);
+        assert_eq!(plan.tests[1].max_criticality, 1);
+        assert_eq!(plan.tests[1].affected_codes, vec!["R1"]);
+    }
+
+    #[test]
+    fn missing_tests_do_not_hide_coverage_gaps() {
+        let plan = rank(&[requirement(2, 1), requirement(1, 3)], &[], &[link(1, 99)]);
+        assert!(plan.tests.is_empty());
+        assert_eq!(
+            plan.gaps.iter().map(|gap| gap.id).collect::<Vec<_>>(),
+            vec![1, 2]
+        );
+        assert_eq!(rank(&[], &[], &[]), RegressionPlan::default());
+    }
+
+    #[test]
+    fn ranking_and_gaps_are_independent_of_input_order() {
+        let mut affected = [requirement(3, 3), requirement(1, 2), requirement(2, 2)];
+        let mut tests = [test(2, TestStatus::Fail), test(1, TestStatus::Fail)];
+        let mut links = [link(2, 2), link(1, 1), link(2, 1)];
+        let expected = rank(&affected, &tests, &links);
+        affected.reverse();
+        tests.reverse();
+        links.reverse();
+        assert_eq!(rank(&affected, &tests, &links), expected);
+        assert_eq!(ids(&expected), vec![1, 2]);
+        assert_eq!(expected.gaps[0].id, 3);
+    }
+}
