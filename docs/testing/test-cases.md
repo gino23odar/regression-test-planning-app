@@ -51,7 +51,7 @@ Expected results are specifications, not observed outcomes. FND-001–009 passed
 | TC-026 | NFR-05 | Run full CI, Clippy and tests | All specified checks pass, no warnings |
 | TC-027 | NFR-05 | Inspect ranking dependencies; change ranking order in isolated verification if needed | No HTTP/persistence changes necessary |
 | TC-028 | NFR-06 | Fresh clone, documented container installation and startup | App usable, data persistent |
-| TC-029 | NFR-06 | Run core Playwright flow in Google Chrome and Firefox | All scenarios pass; versions recorded |
+| TC-029 | NFR-06 | Run core Selenium WebDriver flow in Google Chrome and Firefox | All scenarios pass; versions recorded |
 
 ## Requirements management cases
 
