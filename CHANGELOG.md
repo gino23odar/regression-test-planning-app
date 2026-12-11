@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Live workspace overview, searchable management lists, status and criticality indicators, and consistent management and analysis layouts.
+
 - Constellation Atlas styling, record inspection, search, filters, neighbourhood focus and change impact highlighting.
 
 - Read-only relationship Atlas with a local SVG force layout, typed graph records, viewport controls and a textual alternative.

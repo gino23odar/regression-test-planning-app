@@ -193,6 +193,35 @@ def run(browser,binary,root):
             assert 'Expected result' in driver.find_element(By.ID, 'atlas-detail-fields').text
             assert not driver.find_element(By.ID, 'atlas-impact').is_displayed()
             driver.find_element(By.ID, 'atlas-clear').click()
+            # Workspace redesign: live summary and local filters.
+            go('/')
+            for key, expected in {'requirements':'6','tests':'7','coverage':'66.7%','gaps':'2','pass':'3','fail':'2','blocked':'1','not-run':'1'}.items():
+                assert driver.find_element(By.ID, f'dashboard-{key}').text == expected
+            go('/requirements')
+            wait.until(EC.visibility_of_element_located((By.ID, 'requirements-table-search')))
+            field('requirements-table-search', 'receipt')
+            assert driver.find_element(By.ID, 'requirements-table-count').text == '1 of 6 records'
+            driver.find_element(By.CSS_SELECTOR, '[data-record-filter="requirements-table"] button').click()
+            Select(driver.find_element(By.ID, 'requirements-table-filter')).select_by_value('uncovered')
+            assert driver.find_element(By.ID, 'requirements-table-count').text == '2 of 6 records'
+            field('requirements-table-search', 'no-such-record-xyz')
+            assert driver.find_element(By.ID, 'requirements-table-empty').is_displayed()
+            driver.find_element(By.CSS_SELECTOR, '[data-record-filter="requirements-table"] button').click()
+            assert driver.find_element(By.ID, 'requirements-table-count').text == '6 of 6 records'
+            go('/test-cases')
+            wait.until(EC.visibility_of_element_located((By.ID, 'test-cases-table-filter')))
+            Select(driver.find_element(By.ID, 'test-cases-table-filter')).select_by_value('fail')
+            assert driver.find_element(By.ID, 'test-cases-table-count').text == '2 of 7 records'
+            driver.find_element(By.CSS_SELECTOR, '[data-record-filter="test-cases-table"] button').click()
+            assert driver.find_element(By.ID, 'test-cases-table-count').text == '7 of 7 records'
+            original_size = driver.get_window_size()
+            try:
+                driver.set_window_size(390, 844)
+                for path in ['/', '/requirements', '/test-cases', '/relationships', '/coverage', '/impact', '/regression']:
+                    go(path)
+                    assert driver.execute_script('return document.documentElement.scrollWidth <= window.innerWidth'), f'Horizontal page overflow: {path}'
+            finally:
+                driver.set_window_size(original_size['width'], original_size['height'])
             go('/requirements/new')
             wait.until(EC.presence_of_element_located(
                 (By.CSS_SELECTOR, '#workspace-nav a[href="/requirements"][aria-current="page"]')
@@ -221,7 +250,7 @@ def run(browser,binary,root):
             assert [r['code'] for r in records if r['kind']=='test']==codes
             assert [r['code'] for r in records if r['kind']=='gap']==['R04','R06']
             assert len([r for r in records if r['kind']=='affected'])==5
-            return {'browser':browser,'webdriver_browser_name':driver.capabilities['browserName'],'version':driver.capabilities['browserVersion'],'passed':True,'ui_foundation_passed':True,'ranked_codes':codes,'atlas_foundation_passed':True,'interactive_atlas_passed':True}
+            return {'browser':browser,'webdriver_browser_name':driver.capabilities['browserName'],'version':driver.capabilities['browserVersion'],'passed':True,'ui_foundation_passed':True,'ranked_codes':codes,'atlas_foundation_passed':True,'interactive_atlas_passed':True,'workspace_redesign_passed':True}
     except Exception:
         print(f'[{browser}] Last URL: {driver.current_url}', flush=True)
         raise

@@ -96,3 +96,7 @@ For actual Chrome and Firefox verification, create a Python virtual environment 
 Open `/atlas` to explore the actual workspace as a graph. Solid arrows run from prerequisite to dependent; dashed lines show test associations. Hover or focus a node to reveal its title. Fit, zoom, pan and drag are local presentation operations. The text view provides an alternative and remains available above the interactive rendering limit. See [Atlas specification](docs/specifications/012-atlas-foundation.md) and [verification cases](docs/testing/atlas-foundation.md).
 
 The interactive Atlas includes a record inspector, search by code or title, node and edge filters, neighbourhood focus and read-only change impact highlighting. Motion is optional. Reload the Atlas after editing the workspace. See [interactive Atlas specification](docs/specifications/013-interactive-atlas.md) and [verification](docs/testing/interactive-atlas.md).
+
+## Workspace overview and management
+
+The overview displays live structural coverage and test outcome statistics. Requirements and test cases can be searched and filtered locally; clearing filters restores all rendered rows. The core management and analysis workflows remain server-rendered. See [workspace presentation specification](docs/specifications/014-workspace-redesign.md) and [verification cases](docs/testing/workspace-redesign.md).
