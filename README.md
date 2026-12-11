@@ -2,7 +2,7 @@
 
 A lightweight web application for tracing requirements to tests and planning regression testing in small development teams.
 
-**Development baseline:** v0.5.0
+**Development baseline:** v0.6.0
 
 The workspace uses a shared dark theme and responsive navigation. The sidebar can be switched to a compact view; core pages remain server-rendered and usable without JavaScript.
 
@@ -45,6 +45,7 @@ cargo fmt --all -- --check
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --all-targets
 cargo build --locked --release
+python scripts/verify_release_ui.py --browsers chromium firefox
 ```
 
 Dependency versions are resolved in `Cargo.lock`.
@@ -81,6 +82,11 @@ Dependency versions are resolved in `Cargo.lock`.
 - [Container deployment](docs/deployment.md)
 
 - [UI foundation specification](docs/specifications/011-ui-foundation.md), [UI verification cases](docs/testing/ui-foundation.md) and [development record](docs/development-log/011-ui-foundation.md)
+
+- [Release verification specification](docs/specifications/015-release-verification.md)
+- [Release verification cases](docs/testing/release-verification.md)
+- [Release verification record](docs/development-log/015-release-verification.md)
+- [Development release evidence](docs/testing/evidence/v0.6.0/)
 
 ## Quality and container verification
 

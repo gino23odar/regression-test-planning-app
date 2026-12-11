@@ -19,3 +19,5 @@ The browser scenario also checks record inspection, search, neighbourhood focus,
 ## Workspace presentation
 
 The browser suite checks live dashboard values, combined local list filters, empty matches, reset behaviour and narrow layouts across the management and analysis pages. See [workspace presentation verification](workspace-redesign.md).
+
+The supplementary [release UI checks](release-verification.md) exercise the synthetic 300-node Atlas, oversized fallback and sampled accessible names.
