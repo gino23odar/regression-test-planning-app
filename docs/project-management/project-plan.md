@@ -1,8 +1,8 @@
 # Project plan
 
-Planning revision: 10 December 2026 (Lima time).
+Planning revision: 11 December 2026 (Lima time).
 
-The original estimates were 6 hours for conception, 20 hours for development and 8 hours for finalisation. The development estimate was revised to 24 hours including submission preparation. The development submission target is revised from 8 to 10 December 2026 to allow completion and verification of the analytical workflow.
+The original estimates were 6 hours for conception, 20 hours for development and 8 hours for finalisation. The development estimate was revised to 24 hours including submission preparation. The development submission target was initially revised from 8 to 10 December 2026 to allow completion and verification of the analytical workflow, and subsequently to 11 December 2026.
 
 ## Milestones
 
@@ -19,10 +19,22 @@ The original estimates were 6 hours for conception, 20 hours for development and
 | Regression planning | 7–8 December 2026 | 9 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/17)) |
 | Workflow integration | 8 December 2026 | 9 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/18)) |
 | Quality verification implementation | 10 December 2026 | 10 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/19)) |
-| Development baseline preparation | 11 December 2026 | In progress |
-| Development submission | 11 December 2026 | Pending submission |
+| Development baseline preparation | 11 December 2026 | 11 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/20)) |
+| Development submission | 11 December 2026 | Revised target: 11 December 2026 |
 
 The original dates are retained to show schedule variance. Core functionality and its verification take precedence over visual polish and hosted deployment verification. Unverified quality targets remain open.
+
+## User experience enhancement
+
+The core development baseline was merged on 11 December 2026. I decided to improve the workspace presentation and add a read-only visualisation of existing requirement and test relationships before preparing the development release. The original functional scope and acceptance targets remain unchanged. The additional estimated effort is 10–17 hours; the revised submission target is 13 December 2026.
+
+| Milestone | Planned completion | Actual completion / status |
+|---|---|---|
+| Shared UI foundation | 11 December 2026 | In progress |
+| Relationship visualisation foundation | 11 December 2026 | Planned |
+| Interactive relationship visualisation | 12 December 2026 | Planned |
+| Workspace page refinement | 12 December 2026 | Planned |
+| UI verification and release preparation | 11 December 2026 | Planned |
 
 ## Finalisation
 

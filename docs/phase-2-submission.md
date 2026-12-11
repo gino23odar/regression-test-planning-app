@@ -1,7 +1,7 @@
 # Development milestone deliverables
 
 Original target: 8 December 2026.
-Revised target: 11 December 2026.
+Current planned target: 11 December 2026, following the user experience enhancement.
 
 ## Development submission
 
