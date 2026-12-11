@@ -26,6 +26,19 @@ async fn home_renders_html() {
     let html = std::str::from_utf8(&body).unwrap();
     assert!(html.contains("TestPilot"));
     assert!(html.contains("Requirements management is available"));
+    assert!(html.contains("Skip to main content"));
+    assert!(html.contains("aria-label=\"Main navigation\""));
+    assert!(html.contains("/static/js/shell.js"));
+    for path in [
+        "/requirements",
+        "/test-cases",
+        "/relationships",
+        "/coverage",
+        "/impact",
+        "/regression",
+    ] {
+        assert!(html.contains(&format!("href=\"{path}\"")));
+    }
 }
 
 #[tokio::test]
@@ -44,6 +57,19 @@ async fn stylesheet_is_served_as_css() {
         response.headers()[header::CONTENT_TYPE],
         "text/css; charset=utf-8"
     );
+}
+
+#[tokio::test]
+async fn shell_script_is_served_as_javascript() {
+    let response = get("/static/js/shell.js").await;
+    assert_eq!(response.status(), StatusCode::OK);
+    assert_eq!(
+        response.headers()[header::CONTENT_TYPE],
+        "text/javascript; charset=utf-8"
+    );
+    let body = to_bytes(response.into_body(), 64 * 1024).await.unwrap();
+    let script = std::str::from_utf8(&body).unwrap();
+    assert!(script.contains("sidebar-toggle"));
 }
 
 #[tokio::test]
