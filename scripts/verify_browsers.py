@@ -159,6 +159,40 @@ def run(browser,binary,root):
             driver.find_element(By.CSS_SELECTOR, '#atlas-list summary').click()
             assert len(driver.find_elements(By.CSS_SELECTOR, '#atlas-records li')) == 13
             assert len(driver.find_elements(By.CSS_SELECTOR, '#atlas-links li')) == 13
+            # Interactive Atlas verification follows the original graph checks.
+            driver.find_element(By.CSS_SELECTOR, '#atlas-list summary').click()
+            first = driver.find_element(By.CSS_SELECTOR, '.atlas-node[data-key="requirement:1"]')
+            driver.execute_script('arguments[0].focus()', first)
+            first.send_keys('\ue007')
+            wait.until(EC.visibility_of_element_located((By.ID, 'atlas-inspector')))
+            assert driver.find_element(By.ID, 'atlas-detail-title').text == 'Authorise payment'
+            assert 'Structural coverage' in driver.find_element(By.ID, 'atlas-detail-fields').text
+            driver.find_element(By.ID, 'atlas-impact').click()
+            wait.until(lambda d: '5 affected requirements · 6 linked tests' in d.find_element(By.ID, 'atlas-impact-status').text)
+            assert len(driver.find_elements(By.CSS_SELECTOR, '.atlas-node.is-highlighted')) == 11
+            driver.find_element(By.ID, 'atlas-clear').click()
+            field('atlas-search', 'receipt')
+            Select(driver.find_element(By.ID, 'atlas-search-results')).select_by_value('requirement:3')
+            driver.find_element(By.ID, 'atlas-find').click()
+            assert driver.find_element(By.ID, 'atlas-detail-code').text == 'R03'
+            driver.find_element(By.ID, 'atlas-focus').click()
+            Select(driver.find_element(By.ID, 'atlas-depth')).select_by_value('1')
+            assert len(driver.find_elements(By.CSS_SELECTOR, '.atlas-node.is-dimmed')) > 0
+            Select(driver.find_element(By.ID, 'atlas-type')).select_by_value('gap')
+            assert len(driver.find_elements(By.CSS_SELECTOR, '.atlas-node:not(.is-filtered)')) == 2
+            Select(driver.find_element(By.ID, 'atlas-type')).select_by_value('fail')
+            assert len(driver.find_elements(By.CSS_SELECTOR, '.atlas-node:not(.is-filtered)')) == 2
+            driver.find_element(By.ID, 'atlas-clear').click()
+            Select(driver.find_element(By.ID, 'atlas-edge-type')).select_by_value('dependency')
+            assert len(driver.find_elements(By.CSS_SELECTOR, '.atlas-edge:not(.is-filtered)')) == 4
+            driver.find_element(By.ID, 'atlas-clear').click()
+            test_node = driver.find_element(By.CSS_SELECTOR, '.atlas-node[data-key="test:1"]')
+            driver.execute_script('arguments[0].focus()', test_node)
+            test_node.send_keys('\ue007')
+            assert driver.find_element(By.ID, 'atlas-detail-code').text == 'T01'
+            assert 'Expected result' in driver.find_element(By.ID, 'atlas-detail-fields').text
+            assert not driver.find_element(By.ID, 'atlas-impact').is_displayed()
+            driver.find_element(By.ID, 'atlas-clear').click()
             go('/requirements/new')
             wait.until(EC.presence_of_element_located(
                 (By.CSS_SELECTOR, '#workspace-nav a[href="/requirements"][aria-current="page"]')
@@ -187,7 +221,7 @@ def run(browser,binary,root):
             assert [r['code'] for r in records if r['kind']=='test']==codes
             assert [r['code'] for r in records if r['kind']=='gap']==['R04','R06']
             assert len([r for r in records if r['kind']=='affected'])==5
-            return {'browser':browser,'webdriver_browser_name':driver.capabilities['browserName'],'version':driver.capabilities['browserVersion'],'passed':True,'ui_foundation_passed':True,'ranked_codes':codes,'atlas_foundation_passed':True}
+            return {'browser':browser,'webdriver_browser_name':driver.capabilities['browserName'],'version':driver.capabilities['browserVersion'],'passed':True,'ui_foundation_passed':True,'ranked_codes':codes,'atlas_foundation_passed':True,'interactive_atlas_passed':True}
     except Exception:
         print(f'[{browser}] Last URL: {driver.current_url}', flush=True)
         raise

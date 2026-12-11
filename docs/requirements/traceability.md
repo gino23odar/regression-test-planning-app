@@ -31,3 +31,5 @@ is retained in the [evidence directory](../testing/evidence/).
 These results describe the core development baseline. The [UI foundation verification](../testing/ui-foundation.md) supplements the existing acceptance cases. Applicable browser and quality checks are repeated for the updated release; historical evidence is retained.
 
 The read-only Atlas extends the presentation of FR-03 and FR-04 and displays structural coverage from FR-05. See [Atlas foundation verification](../testing/atlas-foundation.md) (AT-001–008). These checks supplement NFR-01 and NFR-06 without replacing their acceptance criteria.
+
+The [interactive Atlas cases](../testing/interactive-atlas.md) (IA-001–008) supplement FR-01–06 and NFR-01/06. The impact highlight uses the existing FR-06 algorithm. No original acceptance criteria are changed.
