@@ -197,3 +197,5 @@ The [Atlas foundation cases](atlas-foundation.md) supplement the functional rela
 The [interactive Atlas cases](interactive-atlas.md) (IA-001–008) supplement the Atlas foundation verification.
 
 The [workspace presentation cases](workspace-redesign.md) (WR-001–007) supplement the existing UI and functional scenarios.
+
+See [development release verification](release-verification.md) for supplementary cases RV-001–008.

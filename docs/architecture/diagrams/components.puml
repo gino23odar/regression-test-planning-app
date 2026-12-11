@@ -2,7 +2,7 @@
 
 skinparam componentStyle uml2
 
-component "Browser\nHTML / CSS" as Browser
+component "Browser\nHTML / CSS / JavaScript" as Browser
 
 rectangle "TestPilot — Rust application" {
 

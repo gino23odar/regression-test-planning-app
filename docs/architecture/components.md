@@ -18,3 +18,5 @@ The Atlas reuses the transactional regression snapshot loader and exposes a read
 The Atlas inspector, search, filters and neighbourhood focus run in `static/js/atlas.js`. The JSON endpoint includes existing record fields. The read-only impact endpoint in `src/web/atlas.rs` invokes the existing impact domain algorithm and snapshot loader; no derived state is persisted.
 
 The overview handler in `src/web/mod.rs` uses the existing transactional coverage loader and domain summary. Local list filtering runs in `static/js/shell.js` over the rendered records; it does not make database requests. Shared presentation components are defined in `static/css/styles.css`.
+
+The overview reuses the transactional coverage loader and coverage calculation. Management list filters and Atlas interactions execute in local JavaScript; impact highlighting reuses the domain impact algorithm.
