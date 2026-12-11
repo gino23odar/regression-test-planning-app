@@ -5,23 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}TestPilot{% endblock %}</title>
     <link rel="stylesheet" href="/static/css/styles.css">
+    <script src="/static/js/shell.js" defer></script>
 </head>
 <body>
-    <header class="site-header">
-        <nav class="container" aria-label="Main navigation">
-            <a class="brand" href="/">TestPilot</a>
-            <a href="/">Overview</a>
-            <a href="/requirements">Requirements</a>
-            <a href="/test-cases">Test cases</a>
-            <a href="/relationships">Relationships</a>
-            <a href="/coverage">Coverage</a>
-            <a href="/impact">Change impact</a>
-            <a href="/regression">Regression planner</a>
-        </nav>
-    </header>
-    <main class="container" id="main-content">
-        {% block content %}{% endblock %}
-    </main>
-    <footer class="container footer">TestPilot · Development preview</footer>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="app-shell" id="app-shell">
+        <aside class="sidebar" aria-label="Workspace navigation">
+            <a class="brand" href="/" aria-label="TestPilot home">
+                <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3 29 10 16 17 3 10 16 3Z" fill="currentColor"/><path d="m4 15 12 7 12-7M4 21l12 7 12-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="nav-label">TestPilot<small>QA workspace</small></span>
+            </a>
+            <div class="sidebar-divider"></div>
+            <p class="nav-caption" aria-hidden="true">WORKSPACE</p>
+            <nav id="workspace-nav" class="workspace-nav" aria-label="Main navigation">
+                <a href="/" data-nav="overview" title="Overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-label">Overview</span></a>
+                <a href="/requirements" data-nav="requirements" title="Requirements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h6"/></svg><span class="nav-label">Requirements</span></a>
+                <a href="/test-cases" data-nav="test-cases" title="Test cases"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg><span class="nav-label">Test cases</span></a>
+                <a href="/relationships" data-nav="relationships" title="Relationships"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10 7-4M8 14l7 4"/></svg><span class="nav-label">Relationships</span></a>
+                <a href="/coverage" data-nav="coverage" title="Coverage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M9 20V5M14 20v-7M19 20V8M3 20h18"/></svg><span class="nav-label">Coverage</span></a>
+                <a href="/impact" data-nav="impact" title="Change impact"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4"/><path d="m11 13 9-9M17 4h3v3"/></svg><span class="nav-label">Change impact</span></a>
+                <a href="/regression" data-nav="regression" title="Regression planner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 4 15 8-15 8zM9 12h6"/></svg><span class="nav-label">Regression planner</span></a>
+            </nav>
+            <div class="sidebar-footer"><span class="workspace-dot" aria-hidden="true"></span><span class="nav-label">Local workspace</span></div>
+        </aside>
+        <div class="workspace">
+            <header class="workspace-header">
+                <div class="header-start">
+                    <button class="icon-button" id="sidebar-toggle" type="button" aria-label="Compact navigation" aria-pressed="false" aria-controls="workspace-nav" title="Compact navigation" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+                    <span class="breadcrumb">Workspace</span><span class="breadcrumb-separator" aria-hidden="true">/</span><span id="current-page" class="current-page">TestPilot</span>
+                </div>
+                <span class="header-status"><span class="workspace-dot" aria-hidden="true"></span>Development preview</span>
+            </header>
+            <main class="container" id="main-content" tabindex="-1">
+                {% block content %}{% endblock %}
+            </main>
+            <footer class="container footer">TestPilot <span aria-hidden="true">·</span> Development preview</footer>
+        </div>
+    </div>
 </body>
 </html>
