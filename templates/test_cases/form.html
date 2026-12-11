@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block title %}{{ heading }} | TestPilot{% endblock %}
 {% block content %}
-<section class="intro"><h1>{{ heading }}</h1></section>
+<section class="intro"><p class="eyebrow">Workspace / Test cases</p><h1>{{ heading }}</h1><p><a href="/test-cases">← Back to test cases</a></p></section>
 {% if !error.is_empty() %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
-<form class="editor" method="post" action="{{ action }}">
+<form class="editor record-editor" method="post" action="{{ action }}">
     <label for="code">Code</label><input id="code" name="code" value="{{ fields.code }}" required>
     <label for="title">Title</label><input id="title" name="title" value="{{ fields.title }}" required>
     <label for="steps">Test steps</label><textarea id="steps" name="steps" rows="5" required>{{ fields.steps }}</textarea>

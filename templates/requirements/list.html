@@ -1,19 +1,25 @@
 {% extends "base.html" %}
 {% block title %}Requirements | TestPilot{% endblock %}
 {% block content %}
-<section class="intro">
-    <h1>Requirements</h1>
-    <p>Manage the requirements and their business criticality.</p>
-    <a class="button" href="/requirements/new">New requirement</a> <a href="/relationships">Manage relationships</a> <a href="/coverage">Review coverage</a>
+<section class="intro page-heading">
+    <div><p class="eyebrow">Workspace / Manage</p><h1>Requirements</h1><p>Manage business requirements, criticality and test coverage.</p></div>
+    <div class="actions page-actions"><a class="button secondary" href="/relationships">Manage relationships</a><a class="button secondary" href="/coverage">Review coverage</a><a class="button" href="/requirements/new">New requirement</a></div>
 </section>
 {% if requirements.is_empty() %}
 <p class="notice">No requirements yet. Create a requirement to start the workspace.</p>
 {% else %}
-<div class="table-wrap"><table>
+<div class="record-tools" data-record-filter="requirements-table" hidden>
+    <label for="requirements-table-search">Search records<input id="requirements-table-search" type="search" placeholder="Search code, title or details…" autocomplete="off"></label>
+    <label for="requirements-table-filter">Coverage<select id="requirements-table-filter"><option value="all">All records</option><option value="covered">Covered</option><option value="uncovered">Uncovered</option></select></label>
+    <button type="button" class="button secondary">Clear filters</button>
+    <output id="requirements-table-count" aria-live="polite"></output>
+</div>
+<p class="notice record-empty" id="requirements-table-empty" hidden>No records match the current filters.</p>
+<div class="table-wrap"><table class="record-table" id="requirements-table">
     <thead><tr><th scope="col">Code</th><th scope="col">Title</th><th scope="col">Description</th><th scope="col">Criticality</th><th scope="col">Linked tests</th><th scope="col">Coverage</th><th scope="col">Depends on</th><th scope="col">Actions</th></tr></thead>
     <tbody>
     {% for row in requirements %}
-    <tr><td>{{ row.requirement.code }}</td><td>{{ row.requirement.title }}</td><td>{{ row.requirement.description }}</td><td>{{ row.requirement.criticality }}</td><td>{% if row.linked_tests.is_empty() %}—{% else %}{{ row.linked_tests }}{% endif %}</td><td>{% if row.linked_tests.is_empty() %}Uncovered{% else %}Covered{% endif %}</td><td>{% if row.depends_on.is_empty() %}—{% else %}{{ row.depends_on }}{% endif %}</td><td class="actions"><a href="/requirements/{{ row.requirement.id }}/edit">Edit {{ row.requirement.code }}</a> <a href="/requirements/{{ row.requirement.id }}/delete">Delete {{ row.requirement.code }}</a></td></tr>
+    <tr data-record-status="{% if row.linked_tests.is_empty() %}uncovered{% else %}covered{% endif %}"><td>{{ row.requirement.code }}</td><td>{{ row.requirement.title }}</td><td>{{ row.requirement.description }}</td><td><span class="criticality" data-level="{{ row.requirement.criticality }}">{{ row.requirement.criticality }}{% if row.requirement.criticality == 3 %} · High{% else if row.requirement.criticality == 2 %} · Medium{% else %} · Low{% endif %}</span></td><td>{% if row.linked_tests.is_empty() %}—{% else %}{{ row.linked_tests }}{% endif %}</td><td>{% if row.linked_tests.is_empty() %}<span class="status-badge" data-tone="uncovered">Uncovered</span>{% else %}<span class="status-badge" data-tone="covered">Covered</span>{% endif %}</td><td>{% if row.depends_on.is_empty() %}—{% else %}{{ row.depends_on }}{% endif %}</td><td class="actions"><a href="/requirements/{{ row.requirement.id }}/edit">Edit {{ row.requirement.code }}</a> <a href="/requirements/{{ row.requirement.id }}/delete">Delete {{ row.requirement.code }}</a></td></tr>
     {% endfor %}
     </tbody>
 </table></div>

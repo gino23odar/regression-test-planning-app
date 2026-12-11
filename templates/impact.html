@@ -13,25 +13,27 @@
 <form method="post" action="/impact" class="impact-form">
     <fieldset>
         <legend>Changed requirements</legend>
+        <div class="selection-grid">
         {% for choice in choices %}
         <label class="check-option">
             <input type="checkbox" name="changed_{{ choice.requirement.id }}" value="1"{% if choice.selected %} checked{% endif %}>
             {{ choice.requirement.code }} — {{ choice.requirement.title }} (criticality {{ choice.requirement.criticality }})
         </label>
         {% endfor %}
+    </div>
     </fieldset>
     <div class="actions"><button type="submit">Analyse impact</button><a href="/impact">Clear selection</a></div>
 </form>
 {% endif %}
 {% if analyzed %}
-<section aria-labelledby="impact-results">
+<section class="page-panel analysis-panel" aria-labelledby="impact-results">
     <h2 id="impact-results">Affected requirements: {{ entries.len() }}</h2>
     <p>Selected requirements are included in the total. Each affected requirement has one shortest explanatory path.</p>
     <div class="table-wrap"><table>
         <thead><tr><th scope="col">Code</th><th scope="col">Title</th><th scope="col">Criticality</th><th scope="col">Classification</th><th scope="col">Impact path</th></tr></thead>
         <tbody>
         {% for entry in entries %}
-        <tr><td>{{ entry.requirement.code }}</td><td>{{ entry.requirement.title }}</td><td>{{ entry.requirement.criticality }}</td><td>{% if entry.changed %}Changed{% else %}Dependent{% endif %}</td><td>{{ entry.path_text() }}</td></tr>
+        <tr><td>{{ entry.requirement.code }}</td><td>{{ entry.requirement.title }}</td><td>{{ entry.requirement.criticality }}</td><td>{% if entry.changed %}Changed{% else %}Dependent{% endif %}</td><td class="path-cell">{{ entry.path_text() }}</td></tr>
         {% endfor %}
         </tbody>
     </table></div>

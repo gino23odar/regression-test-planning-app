@@ -1,20 +1,35 @@
 {% extends "base.html" %}
 {% block title %}Overview | TestPilot{% endblock %}
 {% block content %}
-    <section class="intro">
-        <p class="eyebrow">Development build · v{{ version }}</p>
-        <h1>Plan regression testing with confidence.</h1>
-        <p>Trace requirement changes to affected functionality and relevant test cases.</p>
-        <p class="notice">Requirements management is available. Test cases, relationships, coverage, change impact and regression planning with CSV export are also available.</p>
+<section class="intro page-heading dashboard-heading">
+    <div><p class="eyebrow">Workspace / Overview</p><h1>Workspace overview</h1><p>Trace changes, understand coverage and plan your next regression.</p></div>
+    <div class="actions page-actions"><a class="button secondary" href="/requirements/new">New requirement</a><a class="button" href="/atlas">Explore Atlas <span aria-hidden="true">↗</span></a></div>
+</section>
+<section class="dashboard-metrics" aria-label="Workspace metrics">
+    <article class="dashboard-stat"><span class="stat-label">Requirements</span><p class="metric-value" id="dashboard-requirements">{{ report.total_requirements }}</p><a href="/requirements">Manage requirements →</a></article>
+    <article class="dashboard-stat"><span class="stat-label">Test cases</span><p class="metric-value" id="dashboard-tests">{{ report.total_tests }}</p><a href="/test-cases">Manage test cases →</a></article>
+    <article class="dashboard-stat"><span class="stat-label">Structural coverage</span><p class="metric-value" id="dashboard-coverage">{{ percentage }}</p>{% if report.total_requirements > 0 %}<meter class="coverage-meter" min="0" max="{{ report.total_requirements }}" value="{{ report.covered_requirements }}" aria-label="Covered requirements"></meter>{% else %}<small>No requirements yet</small>{% endif %}<a href="/coverage">Review coverage →</a></article>
+    <article class="dashboard-stat"><span class="stat-label">Coverage gaps</span><p class="metric-value warning-text" id="dashboard-gaps">{{ report.uncovered.len() }}</p><a href="/coverage#gaps-heading">Review gaps →</a></article>
+</section>
+<div class="dashboard-grid">
+    <section class="page-panel dashboard-atlas" aria-labelledby="dashboard-atlas-heading">
+        <p class="eyebrow">Traceability</p><h2 id="dashboard-atlas-heading">Explore your connections</h2><p>Inspect dependencies and linked tests in the interactive constellation. Follow a requirement through to its affected functionality.</p>
+        <div class="atlas-emblem" aria-hidden="true"><svg viewBox="0 0 200 110" fill="none"><path d="M20 65 70 28 112 55 165 19M70 28 50 90 112 55 170 85M112 55 137 100" stroke="#8b77bd" stroke-width="1"/><g fill="#c4afff"><circle cx="70" cy="28" r="5"/><circle cx="112" cy="55" r="6"/><circle cx="50" cy="90" r="4"/></g><g fill="#69d6b1"><circle cx="20" cy="65" r="3"/><circle cx="165" cy="19" r="3"/><circle cx="170" cy="85" r="3"/></g><circle cx="137" cy="100" r="4" fill="#f0c777"/></svg></div>
+        <a class="button secondary" href="/atlas">Open relationship atlas →</a>
     </section>
-    <section class="features" aria-labelledby="planned-features">
-        <h2 id="planned-features">Workspace features</h2>
-        <div class="cards">
-            <article><h3>Requirements</h3><p><a href="/requirements">Manage business requirements</a>. <a href="/relationships">Manage relationships</a>. <a href="/atlas">Explore the relationship atlas</a>.</p></article>
-            <article><h3>Test cases</h3><p><a href="/test-cases">Manage test steps, expected results and latest outcomes</a>.</p></article>
-            <article><h3>Coverage</h3><p><a href="/coverage">Review coverage and missing tests</a>.</p></article>
-            <article><h3>Change impact</h3><p><a href="/impact">Analyse changed requirements and their dependents</a>.</p></article>
-            <article><h3>Regression planner</h3><p><a href="/regression">Generate and export a prioritised plan with coverage gaps</a>.</p></article>
-        </div>
+    <section class="page-panel" aria-labelledby="dashboard-outcomes-heading">
+        <h2 id="dashboard-outcomes-heading">Latest test outcomes</h2><p class="muted">Includes unlinked test cases.</p>
+        <dl class="dashboard-outcomes"><div class="outcome-pass"><dt>Pass</dt><dd id="dashboard-pass">{{ report.outcomes.pass }}</dd></div><div class="outcome-fail"><dt>Fail</dt><dd id="dashboard-fail">{{ report.outcomes.fail }}</dd></div><div class="outcome-blocked"><dt>Blocked</dt><dd id="dashboard-blocked">{{ report.outcomes.blocked }}</dd></div><div class="outcome-not-run"><dt>Not run</dt><dd id="dashboard-not-run">{{ report.outcomes.not_run }}</dd></div></dl>
+        <a href="/test-cases">Review test outcomes →</a>
     </section>
+</div>
+<section class="page-panel workflow-panel" aria-labelledby="dashboard-workflow-heading">
+    <h2 id="dashboard-workflow-heading">Plan your next change</h2>
+    <div class="workflow-grid">
+        <article><span class="step-number">01</span><h3>Connect records</h3><p>Manage associations and prerequisite relationships.</p><a href="/relationships">Manage relationships →</a></article>
+        <article><span class="step-number">02</span><h3>Analyse impact</h3><p>Identify requirements affected by a change.</p><a href="/impact">Change impact →</a></article>
+        <article><span class="step-number">03</span><h3>Prioritise testing</h3><p>Generate a ranked plan and export it as CSV.</p><a href="/regression">Regression planner →</a></article>
+    </div>
+</section>
+<p class="build-caption">Development build · v{{ version }}</p>
 {% endblock %}
