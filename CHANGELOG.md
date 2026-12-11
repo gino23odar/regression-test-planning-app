@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Read-only relationship Atlas with a local SVG force layout, typed graph records, viewport controls and a textual alternative.
+
 - Shared dark theme, responsive workspace shell and compact navigation.
 - Navigation and responsive layout verification added to the existing browser workflow.
 

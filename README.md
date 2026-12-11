@@ -90,3 +90,7 @@ python3 scripts/verify_quality.py
 ```
 
 For actual Chrome and Firefox verification, create a Python virtual environment and install Selenium (`python -m pip install selenium`), then run `python scripts/verify_browsers.py`. Both scripts write local JSON evidence under `quality-results/`. See [quality verification](docs/testing/quality-verification.md), [browser procedure](docs/testing/browser-verification.md) and [container setup](docs/deployment.md). The Compose configuration is local-only until hosted access protection is verified.
+
+## Relationship atlas
+
+Open `/atlas` to explore the actual workspace as a graph. Solid arrows run from prerequisite to dependent; dashed lines show test associations. Hover or focus a node to reveal its title. Fit, zoom, pan and drag are local presentation operations. The text view provides an alternative and remains available above the interactive rendering limit. See [Atlas specification](docs/specifications/012-atlas-foundation.md) and [verification cases](docs/testing/atlas-foundation.md).

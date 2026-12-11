@@ -29,3 +29,5 @@ Raw performance, persistence and browser verification evidence
 is retained in the [evidence directory](../testing/evidence/).
 
 These results describe the core development baseline. The [UI foundation verification](../testing/ui-foundation.md) supplements the existing acceptance cases. Applicable browser and quality checks are repeated for the updated release; historical evidence is retained.
+
+The read-only Atlas extends the presentation of FR-03 and FR-04 and displays structural coverage from FR-05. See [Atlas foundation verification](../testing/atlas-foundation.md) (AT-001–008). These checks supplement NFR-01 and NFR-06 without replacing their acceptance criteria.
