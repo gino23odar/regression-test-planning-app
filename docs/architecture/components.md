@@ -14,3 +14,5 @@ The target component diagram retains the modular monolith. The shared web helper
 Container packaging is defined in [Dockerfile](../../Dockerfile) and [Compose](../../compose.yaml). The quality scripts exercise the running application without modifying the domain architecture.
 
 The Atlas reuses the transactional regression snapshot loader and exposes a read-only JSON representation. Its force layout and viewport operations run in the browser; no graph state is persisted.
+
+The Atlas inspector, search, filters and neighbourhood focus run in `static/js/atlas.js`. The JSON endpoint includes existing record fields. The read-only impact endpoint in `src/web/atlas.rs` invokes the existing impact domain algorithm and snapshot loader; no derived state is persisted.

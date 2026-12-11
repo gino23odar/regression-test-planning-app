@@ -193,3 +193,5 @@ The [quality specification](../specifications/009-quality.md) defines the unchan
 ## Relationship atlas
 
 The [Atlas foundation cases](atlas-foundation.md) supplement the functional relationship and quality cases. The existing acceptance criteria remain unchanged.
+
+The [interactive Atlas cases](interactive-atlas.md) (IA-001–008) supplement the Atlas foundation verification.

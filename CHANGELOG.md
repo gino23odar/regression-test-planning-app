@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Constellation Atlas styling, record inspection, search, filters, neighbourhood focus and change impact highlighting.
+
 - Read-only relationship Atlas with a local SVG force layout, typed graph records, viewport controls and a textual alternative.
 
 - Shared dark theme, responsive workspace shell and compact navigation.

@@ -132,3 +132,57 @@ async fn graph_preserves_types_direction_cycles_shared_and_isolated_records() {
     assert_eq!(updated.matches("\"kind\":\"association\"").count(), 1);
     assert_eq!(updated.matches("\"covered\":true").count(), 1);
 }
+
+#[tokio::test]
+async fn inspector_fields_and_impact_follow_current_graph() {
+    let (_dir, conn, router) = fixture();
+    let a = requirement(&conn, "R01");
+    let b = requirement(&conn, "R02");
+    let c = requirement(&conn, "R03");
+    let t = test_cases::create(
+        &conn,
+        &TestCaseInput::parse("T01", "Title", "Steps", "Expected", "blocked").unwrap(),
+    )
+    .unwrap();
+    relationships::link_test(&conn, a, t).unwrap();
+    relationships::link_test(&conn, b, t).unwrap();
+    relationships::add_dependency(&conn, b, a).unwrap();
+    relationships::add_dependency(&conn, a, b).unwrap();
+    let (_, _, body) = request(&router, "GET", "/api/atlas").await;
+    for field in [
+        r#""description":"Description""#,
+        r#""criticality":3"#,
+        r#""steps":"Steps""#,
+        r#""expected_result":"Expected""#,
+        r#""status":"blocked""#,
+    ] {
+        assert!(body.contains(field));
+    }
+    let route = format!("/api/atlas/impact/{a}");
+    let (status, content_type, body) = request(&router, "GET", &route).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(content_type.starts_with("application/json"));
+    assert_eq!(
+        body,
+        format!(
+            r#"{{"root":"requirement:{a}","requirements":["requirement:{a}","requirement:{b}"],"tests":["test:{t}"]}}"#
+        )
+    );
+    assert!(!body.contains(&format!("requirement:{c}")));
+    assert_eq!(
+        request(&router, "GET", "/api/atlas/impact/999999").await.0,
+        StatusCode::NOT_FOUND
+    );
+    assert_eq!(
+        request(&router, "POST", &route).await.0,
+        StatusCode::METHOD_NOT_ALLOWED
+    );
+    relationships::remove_dependency(&conn, b, a).unwrap();
+    let (_, _, body) = request(&router, "GET", &route).await;
+    assert_eq!(
+        body,
+        format!(
+            r#"{{"root":"requirement:{a}","requirements":["requirement:{a}"],"tests":["test:{t}"]}}"#
+        )
+    );
+}

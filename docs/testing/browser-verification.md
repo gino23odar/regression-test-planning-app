@@ -11,3 +11,7 @@ A consenting first-time representative QA engineer or developer receives a seede
 ## Atlas foundation
 
 The browser suite also verifies the seeded Atlas node and edge counts, dependency direction markers, uncovered nodes, keyboard-focus title, zoom/reset and text view. See [Atlas verification](atlas-foundation.md) for additional manual cases.
+
+## Interactive Atlas
+
+The browser scenario also checks record inspection, search, neighbourhood focus, node and edge filters and impact highlighting. See [interactive Atlas verification](interactive-atlas.md) for additional manual cases. Chromium startup failure from the foundation increment remains outstanding until reverified.
