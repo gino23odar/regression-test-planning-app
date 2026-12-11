@@ -33,3 +33,5 @@ These results describe the core development baseline. The [UI foundation verific
 The read-only Atlas extends the presentation of FR-03 and FR-04 and displays structural coverage from FR-05. See [Atlas foundation verification](../testing/atlas-foundation.md) (AT-001–008). These checks supplement NFR-01 and NFR-06 without replacing their acceptance criteria.
 
 The [interactive Atlas cases](../testing/interactive-atlas.md) (IA-001–008) supplement FR-01–06 and NFR-01/06. The impact highlight uses the existing FR-06 algorithm. No original acceptance criteria are changed.
+
+The [workspace presentation cases](../testing/workspace-redesign.md) (WR-001–007) supplement FR-01–07 and NFR-01/06. Dashboard metrics reuse FR-05 calculations and do not redefine coverage. Historical results do not replace final release verification.

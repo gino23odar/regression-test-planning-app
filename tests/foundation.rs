@@ -6,7 +6,10 @@ use testpilot::{persistence::database, web};
 use tower::ServiceExt;
 
 async fn get(path: &str) -> axum::response::Response {
-    web::router(std::path::PathBuf::from("unused.db"))
+    let dir = tempfile::tempdir().unwrap();
+    let path_db = dir.path().join("testpilot.db");
+    database::initialize(&path_db).unwrap();
+    web::router(path_db)
         .oneshot(Request::builder().uri(path).body(Body::empty()).unwrap())
         .await
         .unwrap()
@@ -25,7 +28,9 @@ async fn home_renders_html() {
     let body = to_bytes(response.into_body(), 64 * 1024).await.unwrap();
     let html = std::str::from_utf8(&body).unwrap();
     assert!(html.contains("TestPilot"));
-    assert!(html.contains("Requirements management is available"));
+    assert!(html.contains("Workspace overview"));
+    assert!(html.contains(r#"id="dashboard-coverage">N/A</p>"#));
+    assert!(html.contains(r#"id="dashboard-requirements">0</p>"#));
     assert!(html.contains("Skip to main content"));
     assert!(html.contains("aria-label=\"Main navigation\""));
     assert!(html.contains("/static/js/shell.js"));

@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block title %}Relationships | TestPilot{% endblock %}
 {% block content %}
-<section class="intro"><h1>Relationships</h1><p>Connect requirements to tests and define how requirements depend on each other.</p><p><a href="/atlas">Explore the relationship atlas</a></p></section>
+<section class="intro"><h1>Relationships</h1><p>Connect requirements to tests and define how requirements depend on each other.</p><p><a class="button secondary" href="/atlas">Explore the relationship atlas →</a></p></section>
 {% if !error.is_empty() %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
-<section aria-labelledby="test-links"><h2 id="test-links">Requirement-to-test links</h2>
+<section class="page-panel relationship-panel" aria-labelledby="test-links"><h2 id="test-links">Requirement-to-test links</h2>
 {% if requirements.is_empty() || test_cases.is_empty() %}
 <p class="notice">Create at least one requirement and one test case to add a link.</p>
 {% else %}
@@ -19,7 +19,7 @@
 {% for link in links %}<tr><td>{{ link.requirement_code }}</td><td>{{ link.test_case_code }}</td><td>
 <form method="post" action="/relationships/test-links/remove"><input type="hidden" name="requirement_id" value="{{ link.requirement_id }}"><input type="hidden" name="test_case_id" value="{{ link.test_case_id }}"><button type="submit" class="danger" aria-label="Unlink {{ link.test_case_code }} from {{ link.requirement_code }}">Unlink</button></form></td></tr>{% endfor %}
 </tbody></table></div>{% endif %}</section>
-<section aria-labelledby="dependencies"><h2 id="dependencies">Requirement dependencies</h2>
+<section class="page-panel relationship-panel" aria-labelledby="dependencies"><h2 id="dependencies">Requirement dependencies</h2>
 <p>If A depends on B, changes to B may affect A.</p>
 {% if requirements.len() < 2 %}<p class="notice">Create at least two requirements to add a dependency.</p>{% else %}
 <form class="editor" method="post" action="/relationships/dependencies">

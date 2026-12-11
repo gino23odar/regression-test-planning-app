@@ -16,3 +16,5 @@ Container packaging is defined in [Dockerfile](../../Dockerfile) and [Compose](.
 The Atlas reuses the transactional regression snapshot loader and exposes a read-only JSON representation. Its force layout and viewport operations run in the browser; no graph state is persisted.
 
 The Atlas inspector, search, filters and neighbourhood focus run in `static/js/atlas.js`. The JSON endpoint includes existing record fields. The read-only impact endpoint in `src/web/atlas.rs` invokes the existing impact domain algorithm and snapshot loader; no derived state is persisted.
+
+The overview handler in `src/web/mod.rs` uses the existing transactional coverage loader and domain summary. Local list filtering runs in `static/js/shell.js` over the rendered records; it does not make database requests. Shared presentation components are defined in `static/css/styles.css`.

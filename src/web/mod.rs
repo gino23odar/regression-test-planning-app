@@ -12,17 +12,23 @@ use std::path::PathBuf;
 use askama::Template;
 use axum::{
     Router,
+    extract::State,
     http::{StatusCode, header},
-    response::Html,
     routing::get,
 };
 
-use crate::error::RenderError;
+use crate::{
+    domain::coverage::{CoverageReport, summarize},
+    persistence::coverage as coverage_store,
+};
+use common::{WebResult, db, render};
 
 #[derive(Template)]
 #[template(path = "index.html")]
 struct IndexTemplate {
     version: &'static str,
+    report: CoverageReport,
+    percentage: String,
 }
 
 #[derive(Clone)]
@@ -49,11 +55,24 @@ pub fn router(db_path: PathBuf) -> Router {
         .with_state(AppState { db_path })
 }
 
-async fn index() -> Result<Html<String>, RenderError> {
-    let page = IndexTemplate {
-        version: env!("CARGO_PKG_VERSION"),
-    };
-    page.render().map(Html).map_err(RenderError)
+async fn index(State(state): State<AppState>) -> WebResult {
+    let data = db(state, coverage_store::load).await?;
+    let report = summarize(
+        data.requirements,
+        &data.test_cases,
+        data.linked_requirement_ids,
+    );
+    let percentage = report
+        .percentage()
+        .map_or_else(|| "N/A".to_owned(), |value| format!("{value:.1}%"));
+    render(
+        IndexTemplate {
+            version: env!("CARGO_PKG_VERSION"),
+            report,
+            percentage,
+        },
+        StatusCode::OK,
+    )
 }
 
 // Liveness only: this endpoint does not check database readiness after startup

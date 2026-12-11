@@ -13,31 +13,33 @@
 <form method="post" action="/regression" class="impact-form">
     <fieldset>
         <legend>Changed requirements</legend>
+        <div class="selection-grid">
         {% for choice in choices %}
         <label class="check-option"><input type="checkbox" name="changed_{{ choice.requirement.id }}" value="1"{% if choice.selected %} checked{% endif %}> {{ choice.requirement.code }} — {{ choice.requirement.title }} (criticality {{ choice.requirement.criticality }})</label>
         {% endfor %}
+    </div>
     </fieldset>
     <div class="actions"><button type="submit">Generate regression plan</button><a href="/regression">Clear selection</a></div>
 </form>
 {% endif %}
 {% if analyzed %}
-<div class="actions">
+<div class="actions page-panel export-panel">
     <a class="button" href="{{ csv_url }}" download="testpilot-regression.csv">Download CSV</a>
     <span>Exports this displayed plan.</span>
 </div>
-<section aria-labelledby="ranked-tests">
+<section class="page-panel analysis-panel" aria-labelledby="ranked-tests">
     <h2 id="ranked-tests">Ranked tests: {{ plan.tests.len() }}</h2>
     <p>Each test appears once. The plan is advisory and does not execute tests.</p>
     {% if plan.tests.is_empty() %}<p class="notice">No tests are linked to the affected requirements.</p>{% else %}
     <div class="table-wrap"><table>
         <thead><tr><th scope="col">Rank</th><th scope="col">Test code</th><th scope="col">Title</th><th scope="col">Latest outcome</th><th scope="col">Affected requirements</th><th scope="col">Ranking reason</th></tr></thead>
         <tbody>{% for row in plan.tests %}
-        <tr><td>{{ loop.index }}</td><td><a href="/test-cases/{{ row.test_case.id }}/edit">{{ row.test_case.code }}</a></td><td>{{ row.test_case.title }}</td><td>{{ row.test_case.status }}</td><td>{{ row.affected_text() }}</td><td>{{ row.reason() }}</td></tr>
+        <tr><td>{{ loop.index }}</td><td><a href="/test-cases/{{ row.test_case.id }}/edit">{{ row.test_case.code }}</a></td><td>{{ row.test_case.title }}</td><td><span class="status-badge" data-tone="{{ row.test_case.status }}">{{ row.test_case.status }}</span></td><td>{{ row.affected_text() }}</td><td>{{ row.reason() }}</td></tr>
         {% endfor %}</tbody>
     </table></div>
     {% endif %}
 </section>
-<section aria-labelledby="plan-gaps">
+<section class="page-panel analysis-panel" aria-labelledby="plan-gaps">
     <h2 id="plan-gaps">Coverage gaps: {{ plan.gaps.len() }}</h2>
     {% if plan.gaps.is_empty() %}<p>No affected requirements lack test associations.</p>{% else %}
     <div class="table-wrap"><table>
@@ -47,11 +49,11 @@
     <p><a href="/relationships">Manage test associations</a></p>
     {% endif %}
 </section>
-<section aria-labelledby="affected-requirements">
+<section class="page-panel analysis-panel" aria-labelledby="affected-requirements">
     <h2 id="affected-requirements">Affected requirements: {{ entries.len() }}</h2>
     <div class="table-wrap"><table>
         <thead><tr><th scope="col">Code</th><th scope="col">Title</th><th scope="col">Criticality</th><th scope="col">Classification</th><th scope="col">Impact path</th></tr></thead>
-        <tbody>{% for entry in entries %}<tr><td>{{ entry.requirement.code }}</td><td>{{ entry.requirement.title }}</td><td>{{ entry.requirement.criticality }}</td><td>{% if entry.changed %}Changed{% else %}Dependent{% endif %}</td><td>{{ entry.path_text() }}</td></tr>{% endfor %}</tbody>
+        <tbody>{% for entry in entries %}<tr><td>{{ entry.requirement.code }}</td><td>{{ entry.requirement.title }}</td><td>{{ entry.requirement.criticality }}</td><td>{% if entry.changed %}Changed{% else %}Dependent{% endif %}</td><td class="path-cell">{{ entry.path_text() }}</td></tr>{% endfor %}</tbody>
     </table></div>
 </section>
 {% endif %}

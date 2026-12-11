@@ -15,3 +15,7 @@ The browser suite also verifies the seeded Atlas node and edge counts, dependenc
 ## Interactive Atlas
 
 The browser scenario also checks record inspection, search, neighbourhood focus, node and edge filters and impact highlighting. See [interactive Atlas verification](interactive-atlas.md) for additional manual cases. Chromium startup failure from the foundation increment remains outstanding until reverified.
+
+## Workspace presentation
+
+The browser suite checks live dashboard values, combined local list filters, empty matches, reset behaviour and narrow layouts across the management and analysis pages. See [workspace presentation verification](workspace-redesign.md).

@@ -2,7 +2,7 @@
 {% block title %}Delete test case | TestPilot{% endblock %}
 {% block content %}
 <section class="intro"><h1>Delete test case</h1><p>Delete {{ test_case.code }} — {{ test_case.title }}?</p><p>Its requirement links will also be removed.</p></section>
-<form method="post" action="/test-cases/{{ test_case.id }}/delete" class="actions">
+<div class="page-panel confirm-panel"><h2>Confirm removal</h2><p>This action cannot be undone.</p><form method="post" action="/test-cases/{{ test_case.id }}/delete" class="actions">
     <button class="danger" type="submit">Confirm deletion</button><a href="/test-cases">Cancel</a>
-</form>
+</form></div>
 {% endblock %}
