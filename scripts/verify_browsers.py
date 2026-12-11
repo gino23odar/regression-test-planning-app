@@ -116,7 +116,34 @@ def run(browser,binary,root):
                     next(o.text for o in control.options if o.text.startswith(code + ' —'))
                 )
 
+            go('/')
+            wait.until(EC.presence_of_element_located(
+                (By.CSS_SELECTOR, '#workspace-nav a[href="/"][aria-current="page"]')
+            ))
+            toggle = (By.ID, 'sidebar-toggle')
+            wait.until(EC.element_to_be_clickable(toggle)).click()
+            assert driver.find_element(*toggle).get_attribute('aria-pressed') == 'true'
+            driver.refresh()
+            ready()
+            wait.until(lambda d: d.find_element(*toggle).get_attribute('aria-pressed') == 'true')
+            wait.until(EC.element_to_be_clickable(toggle)).click()
+            assert driver.find_element(*toggle).get_attribute('aria-pressed') == 'false'
+            original_size = driver.get_window_size()
+            try:
+                driver.set_window_size(390, 844)
+                assert driver.execute_script(
+                    'return document.documentElement.scrollWidth <= window.innerWidth'
+                ), 'Overview has horizontal page overflow'
+                go('/requirements')
+                assert driver.execute_script(
+                    'return document.documentElement.scrollWidth <= window.innerWidth'
+                ), 'Requirements page has horizontal page overflow'
+            finally:
+                driver.set_window_size(original_size['width'], original_size['height'])
             go('/requirements/new')
+            wait.until(EC.presence_of_element_located(
+                (By.CSS_SELECTOR, '#workspace-nav a[href="/requirements"][aria-current="page"]')
+            ))
             for key,value in {'code':'R99','title':'Browser check','description':'Temporary requirement','criticality':'2'}.items():field(key,value)
             click('Save requirement');assert 'R99' in text(), f'Requirement R99 missing: {text()}'
             link('Edit R99');field('title','Browser check edited');click('Save requirement');assert 'Browser check edited' in text(), f'Edited title missing: {text()}'
@@ -141,7 +168,7 @@ def run(browser,binary,root):
             assert [r['code'] for r in records if r['kind']=='test']==codes
             assert [r['code'] for r in records if r['kind']=='gap']==['R04','R06']
             assert len([r for r in records if r['kind']=='affected'])==5
-            return {'browser':browser,'webdriver_browser_name':driver.capabilities['browserName'],'version':driver.capabilities['browserVersion'],'passed':True,'ranked_codes':codes}
+            return {'browser':browser,'webdriver_browser_name':driver.capabilities['browserName'],'version':driver.capabilities['browserVersion'],'passed':True,'ui_foundation_passed':True,'ranked_codes':codes}
     except Exception:
         print(f'[{browser}] Last URL: {driver.current_url}', flush=True)
         raise

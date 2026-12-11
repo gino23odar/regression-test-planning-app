@@ -2,7 +2,7 @@
 
 The core scenario is executed against the installed Google Chrome and Mozilla Firefox through Selenium WebDriver. Each browser receives its own freshly seeded database. Browser and driver setup may require network access. The script records browser versions and actual outcomes; a driver setup failure is not a successful browser test.
 
-The browser checks cover requirement and test case creation, editing and deletion, links and dependency creation/removal, coverage, impact, regression ranking and CSV download. Results are saved locally as JSON. The fixture uses fictional data only.
+The browser checks cover requirement and test case creation, editing and deletion, links and dependency creation/removal, coverage, impact, regression ranking and CSV download. Results are saved locally as JSON. The fixture uses fictional data only. The browser suite also checks active navigation, the compact sidebar preference and narrow-viewport overflow. Chromium can be selected as an additional browser; its results are reported separately from Google Chrome. See [UI foundation verification](ui-foundation.md).
 
 ## Independent usability procedure (TC-020)
 

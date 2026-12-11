@@ -27,3 +27,5 @@ and outstanding acceptance activities are documented in the
 
 Raw performance, persistence and browser verification evidence
 is retained in the [evidence directory](../testing/evidence/).
+
+These results describe the core development baseline. The [UI foundation verification](../testing/ui-foundation.md) supplements the existing acceptance cases. Applicable browser and quality checks are repeated for the updated release; historical evidence is retained.

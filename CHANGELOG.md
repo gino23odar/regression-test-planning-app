@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Shared dark theme, responsive workspace shell and compact navigation.
+- Navigation and responsive layout verification added to the existing browser workflow.
+
 ## 0.5.0 — Development baseline
 
 - Complete implementation of requirements and test case

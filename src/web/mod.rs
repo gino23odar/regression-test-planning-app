@@ -34,6 +34,7 @@ pub fn router(db_path: PathBuf) -> Router {
         .route("/", get(index))
         .route("/health", get(health))
         .route("/static/css/styles.css", get(styles))
+        .route("/static/js/shell.js", get(shell_script))
         .merge(coverage::routes())
         .merge(impact::routes())
         .merge(regression::routes())
@@ -51,7 +52,7 @@ async fn index() -> Result<Html<String>, RenderError> {
     page.render().map(Html).map_err(RenderError)
 }
 
-// Liveness only: this endpoint does not check database readiness after startup.
+// Liveness only: this endpoint does not check database readiness after startup
 async fn health() -> &'static str {
     "ok"
 }
@@ -60,6 +61,13 @@ async fn styles() -> ([(header::HeaderName, &'static str); 1], &'static str) {
     (
         [(header::CONTENT_TYPE, "text/css; charset=utf-8")],
         include_str!("../../static/css/styles.css"),
+    )
+}
+
+async fn shell_script() -> ([(header::HeaderName, &'static str); 1], &'static str) {
+    (
+        [(header::CONTENT_TYPE, "text/javascript; charset=utf-8")],
+        include_str!("../../static/js/shell.js"),
     )
 }
 
