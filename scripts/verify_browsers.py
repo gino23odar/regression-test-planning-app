@@ -140,6 +140,25 @@ def run(browser,binary,root):
                 ), 'Requirements page has horizontal page overflow'
             finally:
                 driver.set_window_size(original_size['width'], original_size['height'])
+            go('/atlas')
+            wait.until(lambda d: d.find_element(By.ID, 'atlas-summary').text == '13 records · 13 relationships')
+            assert len(driver.find_elements(By.CSS_SELECTOR, '.atlas-node')) == 13
+            assert len(driver.find_elements(By.CSS_SELECTOR, '.atlas-edge.dependency[marker-end]')) == 4
+            assert len(driver.find_elements(By.CSS_SELECTOR, '.atlas-edge.association:not([marker-end])')) == 9
+            assert len(driver.find_elements(By.CSS_SELECTOR, '.atlas-node.gap')) == 2
+            assert driver.find_element(By.CSS_SELECTOR, '#workspace-nav a[aria-current="page"]').get_attribute('href').endswith('/atlas')
+            first = driver.find_element(By.CSS_SELECTOR, '.atlas-node[data-key="requirement:1"]')
+            driver.execute_script('arguments[0].focus()', first)
+            wait.until(EC.visibility_of_element_located((By.ID, 'atlas-tooltip')))
+            assert 'Authorise payment' in driver.find_element(By.ID, 'atlas-tooltip').text
+            before = driver.find_element(By.ID, 'atlas-zoom').text
+            driver.find_element(By.ID, 'atlas-minus').click()
+            assert driver.find_element(By.ID, 'atlas-zoom').text != before
+            driver.find_element(By.ID, 'atlas-reset').click()
+            assert driver.find_element(By.ID, 'atlas-zoom').text == before
+            driver.find_element(By.CSS_SELECTOR, '#atlas-list summary').click()
+            assert len(driver.find_elements(By.CSS_SELECTOR, '#atlas-records li')) == 13
+            assert len(driver.find_elements(By.CSS_SELECTOR, '#atlas-links li')) == 13
             go('/requirements/new')
             wait.until(EC.presence_of_element_located(
                 (By.CSS_SELECTOR, '#workspace-nav a[href="/requirements"][aria-current="page"]')
@@ -168,7 +187,7 @@ def run(browser,binary,root):
             assert [r['code'] for r in records if r['kind']=='test']==codes
             assert [r['code'] for r in records if r['kind']=='gap']==['R04','R06']
             assert len([r for r in records if r['kind']=='affected'])==5
-            return {'browser':browser,'webdriver_browser_name':driver.capabilities['browserName'],'version':driver.capabilities['browserVersion'],'passed':True,'ui_foundation_passed':True,'ranked_codes':codes}
+            return {'browser':browser,'webdriver_browser_name':driver.capabilities['browserName'],'version':driver.capabilities['browserVersion'],'passed':True,'ui_foundation_passed':True,'ranked_codes':codes,'atlas_foundation_passed':True}
     except Exception:
         print(f'[{browser}] Last URL: {driver.current_url}', flush=True)
         raise

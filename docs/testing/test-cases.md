@@ -189,3 +189,7 @@ INT-001–004 cover serialization; INT-005–008 cover transactional demo data; 
 ## Quality verification procedures
 
 The [quality specification](../specifications/009-quality.md) defines the unchanged acceptance criteria. The HTTP benchmark and restart check use isolated databases. The browser suite uses separate seeded workspaces for each browser. Actual results are recorded independently. The [UI foundation cases](ui-foundation.md) supplement this catalogue without changing the existing acceptance targets.
+
+## Relationship atlas
+
+The [Atlas foundation cases](atlas-foundation.md) supplement the functional relationship and quality cases. The existing acceptance criteria remain unchanged.

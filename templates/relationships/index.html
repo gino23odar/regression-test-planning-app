@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Relationships | TestPilot{% endblock %}
 {% block content %}
-<section class="intro"><h1>Relationships</h1><p>Connect requirements to tests and define how requirements depend on each other.</p></section>
+<section class="intro"><h1>Relationships</h1><p>Connect requirements to tests and define how requirements depend on each other.</p><p><a href="/atlas">Explore the relationship atlas</a></p></section>
 {% if !error.is_empty() %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
 <section aria-labelledby="test-links"><h2 id="test-links">Requirement-to-test links</h2>
 {% if requirements.is_empty() || test_cases.is_empty() %}
