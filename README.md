@@ -2,6 +2,8 @@
 
 A lightweight web application for tracing requirements to tests and planning regression testing in small development teams.
 
+**Development baseline:** v0.5.0
+
 ## Status
 
 Requirements and test cases can be created, edited, listed and deleted. Test cases store the latest manually recorded outcome. Requirement-to-test links and directed requirement dependencies can be managed in the workspace. Coverage shows linked requirements, gaps and latest test outcomes. Change impact analysis identifies selected requirements and their transitive dependents with explanatory paths. Regression planning ranks linked tests by affected criticality, outcome and code, with uncovered affected requirements shown separately. A CSV download captures the displayed plan, including ranking reasons, coverage gaps and impact paths. Fictional demo data can be loaded explicitly into an empty workspace. The application is intended for local development until hosted access protection is configured.
@@ -65,6 +67,16 @@ Dependency versions are resolved in `Cargo.lock`.
 - [Regression planning specification](docs/specifications/007-regression.md)
 
 - [Integrated workflow and export specification](docs/specifications/008-integration.md)
+
+- [Development baseline specification](docs/specifications/010-development-baseline.md)
+
+- [Development milestone deliverables](docs/phase-2-submission.md)
+
+- [Quality verification](docs/testing/quality-verification.md)
+
+- [Known limitations and remaining work](docs/project-management/technical-debt.md)
+
+- [Container deployment](docs/deployment.md)
 
 ## Quality and container verification
 
