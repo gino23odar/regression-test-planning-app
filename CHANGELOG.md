@@ -1,15 +1,25 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 — Development release
 
-- Live workspace overview, searchable management lists, status and criticality indicators, and consistent management and analysis layouts.
-
-- Constellation Atlas styling, record inspection, search, filters, neighbourhood focus and change impact highlighting.
-
-- Read-only relationship Atlas with a local SVG force layout, typed graph records, viewport controls and a textual alternative.
-
-- Shared dark theme, responsive workspace shell and compact navigation.
-- Navigation and responsive layout verification added to the existing browser workflow.
+- Introduced a responsive workspace shell with a shared dark
+  theme and compact navigation.
+- Added a read-only relationship Atlas with automatic graph
+  positioning and viewport controls.
+- Introduced constellation styling, contextual record
+  inspection, search, relationship filtering and neighbourhood
+  focus.
+- Added change impact highlighting using the existing domain
+  analysis.
+- Replaced the landing page with a live workspace dashboard.
+- Added requirement search, coverage filtering, test case
+  search and outcome filtering.
+- Refined management interfaces, editors, relationship
+  management and analytical result pages.
+- Extended automated verification with larger graph scenarios,
+  accessible-name inspection and regression checks.
+- Consolidated development documentation and release
+  verification evidence.
 
 ## 0.5.0 — Development baseline
 
@@ -72,3 +82,4 @@
 - Local SQLite initialisation and environment-based configuration.
 - Configuration, HTTP and database tests; CI workflow.
 - Development baseline refined following conception feedback.
+
