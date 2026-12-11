@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Atlas | TestPilot{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/css/atlas.css">
+<script src="/static/js/atlas.js" defer></script>
+{% endblock %}
+{% block content %}
+<section class="intro atlas-intro">
+    <p class="eyebrow">Workspace / Traceability</p>
+    <h1>Relationship atlas</h1>
+    <p>Explore how requirements, dependencies and test cases connect.</p>
+</section>
+<section id="atlas" class="atlas" aria-label="Relationship atlas" data-endpoint="/api/atlas">
+    <div class="atlas-toolbar">
+        <p id="atlas-summary" role="status" aria-live="polite">Loading workspace…</p>
+        <div class="atlas-controls" aria-label="Graph controls">
+            <button type="button" id="atlas-fit" disabled>Fit</button>
+            <button type="button" id="atlas-minus" aria-label="Zoom out" disabled>−</button>
+            <output id="atlas-zoom" aria-label="Graph zoom">100%</output>
+            <button type="button" id="atlas-plus" aria-label="Zoom in" disabled>+</button>
+            <button type="button" id="atlas-reset" disabled>Reset layout</button>
+        </div>
+    </div>
+    <div id="atlas-canvas" class="atlas-canvas" hidden>
+        <svg id="atlas-graph" viewBox="0 0 960 600" role="group" aria-label="Workspace relationship graph" tabindex="0">
+            <defs><marker id="atlas-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
+            <g id="atlas-world"><g id="atlas-edges"></g><g id="atlas-nodes"></g></g>
+        </svg>
+        <div class="atlas-tooltip" id="atlas-tooltip" role="tooltip" hidden></div>
+    </div>
+    <p id="atlas-message" class="notice" hidden></p>
+    <div class="atlas-legend" aria-label="Graph legend">
+        <span><i class="atlas-dot requirement"></i> Requirement</span>
+        <span><i class="atlas-dot test"></i> Test case</span>
+        <span><i class="atlas-dot gap"></i> Uncovered requirement</span>
+        <span><i class="atlas-line dependency"></i> Prerequisite → dependent</span>
+        <span><i class="atlas-line association"></i> Test association</span>
+    </div>
+    <p class="atlas-hint">Drag to pan or reposition a node. Hover or focus a node for its title. Use arrow keys to pan the focused canvas, and + / − to zoom.</p>
+    <details id="atlas-list" hidden>
+        <summary>Records and relationships (text view)</summary>
+        <h2>Records</h2><ul id="atlas-records" class="atlas-list"></ul>
+        <h2>Relationships</h2><ul id="atlas-links" class="atlas-list"></ul>
+    </details>
+    <noscript><p class="notice">The interactive atlas requires JavaScript. Use the <a href="/relationships">Relationships</a> page to view and manage connections.</p></noscript>
+</section>
+{% endblock %}
