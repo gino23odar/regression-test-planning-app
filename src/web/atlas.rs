@@ -1,7 +1,13 @@
 use std::collections::HashSet;
 
 use askama::Template;
-use axum::{Json, Router, extract::State, http::StatusCode, routing::get};
+use axum::{
+    Json, Router,
+    extract::{Path, State},
+    http::StatusCode,
+    response::IntoResponse,
+    routing::get,
+};
 use serde::Serialize;
 
 use super::{
@@ -23,6 +29,10 @@ struct AtlasNode {
     edit_url: String,
     covered: Option<bool>,
     status: Option<&'static str>,
+    description: Option<String>,
+    criticality: Option<u8>,
+    steps: Option<String>,
+    expected_result: Option<String>,
 }
 
 #[derive(Serialize)]
@@ -59,6 +69,10 @@ impl From<RegressionData> for AtlasGraph {
                 edit_url: format!("/requirements/{}/edit", requirement.id),
                 covered: Some(covered.contains(&requirement.id)),
                 status: None,
+                description: Some(requirement.description),
+                criticality: Some(requirement.criticality),
+                steps: None,
+                expected_result: None,
             });
         }
         for test in data.tests {
@@ -70,6 +84,10 @@ impl From<RegressionData> for AtlasGraph {
                 edit_url: format!("/test-cases/{}/edit", test.id),
                 covered: None,
                 status: Some(test.status.as_str()),
+                description: None,
+                criticality: None,
+                steps: Some(test.steps),
+                expected_result: Some(test.expected_result),
             });
         }
         let mut edges = Vec::new();
@@ -95,6 +113,7 @@ pub(super) fn routes() -> Router<AppState> {
     Router::new()
         .route("/atlas", get(show))
         .route("/api/atlas", get(graph))
+        .route("/api/atlas/impact/{id}", get(impact))
 }
 
 async fn show() -> WebResult {
@@ -104,4 +123,50 @@ async fn show() -> WebResult {
 async fn graph(State(state): State<AppState>) -> Result<Json<AtlasGraph>, WebError> {
     let data = db(state, regression::load).await?;
     Ok(Json(data.into()))
+}
+
+#[derive(Serialize)]
+struct AtlasImpact {
+    root: String,
+    requirements: Vec<String>,
+    tests: Vec<String>,
+}
+
+async fn impact(State(state): State<AppState>, Path(id): Path<i64>) -> WebResult {
+    let data = db(state, regression::load).await?;
+    if !data.graph.requirements.iter().any(|r| r.id == id) {
+        return Err(WebError::Missing("Requirement not found."));
+    }
+    let entries = match crate::domain::impact::analyze(
+        &data.graph.requirements,
+        &data.graph.dependencies,
+        &[id],
+    ) {
+        Ok(entries) => entries,
+        Err(_) => {
+            return Ok((
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "Could not analyse impact.",
+            )
+                .into_response());
+        }
+    };
+    let affected: HashSet<_> = entries.iter().map(|entry| entry.requirement.id).collect();
+    let mut tests: Vec<_> = data
+        .links
+        .iter()
+        .filter(|link| affected.contains(&link.requirement_id))
+        .map(|link| link.test_case_id)
+        .collect();
+    tests.sort_unstable();
+    tests.dedup();
+    Ok(Json(AtlasImpact {
+        root: requirement_key(id),
+        requirements: entries
+            .iter()
+            .map(|entry| requirement_key(entry.requirement.id))
+            .collect(),
+        tests: tests.into_iter().map(test_key).collect(),
+    })
+    .into_response())
 }

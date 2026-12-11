@@ -21,6 +21,18 @@
             <button type="button" id="atlas-reset" disabled>Reset layout</button>
         </div>
     </div>
+    <div id="atlas-filters" class="atlas-filters" hidden>
+        <label>Find a record <input id="atlas-search" type="search" placeholder="Code or title" autocomplete="off" aria-controls="atlas-search-results"></label>
+        <label>Matches <select id="atlas-search-results" aria-label="Matching records"><option value="">Select a record</option></select></label>
+        <button id="atlas-find" type="button" disabled>Locate</button>
+        <label>Nodes <select id="atlas-type"><option value="all">All records</option><option value="requirement">Requirements</option><option value="test">Tests</option><option value="gap">Coverage gaps</option><option value="pass">Passed tests</option><option value="fail">Failed tests</option><option value="blocked">Blocked tests</option><option value="not run">Not-run tests</option></select></label>
+        <label>Edges <select id="atlas-edge-type"><option value="all">All relationships</option><option value="dependency">Dependencies</option><option value="association">Associations</option></select></label>
+        <label>Depth <select id="atlas-depth"><option value="1">1 hop</option><option value="2" selected>2 hops</option><option value="3">3 hops</option></select></label>
+        <label class="atlas-toggle"><input id="atlas-focus" type="checkbox"> Focus</label>
+        <label class="atlas-toggle"><input id="atlas-motion" type="checkbox"> Motion</label>
+        <button id="atlas-clear" type="button">Clear view</button>
+    </div>
+    <div class="atlas-workbench" id="atlas-workbench">
     <div id="atlas-canvas" class="atlas-canvas" hidden>
         <svg id="atlas-graph" viewBox="0 0 960 600" role="group" aria-label="Workspace relationship graph" tabindex="0">
             <defs><marker id="atlas-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
@@ -28,15 +40,28 @@
         </svg>
         <div class="atlas-tooltip" id="atlas-tooltip" role="tooltip" hidden></div>
     </div>
+    <aside class="atlas-inspector" id="atlas-inspector" aria-label="Selected record details" hidden>
+        <div class="atlas-inspector-heading"><span class="atlas-kicker" id="atlas-detail-kind"></span><button type="button" id="atlas-close" aria-label="Close inspector">×</button></div>
+        <h2 id="atlas-detail-code"></h2><p id="atlas-detail-title"></p>
+        <dl id="atlas-detail-fields"></dl>
+        <div id="atlas-detail-relations"></div>
+        <button type="button" id="atlas-impact" hidden>Highlight change impact</button>
+        <p id="atlas-impact-status" role="status"></p>
+        <a id="atlas-edit" class="button" href="/relationships">Open record</a>
+    </aside>
+    </div>
     <p id="atlas-message" class="notice" hidden></p>
     <div class="atlas-legend" aria-label="Graph legend">
         <span><i class="atlas-dot requirement"></i> Requirement</span>
-        <span><i class="atlas-dot test"></i> Test case</span>
+        <span><i class="atlas-dot test"></i> Passed test</span>
+        <span><i class="atlas-dot fail"></i> Failed test</span>
+        <span><i class="atlas-dot blocked"></i> Blocked test</span>
+        <span><i class="atlas-dot not-run"></i> Not-run test</span>
         <span><i class="atlas-dot gap"></i> Uncovered requirement</span>
         <span><i class="atlas-line dependency"></i> Prerequisite → dependent</span>
         <span><i class="atlas-line association"></i> Test association</span>
     </div>
-    <p class="atlas-hint">Drag to pan or reposition a node. Hover or focus a node for its title. Use arrow keys to pan the focused canvas, and + / − to zoom.</p>
+    <p class="atlas-hint">Drag to pan or reposition a node. Hover or focus for a title. Click or press Enter to inspect. Use arrow keys to pan the focused canvas, and + / − to zoom.</p>
     <details id="atlas-list" hidden>
         <summary>Records and relationships (text view)</summary>
         <h2>Records</h2><ul id="atlas-records" class="atlas-list"></ul>

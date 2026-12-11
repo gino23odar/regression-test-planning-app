@@ -31,8 +31,8 @@ The core development baseline was merged on 11 December 2026. I decided to impro
 | Milestone | Planned completion | Actual completion / status |
 |---|---|---|
 | Shared UI foundation | 11 December 2026 | 11 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/22)) |
-| Relationship visualisation foundation | 11 December 2026 | In progress |
-| Interactive relationship visualisation | 12 December 2026 | Planned |
+| Relationship visualisation foundation | 11 December 2026 | 11 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/24)) |
+| Interactive relationship visualisation | 12 December 2026 | In progress |
 | Workspace page refinement | 12 December 2026 | Planned |
 | UI verification and release preparation | 13 December 2026 | Planned |
 
