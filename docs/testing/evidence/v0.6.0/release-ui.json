@@ -1,0 +1,99 @@
+{
+  "commit": "0189f250aa805c2d6a7fdc5fc31b57c95b1b6d60",
+  "results": [
+    {
+      "browser": "chromium",
+      "error": "SessionNotCreatedException: Message: session not created: Chrome failed to start: exited abnormally.\n  (timeout: Timed out receiving message from renderer: 60.000)\n  (The process started from chrome location /snap/bin/chromium is no longer running, so ChromeDriver is assuming that Chrome has crashed.); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#sessionnotcreatedexception\nStacktrace:\n#0 0x57884a34b10a <unknown>\n#1 0x57884a3a66f5 <unknown>\n#2 0x57884a3de344 <unknown>\n#3 0x57884a3d80ba <unknown>\n#4 0x57884a41f574 <unknown>\n#5 0x57884a3e504c <unknown>\n#6 0x57884a3e60f1 <unknown>\n#7 0x578849eb0ad9 <unknown>\n#8 0x578849eafe81 <unknown>\n#9 0x57884a83173a <unknown>\n#10 0x57884a0e4843 <unknown>\n#11 0x57884a20b481 <unknown>\n#12 0x57884a20b3d8 <unknown>\n#13 0x57884a84a3eb <unknown>\n#14 0x57884a850277 <unknown>\n#15 0x711227b29dba <unknown>\n#16 0x711227bbd58c <unknown>\n"
+    },
+    {
+      "browser": "firefox",
+      "version": "158.0",
+      "fixture": {
+        "requirements": 100,
+        "test_cases": 200,
+        "requirement_test_links": 200,
+        "requirement_dependencies": 300
+      },
+      "load_to_ready_ms": [
+        393.0841729743406,
+        556.3693669973873,
+        544.3635130068287
+      ],
+      "scale_passed": true,
+      "oversize_fallback_passed": true,
+      "accessible_name_audit": [
+        {
+          "route": "/",
+          "visible_controls": 1,
+          "unnamed": []
+        },
+        {
+          "route": "/requirements",
+          "visible_controls": 4,
+          "unnamed": []
+        },
+        {
+          "route": "/requirements/new",
+          "visible_controls": 6,
+          "unnamed": []
+        },
+        {
+          "route": "/requirements/1/edit",
+          "visible_controls": 6,
+          "unnamed": []
+        },
+        {
+          "route": "/requirements/1/delete",
+          "visible_controls": 2,
+          "unnamed": []
+        },
+        {
+          "route": "/test-cases",
+          "visible_controls": 4,
+          "unnamed": []
+        },
+        {
+          "route": "/test-cases/new",
+          "visible_controls": 7,
+          "unnamed": []
+        },
+        {
+          "route": "/test-cases/1/edit",
+          "visible_controls": 7,
+          "unnamed": []
+        },
+        {
+          "route": "/test-cases/1/delete",
+          "visible_controls": 2,
+          "unnamed": []
+        },
+        {
+          "route": "/relationships",
+          "visible_controls": 507,
+          "unnamed": []
+        },
+        {
+          "route": "/coverage",
+          "visible_controls": 1,
+          "unnamed": []
+        },
+        {
+          "route": "/impact",
+          "visible_controls": 102,
+          "unnamed": []
+        },
+        {
+          "route": "/regression",
+          "visible_controls": 102,
+          "unnamed": []
+        },
+        {
+          "route": "/atlas",
+          "visible_controls": 14,
+          "unnamed": []
+        }
+      ],
+      "accessible_name_sample_passed": true
+    }
+  ]
+}
