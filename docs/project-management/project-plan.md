@@ -18,7 +18,9 @@ The original estimates were 6 hours for conception, 20 hours for development and
 | Change impact analysis | 7–8 December 2026 | 9 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/16)) |
 | Regression planning | 7–8 December 2026 | 9 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/17)) |
 | Workflow integration | 8 December 2026 | 9 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/18)) |
-| Quality verification and development submission | 8 December 2026 | Revised target: 10 December 2026 |
+| Quality verification implementation | 10 December 2026 | 10 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/19)) |
+| Development baseline preparation | 11 December 2026 | In progress |
+| Development submission | 11 December 2026 | Pending submission |
 
 The original dates are retained to show schedule variance. Core functionality and its verification take precedence over visual polish and hosted deployment verification. Unverified quality targets remain open.
 

@@ -1,0 +1,30 @@
+[
+  {
+    "browser": "chrome",
+    "webdriver_browser_name": "chrome",
+    "version": "159.0.8154.58",
+    "passed": true,
+    "ranked_codes": [
+      "T01",
+      "T03",
+      "T02",
+      "T07",
+      "T04",
+      "T05"
+    ]
+  },
+  {
+    "browser": "firefox",
+    "webdriver_browser_name": "firefox",
+    "version": "158.0",
+    "passed": true,
+    "ranked_codes": [
+      "T01",
+      "T03",
+      "T02",
+      "T07",
+      "T04",
+      "T05"
+    ]
+  }
+]

@@ -1,9 +1,18 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 — Development baseline
 
-- Reproducible HTTP benchmark, three-restart persistence check and Chrome/Firefox acceptance automation.
-- Local container configuration and quality verification procedures.
+- Complete implementation of requirements and test case
+  management, relationships, coverage analysis, change impact
+  analysis and prioritised regression planning.
+- CSV export of regression plans and an optional fictional
+  demonstration workspace.
+- Reproducible performance and persistence verification.
+- Browser acceptance automation and local container packaging.
+- Consolidated architecture, requirements traceability and
+  development documentation.
+- Documentation of remaining acceptance activities and
+  finalisation work.
 
 ## Workflow integration — 9 December 2026
 

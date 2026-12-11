@@ -1,22 +1,30 @@
 @startuml
+
 skinparam componentStyle uml2
-component "Browser
-HTML / CSS" as Browser
+
+component "Browser\nHTML / CSS" as Browser
+
 rectangle "TestPilot — Rust application" {
-  component "Web layer
-Axum / Tokio / Askama" as Web
-  component "Domain logic
-Requirements, tests, impact, ranking" as Domain
-  component "Persistence
-rusqlite / SQL" as Store
+
+    component "Entry and configuration\nmain.rs / config.rs" as Entry
+
+    component "Web layer\nAxum / Tokio / Askama" as Web
+
+    component "Domain logic\nRequirements / Test cases\nCoverage / Impact / Ranking / Export" as Domain
+
+    component "Persistence\nrusqlite / SQL" as Store
 }
-artifact "SQLite file
-Persistent Docker volume (planned)" as DB
-Browser ..> Web : HTTP(S)
-Web ..> Domain : business rules
-Web ..> Store : data access
+
+artifact "SQLite database" as DB
+
+Browser ..> Web : HTTP
+Entry ..> Web : Startup
+Entry ..> Store : Initialisation
+
+Web ..> Domain : Business rules
+Web ..> Store : Data access
+
+Store ..> Domain : Domain records
 Store ..> DB : SQL
-note bottom of Domain
-Planned after PR 01
-end note
+
 @enduml

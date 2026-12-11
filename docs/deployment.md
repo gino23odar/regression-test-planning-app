@@ -1,16 +1,25 @@
-# Container deployment preparation
+# Container deployment
 
-The container is a local development configuration, not an authorised public deployment. It uses a Rust build stage and a Debian runtime, an unprivileged process and a named volume for SQLite. The host port is bound to loopback. The Rust base image tracks the stable Bookworm tag; the resolved image digest should be recorded for final release reproducibility.
+TestPilot provides a local container configuration using a
+multi-stage Rust build, a Debian runtime, an unprivileged
+application process and a named volume for SQLite storage.
+
+The host port is bound to loopback. This configuration supports
+local development and demonstration without exposing the
+application publicly.
+
+## Prerequisites
+
+- Git
+- Docker Engine
+- Docker Compose
+
+## Installation
+
+Clone the repository and execute the following commands from
+the project directory:
 
 ```sh
 docker compose build
 docker compose run --rm testpilot --seed-demo
 docker compose up -d
-curl -f http://127.0.0.1:8080/health
-docker compose down
-docker compose up -d
-curl -f http://127.0.0.1:8080/coverage
-docker compose down
-```
-
-The named volume remains after `down`. Removing it with `down -v` deletes the workspace. `TESTPILOT_PORT` can override the host port. Existing native databases are not mounted or modified. The container configuration has not yet been verified on a clean clone. Public hosting requires a verified HTTPS reverse proxy and access gate for all protected routes, with credentials configured outside Git. Do not expose the development port publicly. Record actual environment versions and results during verification.
