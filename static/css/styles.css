@@ -217,3 +217,69 @@ td.actions a { display: inline-block; margin-right: .65rem; }
 @media(max-width:1150px) { .dashboard-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:900px) { .dashboard-grid { grid-template-columns:1fr; } .workflow-grid { grid-template-columns:1fr; } }
 @media(max-width:480px) { .dashboard-metrics { grid-template-columns:1fr; gap:.65rem; } .record-tools label, .record-tools label:nth-child(2) { flex:1 1 100%; } .record-tools button { width:100%; } }
+
+/* Responsive record tables */
+@media (max-width: 1200px) {
+    .record-table {
+        table-layout: fixed;
+        min-width: 760px;
+    }
+
+    .record-table th,
+    .record-table td,
+    .record-table td.multiline {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        overflow-wrap: normal;
+        word-break: normal;
+        min-width: 0;
+        padding: .75rem;
+    }
+
+    .record-table th:first-child {
+        width: 80px;
+    }
+
+    .record-table th:last-child {
+        width: 130px;
+    }
+
+    .record-table td.actions {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+    }
+
+    .record-table td.actions a {
+        display: block;
+        margin-right: 0;
+    }
+
+    /* Test cases */
+    #test-cases-table th:nth-child(5) {
+        width: 100px;
+    }
+
+    #test-cases-table th:nth-child(6) {
+        width: 110px;
+    }
+
+    /* Requirements */
+    #requirements-table {
+        min-width: 860px;
+    }
+
+    #requirements-table th:nth-child(4) {
+        width: 110px;
+    }
+
+    #requirements-table th:nth-child(5),
+    #requirements-table th:nth-child(7) {
+        width: 95px;
+    }
+
+    #requirements-table th:nth-child(6) {
+        width: 115px;
+    }
+}

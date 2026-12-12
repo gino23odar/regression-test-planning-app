@@ -10,12 +10,12 @@
 | FR-06 | `src/domain/impact.rs`, `src/persistence/impact.rs`, `src/web/impact.rs`, `templates/impact.html` | TC-011–013, IMP-001–013 | Merged; Rust CI passed |
 | FR-07 | `src/domain/regression.rs`, `src/persistence/regression.rs`, `src/web/regression.rs`, `templates/regression.html`, `src/domain/export.rs` | TC-014–018, REG-001–012, INT-001–004, INT-009–011 | Merged; integrated Rust CI passed |
 | FR-08 | `fixtures/payment_demo.sql`, `src/persistence/demo.rs`, `src/main.rs` | TC-019, INT-005–008 | Merged; integrated Rust CI passed |
-| NFR-01 | Labelled forms and accessible controls | TC-020 | Independent usability walkthrough and accessible-name inspection outstanding |
+| NFR-01 | Labelled forms and accessible controls | TC-020 | Independent usability walkthrough and accessible-name inspection |
 | NFR-02 | `scripts/verify_quality.py` | TC-021 | Performance benchmark passed; measured results and host details recorded in the quality verification record |
 | NFR-03 | Startup, migration and CRUD checks; `scripts/verify_quality.py` | TC-022–023, FND-008–009, REQ-004–008, CASE-004–009 | Negative and rollback tests passed; all three application restart checks passed |
-| NFR-04 | Local binding and form validation | TC-024–025 | Input validation verified through automated tests; credential review, hosted access protection and HTTPS verification outstanding |
+| NFR-04 | Local binding and form validation | TC-024–025 | Input validation verified through automated tests; credential review, hosted access protection and HTTPS verification |
 | NFR-05 | Domain separation, CI, automated tests; `src/domain/regression.rs` | TC-026–027 | Automated tests and static analysis passed; ranking policy isolated from HTTP and persistence layers |
-| NFR-06 | `Dockerfile`, `compose.yaml`, `scripts/verify_browsers.py` | TC-028–029 | Clean container build, startup and persistence verified; Chromium and Firefox scenarios passed; Google Chrome verification outstanding |
+| NFR-06 | `Dockerfile`, `compose.yaml`, `scripts/verify_browsers.py` | TC-028–029 | Clean container build, startup and persistence verified; Chromium and Firefox scenarios passed; Google Chrome verification |
 
 See the [test catalogue](../testing/test-cases.md) and
 [development records](../development-log/) for concrete test

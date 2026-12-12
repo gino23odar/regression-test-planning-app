@@ -23,3 +23,4 @@ the project directory:
 docker compose build
 docker compose run --rm testpilot --seed-demo
 docker compose up -d
+```

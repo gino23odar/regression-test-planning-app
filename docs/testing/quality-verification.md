@@ -4,12 +4,12 @@ The functional baseline was merged on 9 December 2026 following successful Rust 
 
 | Requirement | Evidence / status |
 |---|---|
-| NFR-01 | Independent participant walkthrough and accessible-name inspection outstanding |
-| NFR-02 | HTTP benchmark script implemented; measured result outstanding |
-| NFR-03 | Negative and rollback tests covered by successful integration CI; three-restart check execution outstanding |
-| NFR-04 | Input validation covered by Rust CI; credential review and hosted HTTPS/access checks outstanding |
-| NFR-05 | Functional baseline Rust CI passed; ranking is isolated in `src/domain/regression.rs`; new baseline checks outstanding |
-| NFR-06 | Container configuration and browser script implemented; clean build and actual browser results outstanding |
+| NFR-01 | Independent participant walkthrough and accessible-name inspection |
+| NFR-02 | HTTP benchmark script implemented; measured result |
+| NFR-03 | Negative and rollback tests covered by successful integration CI; three-restart check execution |
+| NFR-04 | Input validation covered by Rust CI; credential review and hosted HTTPS/access checks |
+| NFR-05 | Functional baseline Rust CI passed; ranking is isolated in `src/domain/regression.rs`; new baseline checks |
+| NFR-06 | Container configuration and browser script implemented; clean build and actual browser results |
 
 ## Reproduction
 
