@@ -16,7 +16,7 @@ When requirements change, the application identifies directly and transitively a
 
 The application combines a server-rendered workspace with an interactive relationship Atlas to support both structured management and visual exploration.
 
-![TEstPilor workspace dashboard](docs/images/dashboard.png)
+![TestPilot workspace dashboard](docs/images/dashboard.png)
 ![Interactive relationship Atlas](docs/images/atlas.png)
 
 ## Features
@@ -282,3 +282,7 @@ The original functional scope and planned user experience enhancements have been
 Remaining activities concern development feedback, outstanding acceptance checks, hosted deployment and finalisation.
 
 The application manages a single workspace and does not execute tests automatically. Regression plans are advisory and are based on stored requirements, relationships, business criticality and recorded test outcomes.
+
+## Disclosure
+
+Grammarly was used on the documentation and visible text in the UI to improve grammar and diction.
