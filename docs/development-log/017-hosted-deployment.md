@@ -153,3 +153,13 @@ v0.6.0 release remains unchanged.
 - [Component mapping](../architecture/components.md)
 - [Deployment diagram](../architecture/diagrams/deployment.svg)
 - [GitHub pull request #35](https://github.com/gino23odar/regression-test-planning-app/pull/35)
+
+## Subsequent confirmation - 15 December 2026
+
+Final hosted verification and the full credential review were completed
+in the subsequent increment. During final documentation preparation I
+confirmed that the Railway service deploys from `main` and the original
+demonstration workspace counts have been restored.
+
+See the [final acceptance report](../testing/final-acceptance.md)
+and [final acceptance evidence](../testing/evidence/final-acceptance/).

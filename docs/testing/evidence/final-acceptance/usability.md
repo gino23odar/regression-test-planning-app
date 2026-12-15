@@ -29,12 +29,11 @@ it within the original time limit. The median time was 94 seconds
 and the mean was approximately 97.7 seconds. The junior participant
 exceeded the target by 21 seconds. No other difficulties were reported.
 
-The individual browser and operating system used during the walkthrough
-were not recorded in the supplied results. The timing record also does
-not explicitly record first-time status, absence of guidance or
-consent for each participant. The observed times satisfy the numerical
-target, but these conditions need to be confirmed before treating
-the walkthrough as full evidence of the independent first-use criterion.
+On 15 December 2026, I confirmed that all three participants were
+first-time TestPilot users, completed the task without guidance and
+consented to recording anonymised results. The individual browser and
+operating system used during the participant walkthrough were not
+recorded. The original timings remain unchanged.
 
 ## Accessible-name inspection
 
@@ -60,10 +59,11 @@ interface state.
 
 ## Conclusion
 
-FIN-AC-05 was evaluated. All three participants successfully completed
-the workflow, two met the timing target, and the automated
-accessible-name sample passed. Full confirmation of NFR-01 depends
-on the first-use and independent-completion conditions described above.
+FIN-AC-05 and NFR-01 passed within the verified scope. All three
+first-time participants completed the workflow independently, two
+met the timing target, and the automated accessible-name sample
+passed. The junior participant's result is retained as an individual
+timing deviation, not an unsuccessful task.
 
 The junior participant's completion time is an opportunity to improve
 onboarding and discoverability for less experienced users. The small
