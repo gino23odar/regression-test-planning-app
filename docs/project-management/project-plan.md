@@ -108,23 +108,35 @@ duplicating the testing infrastructure.
 The original functional and non-functional acceptance criteria
 remain unchanged.
 
-## Remaining finalisation activities
+## Finalisation and submission preparation
 
-The documented final acceptance activities are complete. The remaining
-activities concern installation and usage documentation, project
-reflection and preparation of the final submission archive.
+The final acceptance verification, installation and user
+documentation, project reflection and release candidate
+preparation have been completed.
 
 | Milestone | Planned completion | Actual completion / status |
 |---|---|---|
 | Final manuals, documentation consistency and reflection | 16 December 2026 | 15 December 2026 |
-| Stable release and final submission package | 16 December 2026 | Planned |
+| Stable release candidate and verification | 16 December 2026 | 15 December 2026 |
+| Stable release publication and hosted deployment confirmation | 16 December 2026 | Pending merge and release publication |
+| Academic submission package | 16 December 2026 | Pending release publication |
 
-The estimated remaining effort for the final documentation increment
-is two to three hours; release and packaging are estimated separately.
+I prepared TestPilot v1.0.0 without introducing additional
+functional changes. The application version, changelog,
+installation configuration and documentation were updated
+consistently.
 
-The hosted application will be monitored throughout the evaluation
-period to ensure continued availability within the available hosting
-allowance.
+The automated Rust checks, Docker Compose installation,
+demonstration workflow and renewed credential review passed.
+The installation and user manuals were exported to PDF and
+reviewed.
 
-The final release will be prepared following completion of the
-outstanding verification and documentation activities.
+Following the merge, the stable release will identify the
+exact repository revision used for the final academic
+submission. The hosted deployment will be verified against
+this revision, and the submission archive will be generated
+from the release tag.
+
+The hosted application will be monitored throughout the
+evaluation period to ensure continued availability within
+the available hosting allowance.
