@@ -1,0 +1,41 @@
+@startuml
+
+skinparam roundcorner 0
+skinparam shadowing false
+skinparam backgroundColor white
+
+node "User workstation" {
+    artifact "Web browser" as Browser
+}
+
+cloud "Railway" {
+
+    node "Public networking" as Edge {
+        artifact "HTTPS endpoint" as HTTPS
+    }
+
+    node "Application container" {
+
+        artifact "Container entrypoint" as Startup
+
+        component "TestPilot\nRust / Axum / Askama" as Application
+
+        component "Access protection" as Auth
+
+        artifact "SQLite client\nrusqlite" as Client
+    }
+
+    node "Persistent volume\n/app/data" {
+        artifact "testpilot.db" as Database
+    }
+}
+
+Browser --> HTTPS : HTTPS
+HTTPS --> Application : Internal HTTP :8080
+
+Startup ..> Application : Initialise and execute
+Application ..> Auth : Authentication and origin validation
+Application ..> Client : Database operations
+Client --> Database : SQLite file access
+
+@enduml

@@ -44,3 +44,19 @@ PlantUML diagrams can be generated with:
 ```sh
 plantuml -tsvg docs/architecture/diagrams/components.puml
 plantuml -tsvg docs/architecture/diagrams/use-case.puml
+```
+
+## Hosted deployment diagram
+
+The deployment diagram describes the Railway public networking
+endpoint, application container and persistent SQLite volume.
+
+The container entrypoint establishes volume permissions when necessary
+and executes the Rust application under an unprivileged user.
+
+- [PlantUML source](deployment.puml)
+- [Rendered diagram](deployment.svg)
+
+The deployment diagram can be generated with:
+
+    plantuml -tsvg docs/architecture/diagrams/deployment.puml

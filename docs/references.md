@@ -23,5 +23,12 @@ References retained from conception and updated throughout development and final
 19. [PostgreSQL documentation](https://www.postgresql.org/docs/).
 20. [Railway documentation](https://docs.railway.com/).
 21. [Playwright browser testing documentation](https://playwright.dev/docs/browsers) (considered during conception).
+22. [base64 documentation](https://docs.rs/base64/0.22/base64/).
+23. [sha2 documentation](https://docs.rs/sha2/0.10/sha2/).
+24. [subtle documentation](https://docs.rs/subtle/2.6/subtle/).
+25. [Railway persistent volumes](https://docs.railway.com/volumes).
+26. [Railway public networking](https://docs.railway.com/networking/public-networking).
+27. [Railway Free plan](https://docs.railway.com/pricing/free-plan).
+28. [Railway healthchecks](https://docs.railway.com/deployments/healthchecks).
 
 Technology selection rationale is in [technology selection](architecture/technology-selection.md). Competitor references are retained from the conception baseline.

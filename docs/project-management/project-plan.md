@@ -68,14 +68,40 @@ scope, application architecture or database schema.
 
 | Milestone | Planned completion | Actual completion / status |
 |---|---|---|
-| Hosted access protection and container adaptation | 15 December 2026 | In progress |
-| Railway deployment and initial verification | 15 December 2026 | Pending |
+| Hosted access protection and container adaptation | 15 December 2026 | 15 December 2026 |
+| Railway deployment and initial verification | 15 December 2026 | 15 December 2026 |
 
-The estimated effort for hosted deployment is three to four hours,
-excluding unexpected infrastructure or deployment issues.
+The estimated effort for hosted deployment was three to four hours.
+The actual effort was approximately four hours.
 
-The existing application architecture and functional scope remain
-unchanged.
+I implemented shared access protection, request origin validation
+and persistent container startup. The application was deployed to
+Railway and the initial local and hosted verification procedures
+were completed successfully.
+
+I selected Railway to minimise operational costs, considering the
+limited traffic anticipated for the application. The initial resource
+measurements indicate low infrastructure consumption under the
+observed workload.
+
+The original application architecture, database schema and
+functional scope were retained.
+
+The deployment results are documented in the
+[hosted deployment record](../development-log/017-hosted-deployment.md).
+
+## Remaining finalisation activities
+
+The remaining activities concern final acceptance verification,
+installation and usage documentation, technical debt, project
+reflection and preparation of the final submission archive.
+
+The hosted application will be monitored throughout the evaluation
+period to ensure continued availability within the available hosting
+allowance.
+
+The final release will be prepared following completion of the
+outstanding verification and documentation activities.
 
 ## Remaining finalisation activities
 
