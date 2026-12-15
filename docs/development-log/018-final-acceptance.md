@@ -148,3 +148,17 @@ ensure the hosted demonstration remains accessible during assessment.
 - [Final acceptance evidence](../testing/evidence/final-acceptance/)
 - [Requirements traceability](../requirements/traceability.md)
 - [Known limitations and remaining work](../project-management/technical-debt.md)
+
+## Subsequent confirmation - 15 December 2026
+
+During final documentation preparation I confirmed that all three
+participants were first-time TestPilot users, performed the timed
+task without guidance and consented to recording anonymised results.
+Two met the original 120-second target. NFR-01 is therefore recorded
+as passed within the verified scope. The initial qualification and
+individual timing results above are retained as part of the record.
+
+I also confirmed that Railway deploys from `main` and the hosted
+workspace was restored to the original six requirements and seven
+test cases. The earlier restart snapshots include the temporary
+acceptance records and are retained unchanged.

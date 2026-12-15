@@ -16,7 +16,7 @@ conception feedback.
 | Technology choices need rationale | [Technology selection](../architecture/technology-selection.md) documenting the rationale behind the selected technologies | Addressed |
 | Testing needs concrete cases and unit tests | [Test catalogue](../testing/test-cases.md), [testing strategy](../testing/strategy.md), automated tests and [quality verification record](../testing/quality-verification.md) | Addressed; outstanding quality checks documented |
 | Glossary needs more terms and alphabetical order | [Glossary](../requirements/glossary.md) expanded and organised alphabetically | Addressed |
-| Presentation needs a title slide | Revised development presentation | Pending presentation preparation |
+| Presentation needs a title slide | Title slide in the development presentation | Addressed |
 
 ## Incorporation of conception feedback
 
@@ -53,8 +53,8 @@ The following improvements were requested before finalisation.
 |---|---|---|
 | The Phase 2 component diagram is less compliant with UML notation than the Phase 1 version. | Restore standard UML component symbols and rectangular boundaries using the PlantUML source. | Addressed |
 | The relational data model should use a standard notation. | Render the existing E/R model with entities, primary keys, foreign keys and cardinalities. | Addressed |
-| Technology selection remains vague regarding alternatives. | Explain the selected technologies in comparison with relevant alternatives and their trade-offs. | Pending |
-| The presentation of the testing approach is confusing due to numerous cross-references. | Consolidate testing levels, representative test cases and observed results into a single verification report. | Pending |
+| Technology selection remains vague regarding alternatives. | [Compare technologies and trade-offs](../architecture/technology-selection.md). | Addressed |
+| The presentation of the testing approach is confusing due to numerous cross-references. | Consolidate testing levels, representative cases and observed results in the [verification report](../testing/verification-report.md) and the subsequent [final acceptance report](../testing/final-acceptance.md). | Addressed |
 
 The component descriptions and source code mapping are retained.
 

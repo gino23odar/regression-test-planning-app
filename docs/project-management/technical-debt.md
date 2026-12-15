@@ -40,9 +40,10 @@ and CSV export task in 58, 94 and 141 seconds. Two met the original
 120-second target. The junior participant exceeded the target by
 21 seconds, indicating an opportunity to investigate improvements
 to onboarding and discoverability. The small sample does not
-support general conclusions about all users. Confirmation of the
-first-time and unaided walkthrough conditions and consent remains
-necessary to close NFR-01 completely.
+support general conclusions about all users. All three participants
+were confirmed to be first-time users, completed independently and
+consented to anonymised recording. NFR-01 passed within the
+verified scope.
 
 The accessible-name inspection identified no unnamed controls in
 the sampled interface states. This is not an exhaustive accessibility
@@ -67,15 +68,16 @@ the reproducibility of the final release.
 ## Finalisation
 
 The development feedback corrections, hosted deployment and final
-verification activities have been addressed. The remaining first-use
-usability qualification is recorded in the
-[traceability matrix](../requirements/traceability.md).
+verification activities have been addressed. The final status is
+recorded in the [traceability matrix](../requirements/traceability.md).
 
-The remaining finalisation work consists of reviewing and completing
-the installation and user manuals, preparing the final project
-reflection and submission documents, checking the packaged source
-and deliverables, and publishing the final release. I will also
-verify continued access to the hosted demonstration before submission.
+The [installation manual](../manuals/installation.md),
+[user manual](../manuals/user-guide.md) and [project reflection](reflection.md)
+describe the implemented application and its limitations. The remaining
+finalisation work concerns checking the packaged source and documents,
+preparing the final submission and publishing the stable release.
+I will also verify continued access to the hosted demonstration before
+submission.
 
 The existing limitations are retained rather than extending the
 functional scope during the finalisation phase.

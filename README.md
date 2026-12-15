@@ -22,9 +22,9 @@ The hosted instance contains a fictional payment-processing workspace
 for demonstrating requirement traceability, coverage analysis, change
 impact analysis and regression planning.
 
-The application may take longer to respond to the first request
-following a period of inactivity due to the hosting plan's
-serverless behaviour.
+If the service has become idle, the first request may take longer
+to respond. Local installation remains an alternative if the hosted
+service is unavailable.
 
 ## Overview
 
@@ -264,7 +264,7 @@ Browser verification requires the corresponding browsers and compatible WebDrive
 
 The scripts retain their results locally under `quality-results/`.
 
-### Development release results
+### Development release results (historical)
 
 | Verification | Observed result |
 |---|---|
@@ -284,11 +284,38 @@ The HTTP benchmark uses 100 requirements, 300 dependencies, 200 test cases and 2
 
 The Atlas measurements describe the synthetic workspace in the tested local environment and are supplementary to the original performance acceptance criteria.
 
-The additional Chromium verification attempt was blocked by a browser startup failure. Independent usability evaluation and hosted security acceptance remain separate verification activities.
+The additional Chromium verification attempt was blocked by a browser
+startup failure. These are historical development results; the
+subsequent final acceptance evaluation is summarised below.
 
 See the [quality verification record](docs/testing/quality-verification.md), [release verification procedures](docs/testing/release-verification.md) and [development release evidence](docs/testing/evidence/v0.6.0/).
 
+### Final acceptance results
+
+| Verification | Observed result |
+|---|---|
+| Automated Rust tests | 112 passed; formatting, Clippy and release build passed |
+| Impact analysis benchmark | 2.404 ms p95 over 30 requests (target ≤ 2,000 ms) |
+| Local and hosted persistence | 3/3 local and 3/3 hosted restart comparisons passed |
+| Hosted security | 136/136 checks passed |
+| Independent usability | Three first-time users completed independently; two within 120 seconds |
+| Accessible-name inspection | 0 unnamed controls in 765 sampled across 14 routes |
+| Browser compatibility | Chrome 159.0.8154.58 and Firefox 158.0 passed |
+| Clean Docker Compose installation | Passed |
+| Credential review | No leaks reported in 79 scanned commits |
+
+All eight functional and six non-functional requirements passed within
+the documented verification scope. The junior participant's 141-second
+completion and the limitations of the sampled checks are retained in
+the [final acceptance report](docs/testing/final-acceptance.md).
+
 ## Documentation
+
+### Installation and usage
+
+- [Installation and run manual](docs/manuals/installation.md)
+- [User manual](docs/manuals/user-guide.md)
+- [Demonstration workflow](docs/demo-workflow.md)
 
 ### Requirements and design
 
@@ -328,6 +355,7 @@ See the [quality verification record](docs/testing/quality-verification.md), [re
 - [Development milestone deliverables](docs/phase-2-submission.md)
 - [Conception and development phase tutor feedback](docs/project-management/tutor-feedback.md)
 - [Known limitations and remaining work](docs/project-management/technical-debt.md)
+- [Project reflection](docs/project-management/reflection.md)
 
 ## Project status
 
@@ -346,9 +374,9 @@ protection, HTTPS and persistent SQLite storage.
 I selected Railway to minimise operational costs, considering the
 limited traffic anticipated for an academic application.
 
-Remaining activities concern final acceptance verification,
-documentation refinement and preparation of the final release and
-academic submission.
+Final acceptance has been completed within the documented scope.
+Remaining activities concern the final release, document export and
+preparation of the academic submission.
 
 The application manages a single workspace and does not execute
 tests automatically. Regression plans are advisory and are based

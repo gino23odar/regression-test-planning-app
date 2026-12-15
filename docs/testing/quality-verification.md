@@ -15,4 +15,4 @@ The functional baseline was merged on 9 December 2026 following successful Rust 
 
 Run the configured Rust checks, build the release binary, and run `python3 scripts/verify_quality.py`. The resulting JSON contains all thirty raw HTTP durations, host information, nearest-rank p95, workload counts and restart results. Run the browser verification in a Python virtual environment with Selenium installed and both actual browsers available. The browser JSON records versions and results. See [browser verification](browser-verification.md) and [container instructions](../deployment.md).
 
-Evidence is retained separately from runtime databases. Final hosted access, HTTPS and independent usability verification remain open until observed.
+Evidence is retained separately from runtime databases. This record describes the development baseline. The subsequent [final acceptance report](final-acceptance.md) records the completed hosted, usability, performance and persistence verification without replacing the historical evidence.

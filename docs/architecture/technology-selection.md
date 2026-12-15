@@ -170,7 +170,7 @@ Related requirements: NFR-03 and NFR-06.
 
 ## Hosting
 
-I selected Railway as the intended hosting platform to minimise
+I selected Railway as the hosting platform to minimise
 operational costs.
 
 TestPilot is an academic project and is not expected to receive
@@ -187,8 +187,11 @@ supporting persistent storage for the existing SQLite database.
 The disadvantages are resource and usage limits and dependence on
 the platform's availability and pricing model.
 
-The actual deployment, resource consumption, access protection and
-HTTPS configuration remain subject to implementation and verification.
+The application was deployed to Railway with persistent storage, access
+protection and HTTPS. Initial resource observations are recorded in the
+[hosted deployment record](../development-log/017-hosted-deployment.md).
+The subsequent security and persistence results are recorded in the
+[final acceptance report](../testing/final-acceptance.md).
 
 Related requirements: NFR-03, NFR-04 and NFR-06.
 

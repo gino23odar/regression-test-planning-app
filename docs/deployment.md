@@ -47,7 +47,12 @@ persistent volume storage without requiring a separate database
 service.
 
 The deployment consists of one application service and one persistent
-volume.
+volume. The service deploys from the repository's `main` branch.
+
+Hosted demonstration: https://web-based-req-and-trace-risk-based-reg-plan.up.railway.app
+
+See the [installation manual](manuals/installation.md) and
+[user manual](manuals/user-guide.md) for evaluator access and local use.
 
 ## Service configuration
 
@@ -68,12 +73,12 @@ custom start command or pre-deployment database command is required.
 
 | Variable | Purpose |
 |---|---|
-| PORT | Railway application and healthcheck port. |
+| PORT | Railway application and healthcheck port, configured as 8080; the Rust application listens using TESTPILOT_ADDR. |
 | TESTPILOT_ADDR | Application listening address. |
 | TESTPILOT_DB | Persistent SQLite file path. |
 | TESTPILOT_AUTH_REQUIRED | Enables shared access protection when set to 1. |
 | TESTPILOT_DEMO_USER | Demonstration username. |
-| TESTPILOT_DEMO_PASSWORD | Dedicated demonstration password. |
+| TESTPILOT_DEMO_PASSWORD | Dedicated demonstration password (at least 24 printable non-whitespace ASCII characters). |
 | TESTPILOT_PUBLIC_ORIGIN | Exact public HTTPS origin, without a trailing slash. |
 | TESTPILOT_SEED_DEMO | Optional demonstration initialization during startup. |
 | RAILWAY_RUN_UID | Allows initial volume permission configuration. |
@@ -105,7 +110,9 @@ deployment.
 The existing demo initializer inserts the fictional payment workspace
 only when the workspace is empty.
 
-I disable automatic initialization following the initial setup.
+Automatic initialization was disabled following the initial setup.
+The original demonstration workspace counts were restored after final
+acceptance verification.
 
 Existing populated workspaces are not overwritten.
 
@@ -154,3 +161,4 @@ the testing documentation.
 - [Hosted deployment evidence](testing/evidence/hosted-deployment/)
 - [Architecture diagram](architecture/diagrams/deployment.svg)
 - [Component mapping](architecture/components.md)
+- [Final acceptance report](testing/final-acceptance.md)

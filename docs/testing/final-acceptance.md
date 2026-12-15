@@ -23,7 +23,11 @@ These are revisions on the final acceptance branch; they are not the
 subsequent final release tag. Hosted checks were made against the
 [Railway deployment](https://web-based-req-and-trace-risk-based-reg-plan.up.railway.app).
 The evidence records the endpoint and observation times, not the
-deployed Git commit.
+deployed Git commit. During documentation finalisation on 15 December
+2026, I confirmed that Railway was deploying from `main` and the
+hosted demo had been restored to the original six requirements and
+seven test cases. This confirmation does not change the earlier
+restart snapshots, which include the temporary acceptance records.
 
 ## 2. Automated verification
 
@@ -95,12 +99,11 @@ controls among 765 visible controls sampled across 14 routes. The
 same release UI check verified the 300-node, 500-edge Atlas and
 the oversized-workspace fallback.
 
-**Result:** The measured timing target and accessible-name sample
-passed. Full first-use acceptance remains subject to confirmation
-that at least one qualifying participant was a first-time user who
-completed the task without guidance or extra configuration beyond
-demo access, and that consent was obtained. Individual participant
-browser/OS details were not recorded in the supplied results.
+**Result:** Pass within the verified scope. On 15 December 2026 I
+confirmed that the three participants were first-time TestPilot
+users, completed the timed task without guidance and consented to
+recording anonymised results. Two met the original timing target.
+Individual participant browser/OS details were not recorded.
 The sample is not an exhaustive accessibility audit.
 
 Evidence: [usability record](evidence/final-acceptance/usability.md),
@@ -258,7 +261,7 @@ Evidence: [clean installation](evidence/final-acceptance/clean-installation.md),
 | FIN-AC-02 | Pass | p95 2.404 ms vs. 2,000 ms threshold. |
 | FIN-AC-03 | Pass | Three local restart comparisons passed. |
 | FIN-AC-04 | Pass | Required Chrome and Firefox scenarios passed. |
-| FIN-AC-05 | Evaluated; qualification outstanding | Two users met the timing target; all 765 sampled controls were named. First-use and unaided conditions require confirmation. |
+| FIN-AC-05 | Pass | Two consenting first-time users met the timing target independently; all 765 sampled controls were named. |
 | FIN-AC-06 | Pass | Protected hosted routes under test rejected unauthorized access. |
 | FIN-AC-07 | Pass | Invalid or missing Origin rejected; workspace unchanged. |
 | FIN-AC-08 | Pass | HTTP redirected to HTTPS; unsafe authentication startup configurations rejected. |
@@ -271,10 +274,9 @@ Evidence: [clean installation](evidence/final-acceptance/clean-installation.md),
 ## 6. Conclusion and remaining limitations
 
 All eight functional requirements passed the final automated checks.
-Five of the six non-functional requirements passed within the defined
-verification scope. NFR-01 has positive measured results, but the
-first-time, independent participation conditions still need explicit
-confirmation before marking it fully passed.
+All six non-functional requirements passed within the defined
+verification scope, including the confirmed representative-user
+walkthrough.
 
 The junior participant's slower completion, limited usability sample,
 sampled accessibility coverage, absence of concurrent load testing,
