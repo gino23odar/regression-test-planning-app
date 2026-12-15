@@ -1,0 +1,95 @@
+{
+  "commit": "603136c408cba354685f5776216d4d4abee31c6a",
+  "results": [
+    {
+      "browser": "firefox",
+      "version": "158.0",
+      "fixture": {
+        "requirements": 100,
+        "test_cases": 200,
+        "requirement_test_links": 200,
+        "requirement_dependencies": 300
+      },
+      "load_to_ready_ms": [
+        713.1025319977198,
+        778.5583599907113,
+        586.2783159973333
+      ],
+      "scale_passed": true,
+      "oversize_fallback_passed": true,
+      "accessible_name_audit": [
+        {
+          "route": "/",
+          "visible_controls": 1,
+          "unnamed": []
+        },
+        {
+          "route": "/requirements",
+          "visible_controls": 4,
+          "unnamed": []
+        },
+        {
+          "route": "/requirements/new",
+          "visible_controls": 6,
+          "unnamed": []
+        },
+        {
+          "route": "/requirements/1/edit",
+          "visible_controls": 6,
+          "unnamed": []
+        },
+        {
+          "route": "/requirements/1/delete",
+          "visible_controls": 2,
+          "unnamed": []
+        },
+        {
+          "route": "/test-cases",
+          "visible_controls": 4,
+          "unnamed": []
+        },
+        {
+          "route": "/test-cases/new",
+          "visible_controls": 7,
+          "unnamed": []
+        },
+        {
+          "route": "/test-cases/1/edit",
+          "visible_controls": 7,
+          "unnamed": []
+        },
+        {
+          "route": "/test-cases/1/delete",
+          "visible_controls": 2,
+          "unnamed": []
+        },
+        {
+          "route": "/relationships",
+          "visible_controls": 507,
+          "unnamed": []
+        },
+        {
+          "route": "/coverage",
+          "visible_controls": 1,
+          "unnamed": []
+        },
+        {
+          "route": "/impact",
+          "visible_controls": 102,
+          "unnamed": []
+        },
+        {
+          "route": "/regression",
+          "visible_controls": 102,
+          "unnamed": []
+        },
+        {
+          "route": "/atlas",
+          "visible_controls": 14,
+          "unnamed": []
+        }
+      ],
+      "accessible_name_sample_passed": true
+    }
+  ]
+}

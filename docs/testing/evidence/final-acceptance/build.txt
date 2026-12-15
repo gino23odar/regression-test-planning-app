@@ -1,0 +1,2 @@
+   Compiling testpilot v0.6.0 (/home/gino/Documents/random/projects/regression-test-planning-app)
+    Finished `release` profile [optimized] target(s) in 5.93s
