@@ -1,6 +1,6 @@
 # Project profile
 
-**TestPilot — Design and development of a web-based requirements traceability and regression test planning system**
+**TestPilot - Design and development of a web-based requirements traceability and regression test planning system**
 
 Small development teams, especially QA engineers and developers, often need to manually trace changes in requirements to affected features and tests. TestPilot aims to reduce this effort by combining requirements, test cases and their relationships in one workspace.
 
@@ -14,6 +14,6 @@ Multiple projects, account management, collaboration, execution history, automat
 
 ## Organisation and resources
 
-This is an individual project. I handle design, implementation, testing and documentation, with tutor feedback at the portfolio review milestones. Development uses an Ubuntu workstation, Rust/Cargo, GitHub, Docker and a planned cloud host.
+This is an individual project. I handle design, implementation, testing and documentation, with tutor feedback at the portfolio review milestones. Development uses an Ubuntu workstation, Rust/Cargo, GitHub, Docker and Railway hosting.
 
 The project is part of DLMCSPSE01, Task 1. The conception baseline was submitted on 4 December 2026. The [project plan](project-plan.md), [methodology](methodology.md) and [risk register](risks.md) describe the development process.

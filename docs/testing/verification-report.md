@@ -11,7 +11,9 @@ testing. Static analysis and automated builds supplement these
 activities.
 
 This report summarises the observed development release results for
-v0.6.0. Final hosted acceptance results are not yet available.
+v0.6.0 and is retained as historical development evidence. See the
+[final acceptance report](final-acceptance.md) for the subsequent
+hosted and final verification results.
 
 ## 1. Unit testing
 
@@ -270,14 +272,14 @@ support the observations summarised in this report.
 The benchmark and supplementary interface evidence record commit
 0189f250aa805c2d6a7fdc5fc31b57c95b1b6d60.
 
-Outstanding usability, hosted security and final deployment
-acceptance activities will be evaluated separately during
-finalisation.
+Usability, hosted security and final deployment acceptance were
+outstanding at this development baseline. The subsequent results are
+retained separately below.
 
 ## Final acceptance verification
 
 Following the integration of hosted deployment and access protection,
-the application is evaluated against the original functional and
+the application was evaluated against the original functional and
 non-functional requirements.
 
 The development release results above are retained as historical
