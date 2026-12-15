@@ -69,7 +69,7 @@ scope, application architecture or database schema.
 | Milestone | Planned completion | Actual completion / status |
 |---|---|---|
 | Hosted access protection and container adaptation | 15 December 2026 | 15 December 2026 |
-| Railway deployment and initial verification | 15 December 2026 | 15 December 2026 |
+| Railway deployment and initial verification | 15 December 2026 | 15 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/35)) |
 
 The estimated effort for hosted deployment was three to four hours.
 The actual effort was approximately four hours.
@@ -90,6 +90,24 @@ functional scope were retained.
 The deployment results are documented in the
 [hosted deployment record](../development-log/017-hosted-deployment.md).
 
+### Final acceptance verification
+
+| Milestone | Planned completion | Actual completion / status |
+|---|---|---|
+| Automated, performance and browser verification | 15 December 2026 | In progress |
+| Hosted security and persistence verification | 15 December 2026 | Pending |
+| Independent usability and clean installation | 16 December 2026 | Pending |
+| Consolidation of final acceptance evidence | 16 December 2026 | Pending |
+
+The estimated effort for final acceptance verification is two to
+four hours, excluding participant availability.
+
+Existing automated verification procedures are reused to avoid
+duplicating the testing infrastructure.
+
+The original functional and non-functional acceptance criteria
+remain unchanged.
+
 ## Remaining finalisation activities
 
 The remaining activities concern final acceptance verification,
@@ -102,16 +120,3 @@ allowance.
 
 The final release will be prepared following completion of the
 outstanding verification and documentation activities.
-
-## Remaining finalisation activities
-
-acceptance verification, installation and usage documentation,
-technical debt, project reflection and preparation of the final
-submission archive.
-
-Railway was selected as the intended hosting platform to minimise
-operational costs, considering the limited traffic anticipated for
-the application.
-
-The final release will be prepared following completion of the
-outstanding implementation and verification activities.
