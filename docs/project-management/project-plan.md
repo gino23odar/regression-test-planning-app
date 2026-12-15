@@ -39,3 +39,20 @@ The core development baseline was merged on 11 December 2026. I decided to impro
 ## Finalisation
 
 Feedback is provisionally expected within seven days of the development submission. Finalisation is estimated at eight hours, with dates dependent on feedback and actual submission progress. Work includes corrections, hosted deployment, installation and usage instructions, retrospective and the submission archive.
+
+### Development phase feedback
+
+The development phase feedback was received on 14 December 2026.
+
+The tutor acknowledged the improvements to the project plan and
+non-functional requirements and authorised progression to finalisation.
+
+The requested corrections concern diagram notation, comparative
+technology selection and the presentation of the testing approach.
+These corrections do not require changes to the original functional
+scope.
+
+| Milestone | Planned completion | Actual completion / status |
+|---|---|---|
+| Development phase review | Within seven days of submission | 14 December 2026 |
+| Tutor feedback corrections | 14 December 2026 | In progress |

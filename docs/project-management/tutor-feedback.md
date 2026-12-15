@@ -18,7 +18,7 @@ conception feedback.
 | Glossary needs more terms and alphabetical order | [Glossary](../requirements/glossary.md) expanded and organised alphabetically | Addressed |
 | Presentation needs a title slide | Revised development presentation | Pending presentation preparation |
 
-## Development review
+## Incorporation of conception feedback
 
 The conception feedback was incorporated into the development
 specifications, architecture documentation, project plan and
@@ -34,3 +34,29 @@ and the [quality verification record](../testing/quality-verification.md).
 
 Remaining limitations and finalisation activities are documented
 in [known limitations and remaining work](technical-debt.md).
+
+## Development review — 14 December 2026
+
+Feedback received from Holger Klus following the development phase
+submission.
+
+The revised project planning and non-functional requirements were
+positively acknowledged. The component descriptions and implementation
+of unit tests were also positively received.
+
+The tutor successfully accessed the GitHub repository. Evaluation of
+the application implementation will form part of the final assessment.
+
+The following improvements were requested before finalisation.
+
+| Review finding | Corrective action | Status |
+|---|---|---|
+| The Phase 2 component diagram is less compliant with UML notation than the Phase 1 version. | Restore standard UML component symbols and rectangular boundaries using the PlantUML source. | Pending |
+| The relational data model should use a standard notation. | Render the existing E/R model with entities, primary keys, foreign keys and cardinalities. | Pending |
+| Technology selection remains vague regarding alternatives. | Explain the selected technologies in comparison with relevant alternatives and their trade-offs. | Pending |
+| The presentation of the testing approach is confusing due to numerous cross-references. | Consolidate testing levels, representative test cases and observed results into a single verification report. | Pending |
+
+The component descriptions and source code mapping are retained.
+
+No additional functional requirements were requested. The tutor
+authorised progression to the finalisation phase.
