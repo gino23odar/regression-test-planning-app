@@ -1,4 +1,4 @@
-# 015 — Release Verification
+# Release Verification
 
 ## Objective
 
@@ -64,7 +64,21 @@ The planned development and release verification work for Phase 2 is complete. T
 ## Supporting documentation
 
 - [Release verification specification](../specifications/015-release-verification.md)
-- [Quality verification results](../../quality-results/development-release/quality.json)
-- [Browser verification results](../../quality-results/development-release/browsers.json)
-- [Release interface verification results](../../quality-results/development-release/release-ui.json)
+- [Quality verification results](../testing/evidence/v0.6.0/quality.json)
+- [Firefox and Chromium results](../testing/evidence/v0.6.0/browsers.json)
+- [Google Chrome results](../testing/evidence/v0.6.0/chrome.json)
+- [Release interface verification results](../testing/evidence/v0.6.0/release-ui.json)
 - [Phase 2 submission documentation](../phase-2-submission.md)
+
+### Evidence clarification — 14 December 2026
+
+Review of the retained v0.6.0 evidence confirmed successful Google
+Chrome and Firefox core browser scenarios.
+
+A separate Chromium verification attempt failed during browser startup.
+This prevented execution of its scenario and is retained in the raw
+verification evidence.
+
+The Chromium failure does not invalidate the successful Google Chrome
+and Firefox results, but it is not counted as a passed verification
+attempt.

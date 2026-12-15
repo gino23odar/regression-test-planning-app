@@ -264,6 +264,7 @@ See the [quality verification record](docs/testing/quality-verification.md), [re
 - [Test catalogue](docs/testing/test-cases.md)
 - [Browser verification](docs/testing/browser-verification.md)
 - [Release verification](docs/testing/release-verification.md)
+- [Consolidated verification report](docs/testing/verification-report.md)
 - [Deployment](docs/deployment.md)
 - [Changelog](CHANGELOG.md)
 

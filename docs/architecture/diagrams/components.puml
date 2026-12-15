@@ -1,6 +1,9 @@
 @startuml
 
 skinparam componentStyle uml2
+skinparam roundcorner 0
+skinparam shadowing false
+skinparam backgroundColor white
 
 component "Browser\nHTML / CSS / JavaScript" as Browser
 
@@ -18,6 +21,7 @@ rectangle "TestPilot — Rust application" {
 artifact "SQLite database" as DB
 
 Browser ..> Web : HTTP
+
 Entry ..> Web : Startup
 Entry ..> Store : Initialisation
 

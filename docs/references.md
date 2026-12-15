@@ -1,6 +1,6 @@
 # References and technology links
 
-Conception references and technical documentation for the development phase.
+References retained from conception and updated throughout development and finalisation.
 
 1. IU International University of Applied Sciences. *Portfolio assignment DLMCSPSE01*, Task 1; *Guidelines for the Creation of a Portfolio*; conception/development/finalisation tutorials (private course materials).
 2. TestRail. [Coverage for References (Cases) report](https://support.testrail.com/hc/en-us/articles/9261705074452-Coverage-for-References-Cases-report).
@@ -13,8 +13,15 @@ Conception references and technical documentation for the development phase.
 9. [Cargo test](https://doc.rust-lang.org/cargo/commands/cargo-test.html).
 10. [Rust book](https://doc.rust-lang.org/book/) and [Clippy](https://doc.rust-lang.org/clippy/).
 11. [GitHub Projects](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects) and [GitHub Actions](https://docs.github.com/en/actions).
-12. [Playwright browser testing](https://playwright.dev/docs/browsers) (planned).
-13. [Docker Compose](https://docs.docker.com/compose/) (planned).
-14. [PlantUML component diagrams](https://plantuml.com/component-diagram) (editable diagram sources).
+12. [Selenium WebDriver documentation](https://www.selenium.dev/documentation/webdriver/).
+13. [Docker Compose documentation](https://docs.docker.com/compose/).
+14. [PlantUML component diagrams](https://plantuml.com/component-diagram).
+15. [Mermaid entity-relationship diagrams](https://mermaid.js.org/syntax/entityRelationshipDiagram.html).
+16. [Mermaid CLI](https://github.com/mermaid-js/mermaid-cli).
+17. [Python documentation](https://docs.python.org/3/).
+18. [React documentation](https://react.dev/).
+19. [PostgreSQL documentation](https://www.postgresql.org/docs/).
+20. [Railway documentation](https://docs.railway.com/).
+21. [Playwright browser testing documentation](https://playwright.dev/docs/browsers) (considered during conception).
 
 Technology selection rationale is in [technology selection](architecture/technology-selection.md). Competitor references are retained from the conception baseline.
