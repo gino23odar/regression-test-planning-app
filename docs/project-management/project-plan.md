@@ -1,6 +1,6 @@
 # Project plan
 
-Planning revision: 11 December 2026 (Lima time).
+Planning revision: 15 December 2026 (Lima time).
 
 The original estimates were 6 hours for conception, 20 hours for development and 8 hours for finalisation. The development estimate was revised to 24 hours including submission preparation. The development submission target was initially revised from 8 to 10 December 2026 to allow completion and verification of the analytical workflow, and subsequently to 11 December 2026.
 
@@ -94,10 +94,10 @@ The deployment results are documented in the
 
 | Milestone | Planned completion | Actual completion / status |
 |---|---|---|
-| Automated, performance and browser verification | 15 December 2026 | In progress |
-| Hosted security and persistence verification | 15 December 2026 | Pending |
-| Independent usability and clean installation | 16 December 2026 | Pending |
-| Consolidation of final acceptance evidence | 16 December 2026 | Pending |
+| Automated, performance and browser verification | 15 December 2026 | 15 December 2026 |
+| Hosted security and persistence verification | 15 December 2026 | 15 December 2026 |
+| Independent usability and clean installation | 16 December 2026 | 15 December 2026 |
+| Consolidation of final acceptance evidence | 16 December 2026 | 15 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/38)) |
 
 The estimated effort for final acceptance verification is two to
 four hours, excluding participant availability.
@@ -110,9 +110,17 @@ remain unchanged.
 
 ## Remaining finalisation activities
 
-The remaining activities concern final acceptance verification,
-installation and usage documentation, technical debt, project
+The documented final acceptance activities are complete. The remaining
+activities concern installation and usage documentation, project
 reflection and preparation of the final submission archive.
+
+| Milestone | Planned completion | Actual completion / status |
+|---|---|---|
+| Final manuals, documentation consistency and reflection | 15 December 2026 | In progress |
+| Stable release and final submission package | 16 December 2026 | Planned |
+
+The estimated remaining effort for the final documentation increment
+is two to three hours; release and packaging are estimated separately.
 
 The hosted application will be monitored throughout the evaluation
 period to ensure continued availability within the available hosting
