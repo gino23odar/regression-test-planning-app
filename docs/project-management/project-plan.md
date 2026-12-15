@@ -38,21 +38,41 @@ The core development baseline was merged on 11 December 2026. I decided to impro
 
 ## Finalisation
 
-Feedback is provisionally expected within seven days of the development submission. Finalisation is estimated at eight hours, with dates dependent on feedback and actual submission progress. Work includes corrections, hosted deployment, installation and usage instructions, retrospective and the submission archive.
+The original estimated effort for finalisation was eight hours.
 
-### Development phase feedback
-
-The development phase feedback was received on 14 December 2026.
-
+Development phase feedback was received on 14 December 2026.
 The tutor acknowledged the improvements to the project plan and
 non-functional requirements and authorised progression to finalisation.
 
-The requested corrections concern diagram notation, comparative
-technology selection and the presentation of the testing approach.
-These corrections do not require changes to the original functional
-scope.
+The requested corrections concerned UML component notation,
+relational data modelling, comparative technology selection and
+the presentation of the testing approach.
+
+## Development phase feedback
 
 | Milestone | Planned completion | Actual completion / status |
 |---|---|---|
 | Development phase review | Within seven days of submission | 14 December 2026 |
-| Tutor feedback corrections | 14 December 2026 | In progress |
+| Tutor feedback corrections | 14 December 2026 | 14 December 2026 |
+| Revised development presentation | 14 December 2026 | 14 December 2026 |
+
+I corrected the architecture diagrams, expanded the comparative
+technology rationale and consolidated the testing documentation.
+The development presentation was revised accordingly.
+
+These corrections did not require changes to the original functional
+scope, application architecture or database schema.
+
+## Remaining finalisation activities
+
+The remaining activities concern hosted deployment, outstanding
+acceptance verification, installation and usage documentation,
+technical debt, project reflection and preparation of the final
+submission archive.
+
+Railway was selected as the intended hosting platform to minimise
+operational costs, considering the limited traffic anticipated for
+the application.
+
+The final release will be prepared following completion of the
+outstanding implementation and verification activities.

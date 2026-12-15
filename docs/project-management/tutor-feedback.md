@@ -51,8 +51,8 @@ The following improvements were requested before finalisation.
 
 | Review finding | Corrective action | Status |
 |---|---|---|
-| The Phase 2 component diagram is less compliant with UML notation than the Phase 1 version. | Restore standard UML component symbols and rectangular boundaries using the PlantUML source. | Pending |
-| The relational data model should use a standard notation. | Render the existing E/R model with entities, primary keys, foreign keys and cardinalities. | Pending |
+| The Phase 2 component diagram is less compliant with UML notation than the Phase 1 version. | Restore standard UML component symbols and rectangular boundaries using the PlantUML source. | Addressed |
+| The relational data model should use a standard notation. | Render the existing E/R model with entities, primary keys, foreign keys and cardinalities. | Addressed |
 | Technology selection remains vague regarding alternatives. | Explain the selected technologies in comparison with relevant alternatives and their trade-offs. | Pending |
 | The presentation of the testing approach is confusing due to numerous cross-references. | Consolidate testing levels, representative test cases and observed results into a single verification report. | Pending |
 

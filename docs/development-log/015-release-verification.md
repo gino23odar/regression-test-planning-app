@@ -1,4 +1,4 @@
-# 015 — Release Verification
+# Release Verification
 
 ## Objective
 
