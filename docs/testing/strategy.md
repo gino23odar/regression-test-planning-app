@@ -1,7 +1,75 @@
 # Testing strategy
 
-Test cases define inputs, actions and expected results before feature implementation. Rust unit tests cover pure validation and analysis rules; integration tests cover SQLite, HTTP routes and CSV. Temporary databases isolate persistence tests. Fictional payment-workflow fixtures include cycles, shared tests and intentional coverage gaps. Playwright will verify user workflows in Chrome and Firefox, followed by performance, restart, security and clean-install checks.
+Testing follows the Spec-Driven Development methodology. Expected
+behaviour and acceptance criteria are defined before implementation.
 
-PR 01 introduces configuration unit tests and HTTP/database integration tests. No managed test cases are executed by the application itself. Application tests verify TestPilot, not the fictional software it models.
+I use four complementary testing levels to verify the application.
 
-Local verification and CI cover formatting, Clippy with warnings denied, Cargo tests and release compilation. Development records capture test outcomes and evidence. Failed checks remain open until resolved. Full quality verification is planned for later increments.
+## Unit testing
+
+Unit tests verify isolated application behaviour, including domain
+validation, structural coverage, dependency traversal, regression
+ranking and CSV serialization.
+
+The tests do not require a running HTTP server or persistent database.
+
+Unit tests are located alongside the implementation in src/domain/
+and other relevant Rust modules.
+
+## Integration testing
+
+Integration tests verify interactions between the domain logic,
+persistence and HTTP layers.
+
+Temporary SQLite databases are used to isolate test executions and
+prevent changes to the development workspace.
+
+These tests cover database constraints, invalid inputs, cascading
+deletions, transactions, migrations, HTTP responses and generated
+analysis results.
+
+Integration tests are located in tests/.
+
+## System testing
+
+Selenium WebDriver verifies complete user workflows through the
+rendered web interface.
+
+The browser scenarios cover record creation and editing, relationship
+management, coverage, change impact, regression planning, CSV export
+and the interactive Atlas.
+
+Google Chrome and Firefox are used to verify the core browser
+workflows.
+
+## Quality and acceptance testing
+
+The non-functional requirements are verified using performance
+benchmarks, persistence checks, accessibility inspections, installation
+checks, security verification and representative-user evaluation.
+
+Additional Atlas verification exercises synthetic workspaces and
+the textual fallback for oversized graphs.
+
+Acceptance results are recorded only after the corresponding procedure
+has been executed. Unverified criteria remain open or are documented
+as technical debt when appropriate.
+
+## Continuous integration
+
+The standard Rust checks are formatting, Clippy with warnings denied,
+automated tests and release compilation.
+
+These checks are executed locally and through GitHub Actions.
+
+## Testing evidence
+
+The [verification report](verification-report.md) provides a consolidated
+explanation of representative implemented tests, execution procedures,
+observed results and outstanding acceptance activities.
+
+The detailed test catalogue, raw results and development records
+are retained as supporting evidence.
+
+The tests described here verify TestPilot itself. TestPilot does not
+automatically execute the managed test cases stored in the workspace.
