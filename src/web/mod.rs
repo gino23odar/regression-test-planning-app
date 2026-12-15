@@ -1,4 +1,5 @@
 mod atlas;
+pub mod auth;
 mod common;
 mod coverage;
 mod impact;
@@ -14,6 +15,7 @@ use axum::{
     Router,
     extract::State,
     http::{StatusCode, header},
+    middleware,
     routing::get,
 };
 
@@ -37,7 +39,11 @@ pub struct AppState {
 }
 
 pub fn router(db_path: PathBuf) -> Router {
-    Router::new()
+    router_with_access(db_path, None)
+}
+
+pub fn router_with_access(db_path: PathBuf, access: Option<auth::AccessConfig>) -> Router {
+    let app = Router::new()
         .route("/", get(index))
         .route("/health", get(health))
         .route("/static/css/styles.css", get(styles))
@@ -52,7 +58,12 @@ pub fn router(db_path: PathBuf) -> Router {
         .merge(relationships::routes())
         .merge(test_cases::routes())
         .fallback(not_found)
-        .with_state(AppState { db_path })
+        .with_state(AppState { db_path });
+
+    match access {
+        Some(config) => app.layer(middleware::from_fn_with_state(config, auth::authorize)),
+        None => app,
+    }
 }
 
 async fn index(State(state): State<AppState>) -> WebResult {

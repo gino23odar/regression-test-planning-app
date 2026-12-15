@@ -8,6 +8,24 @@ A lightweight regression planning and requirements traceability application for 
 ![Development release](https://img.shields.io/badge/Version-0.6.0-8B5CF6)
 ![CI](https://github.com/gino23odar/regression-test-planning-app/actions/workflows/ci.yml/badge.svg)
 
+## Hosted demonstration
+
+[Launch TestPilot](https://web-based-req-and-trace-risk-based-reg-plan.up.railway.app)
+
+TestPilot is hosted on Railway and can be accessed directly through a
+web browser without local installation.
+
+Access is restricted through shared demonstration credentials, which
+are provided separately with the academic submission.
+
+The hosted instance contains a fictional payment-processing workspace
+for demonstrating requirement traceability, coverage analysis, change
+impact analysis and regression planning.
+
+The application may take longer to respond to the first request
+following a period of inactivity due to the hosting plan's
+serverless behaviour.
+
 ## Overview
 
 TestPilot connects business requirements, test cases and functional dependencies within a single workspace.
@@ -71,12 +89,20 @@ TestPilot follows a modular monolith architecture, separating presentation, appl
 | Browser verification | Selenium WebDriver |
 | Continuous integration | GitHub Actions |
 | Container packaging | Docker and Docker Compose |
+| Hosted infrastructure | Railway |
+| Access protection | HTTP Basic Authentication and origin validation |
 
 Coverage, impact analysis and regression ranking are implemented independently of presentation and persistence concerns.
 
 The Atlas reuses existing transactional workspace snapshots and the domain impact algorithm. No separate graph database or frontend framework is required.
 
 See the [architecture documentation](docs/architecture/overview.md), [component mapping](docs/architecture/components.md) and [algorithm descriptions](docs/architecture/algorithms.md).
+
+The hosted deployment uses Railway public HTTPS networking, a single
+application container and a persistent volume for SQLite storage.
+
+Access protection is implemented within the existing web layer.
+No separate authentication service or database server is required.
 
 ## Getting started
 
@@ -113,8 +139,19 @@ The database is initialised automatically. Stop the application with Ctrl+C.
 |---|---|
 | `TESTPILOT_ADDR` | `127.0.0.1:8080` |
 | `TESTPILOT_DB` | `data/testpilot.db` |
+| `TESTPILOT_AUTH_REQUIRED` | `0` - access protection disabled locally |
+| `TESTPILOT_DEMO_USER` | Required when access protection is enabled |
+| `TESTPILOT_DEMO_PASSWORD` | Required when access protection is enabled |
+| `TESTPILOT_PUBLIC_ORIGIN` | Required when access protection is enabled |
+| `TESTPILOT_SEED_DEMO` | `0` - optional container startup initialization |
 
 Relative database paths resolve from the working directory. Settings are read from the process environment, and `.env.example` documents the available configuration.
+
+Authentication is mandatory in the Railway environment. Active
+demonstration credentials are configured outside the repository.
+
+See the [deployment documentation](docs/deployment.md) for the
+complete hosted configuration.
 
 ## Demonstration workspace
 
@@ -175,7 +212,18 @@ docker compose down
 
 See the [deployment documentation](docs/deployment.md) for configuration, persistence and deployment considerations.
 
-The supplied container configuration is intended for local use. Public deployment requires appropriate access protection and HTTPS configuration.
+The supplied Docker Compose configuration binds the application to
+the local loopback interface.
+
+The hosted deployment uses the same application image with access
+protection enabled, HTTPS provided by Railway and persistent SQLite
+storage mounted at `/app/data`.
+
+The container entrypoint establishes the required volume permissions
+when necessary and executes the application under an unprivileged user.
+
+See the [hosted deployment architecture](docs/architecture/diagrams/deployment.svg)
+for an overview of the deployed infrastructure.
 
 ## Verification
 
@@ -253,6 +301,9 @@ See the [quality verification record](docs/testing/quality-verification.md), [re
 - [Technology selection](docs/architecture/technology-selection.md)
 - [Data model](docs/architecture/data-model.md)
 - [Algorithms](docs/architecture/algorithms.md)
+- [UML component diagram](docs/architecture/diagrams/components.svg)
+- [Entity-relationship diagram](docs/architecture/diagrams/data-model.svg)
+- [Hosted deployment architecture](docs/architecture/diagrams/deployment.svg)
 
 ### Development and verification
 
@@ -267,22 +318,40 @@ See the [quality verification record](docs/testing/quality-verification.md), [re
 - [Consolidated verification report](docs/testing/verification-report.md)
 - [Deployment](docs/deployment.md)
 - [Changelog](CHANGELOG.md)
+- [Hosted deployment verification](docs/testing/hosted-deployment.md)
+- [Hosted deployment evidence](docs/testing/evidence/hosted-deployment/)
 
 ### Academic project
 
 - [Development milestone deliverables](docs/phase-2-submission.md)
-- [Conception review and tutor feedback](docs/project-management/tutor-feedback.md)
+- [Conception and development phase tutor feedback](docs/project-management/tutor-feedback.md)
 - [Known limitations and remaining work](docs/project-management/technical-debt.md)
 
 ## Project status
 
-**Current version: 0.6.0 — Development release**
+**Current version: 0.6.0 - Finalisation in progress**
 
-The original functional scope and planned user experience enhancements have been implemented.
+The original functional scope and planned user experience enhancements
+have been implemented.
 
-Remaining activities concern development feedback, outstanding acceptance checks, hosted deployment and finalisation.
+The development phase feedback has been incorporated into the
+architecture documentation, technology selection rationale and
+testing documentation.
 
-The application manages a single workspace and does not execute tests automatically. Regression plans are advisory and are based on stored requirements, relationships, business criticality and recorded test outcomes.
+The application has been deployed to Railway with shared access
+protection, HTTPS and persistent SQLite storage.
+
+I selected Railway to minimise operational costs, considering the
+limited traffic anticipated for an academic application.
+
+Remaining activities concern final acceptance verification,
+documentation refinement and preparation of the final release and
+academic submission.
+
+The application manages a single workspace and does not execute
+tests automatically. Regression plans are advisory and are based
+on stored requirements, relationships, business criticality and
+recorded test outcomes.
 
 ## Disclosure
 

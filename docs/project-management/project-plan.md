@@ -8,25 +8,26 @@ The original estimates were 6 hours for conception, 20 hours for development and
 
 | Milestone | Planned completion | Actual completion / status |
 |---|---|---|
-| Conception submission | — | 4 December 2026 |
-| Conception review | — | 6 December 2026 |
+| Conception submission | - | 4 December 2026 |
+| Conception review | - | 6 December 2026 |
 | Foundation and revised specifications | 6 December 2026 | 7 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/11)) |
 | Requirements management | 7 December 2026 | 7 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/12)) |
 | Test management | 7 December 2026 | 8 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/13)) |
 | Relationships | 7 December 2026 | 8 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/14)) |
-| Coverage analysis | 7–8 December 2026 | 9 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/15)) |
-| Change impact analysis | 7–8 December 2026 | 9 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/16)) |
-| Regression planning | 7–8 December 2026 | 9 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/17)) |
+| Coverage analysis | 7-8 December 2026 | 9 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/15)) |
+| Change impact analysis | 7-8 December 2026 | 9 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/16)) |
+| Regression planning | 7-8 December 2026 | 9 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/17)) |
 | Workflow integration | 8 December 2026 | 9 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/18)) |
 | Quality verification implementation | 10 December 2026 | 10 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/19)) |
 | Development baseline preparation | 11 December 2026 | 11 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/20)) |
-| Development submission | 11 December 2026 | Revised target: 11 December 2026 |
+| Development submission | 11 December 2026 | Revised target: 12 December 2026 |
+| Tutor feedback corrections | 14 December 2026 | 14 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/33)) |
 
 The original dates are retained to show schedule variance. Core functionality and its verification take precedence over visual polish and hosted deployment verification. Unverified quality targets remain open.
 
 ## User experience enhancement
 
-The core development baseline was merged on 11 December 2026. I decided to improve the workspace presentation and add a read-only visualisation of existing requirement and test relationships before preparing the development release. The original functional scope and acceptance targets remain unchanged. The additional estimated effort is 10–17 hours; the revised submission target is 13 December 2026.
+The core development baseline was merged on 11 December 2026. I decided to improve the workspace presentation and add a read-only visualisation of existing requirement and test relationships before preparing the development release. The original functional scope and acceptance targets remain unchanged. The additional estimated effort is 10-17 hours; the revised submission target is 13 December 2026.
 
 | Milestone | Planned completion | Actual completion / status |
 |---|---|---|
@@ -63,9 +64,47 @@ The development presentation was revised accordingly.
 These corrections did not require changes to the original functional
 scope, application architecture or database schema.
 
+### Hosted deployment
+
+| Milestone | Planned completion | Actual completion / status |
+|---|---|---|
+| Hosted access protection and container adaptation | 15 December 2026 | 15 December 2026 |
+| Railway deployment and initial verification | 15 December 2026 | 15 December 2026 |
+
+The estimated effort for hosted deployment was three to four hours.
+The actual effort was approximately four hours.
+
+I implemented shared access protection, request origin validation
+and persistent container startup. The application was deployed to
+Railway and the initial local and hosted verification procedures
+were completed successfully.
+
+I selected Railway to minimise operational costs, considering the
+limited traffic anticipated for the application. The initial resource
+measurements indicate low infrastructure consumption under the
+observed workload.
+
+The original application architecture, database schema and
+functional scope were retained.
+
+The deployment results are documented in the
+[hosted deployment record](../development-log/017-hosted-deployment.md).
+
 ## Remaining finalisation activities
 
-The remaining activities concern hosted deployment, outstanding
+The remaining activities concern final acceptance verification,
+installation and usage documentation, technical debt, project
+reflection and preparation of the final submission archive.
+
+The hosted application will be monitored throughout the evaluation
+period to ensure continued availability within the available hosting
+allowance.
+
+The final release will be prepared following completion of the
+outstanding verification and documentation activities.
+
+## Remaining finalisation activities
+
 acceptance verification, installation and usage documentation,
 technical debt, project reflection and preparation of the final
 submission archive.

@@ -7,9 +7,11 @@ skinparam backgroundColor white
 
 component "Browser\nHTML / CSS / JavaScript" as Browser
 
-rectangle "TestPilot — Rust application" {
+rectangle "TestPilot - Rust application" {
 
     component "Entry and configuration\nmain.rs / config.rs" as Entry
+
+    component "Hosted access protection\nweb/auth.rs" as Auth
 
     component "Web layer\nAxum / Tokio / Askama" as Web
 
@@ -20,11 +22,13 @@ rectangle "TestPilot — Rust application" {
 
 artifact "SQLite database" as DB
 
-Browser ..> Web : HTTP
+Browser ..> Web : HTTP requests
 
 Entry ..> Web : Startup
+Entry ..> Auth : Access configuration
 Entry ..> Store : Initialisation
 
+Web ..> Auth : Request protection
 Web ..> Domain : Business rules
 Web ..> Store : Data access
 
