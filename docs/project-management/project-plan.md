@@ -116,7 +116,7 @@ reflection and preparation of the final submission archive.
 
 | Milestone | Planned completion | Actual completion / status |
 |---|---|---|
-| Final manuals, documentation consistency and reflection | 15 December 2026 | In progress |
+| Final manuals, documentation consistency and reflection | 16 December 2026 | 15 December 2026 |
 | Stable release and final submission package | 16 December 2026 | Planned |
 
 The estimated remaining effort for the final documentation increment
