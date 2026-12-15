@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="641px" preserveAspectRatio="none" style="width:531px;height:641px;" version="1.1" viewBox="0 0 531 641" width="531px" zoomAndPan="magnify"><defs><filter height="300%" id="fcbn9fiwgk83a" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><!--MD5=[48c1b79c6318c5309c3a2a6d58450cda]
+cluster TestPilot--><rect fill="#FFFFFF" filter="url(#fcbn9fiwgk83a)" height="606" style="stroke: #000000; stroke-width: 1.5;" width="305" x="215" y="24"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="61" x="337" y="40.9659">TestPilot</text><ellipse cx="367.2897" cy="82.8579" fill="#FEFECE" filter="url(#fcbn9fiwgk83a)" rx="92.2897" ry="20.8579" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="151" x="291.7897" y="88.8919">Manage requirements</text><ellipse cx="367.2809" cy="164.1562" fill="#FEFECE" filter="url(#fcbn9fiwgk83a)" rx="113.7809" ry="25.1562" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="200" x="267.2809" y="170.1901">Manage test cases and status</text><ellipse cx="367.3426" cy="248.1685" fill="#FEFECE" filter="url(#fcbn9fiwgk83a)" rx="108.8426" ry="24.1685" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="189" x="272.8426" y="254.2025">Link tests and requirements</text><ellipse cx="367.413" cy="335.0826" fill="#FEFECE" filter="url(#fcbn9fiwgk83a)" rx="128.413" ry="28.0826" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="232" x="251.413" y="341.1165">Define requirement dependencies</text><ellipse cx="367.5419" cy="416.2084" fill="#FEFECE" filter="url(#fcbn9fiwgk83a)" rx="76.5419" ry="17.7084" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="112" x="311.5419" y="422.2423">Review coverage</text><ellipse cx="367.6844" cy="493.8369" fill="#FEFECE" filter="url(#fcbn9fiwgk83a)" rx="114.6844" ry="25.3369" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="202" x="266.6844" y="499.8708">Analyse requirement changes</text><ellipse cx="367.3141" cy="584.1628" fill="#FEFECE" filter="url(#fcbn9fiwgk83a)" rx="136.3141" ry="29.6628" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="249" x="242.8141" y="590.1968">Generate and export regression plan</text><!--MD5=[70f4bfd7e1a7ec8861c885faf1f5edd5]
+entity QA--><ellipse cx="88.5" cy="302.5" fill="#FEFECE" filter="url(#fcbn9fiwgk83a)" rx="8" ry="8" style="stroke: #A80036; stroke-width: 1.5;"/><path d="M88.5,310.5 L88.5,337.5 M75.5,318.5 L101.5,318.5 M88.5,337.5 L75.5,352.5 M88.5,337.5 L101.5,352.5 " fill="none" filter="url(#fcbn9fiwgk83a)" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="165" x="6" y="372.9659">QA engineer / developer</text><!--MD5=[983ccadc89b05aa956263db7e7eda839]
+entity Lead--><ellipse cx="88.5" cy="461.5" fill="#FEFECE" filter="url(#fcbn9fiwgk83a)" rx="8" ry="8" style="stroke: #A80036; stroke-width: 1.5;"/><path d="M88.5,469.5 L88.5,496.5 M75.5,477.5 L101.5,477.5 M88.5,496.5 L75.5,511.5 M88.5,496.5 L101.5,511.5 " fill="none" filter="url(#fcbn9fiwgk83a)" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="107" x="35" y="531.9659">Test lead / tutor</text><!--MD5=[1a60ebc8cd9dd31ad65dfd2457a1b27a]
+link QA to R--><path d="M101.25,292.7 C117.07,243.78 150.03,164.42 207,121 C227.94,105.04 254.57,95.65 280.05,90.17 " fill="none" id="QA-R" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[bae11914ec49e378b1aa5c90017810a7]
+link QA to T--><path d="M117.9,292.77 C139.21,264.24 170.86,227.9 207,206 C227.45,193.61 251.53,184.83 274.69,178.63 " fill="none" id="QA-T" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[5ed6c38b226470219108dafbb768c01b]
+link QA to L--><path d="M171.22,301.54 C183.14,297.09 195.33,292.77 207,289 C234.21,280.21 264.5,272.04 291.31,265.33 " fill="none" id="QA-L" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[d621f9c63c0b656d4698aa239bcedc4a]
+link QA to D--><path d="M171.11,335 C192.42,335 215.89,335 238.96,335 " fill="none" id="QA-D" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[da85d08a35496d228fc51374613ca22b]
+link QA to C--><path d="M171.15,367.99 C183.08,372.31 195.29,376.46 207,380 C240.01,389.99 277.62,398.61 308.02,404.9 " fill="none" id="QA-C" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[c07883bcfb000e315254337fe1f0a660]
+link QA to A--><path d="M122.4,377.02 C143.97,401.91 174.18,432.16 207,451 C228.27,463.21 253.12,472.06 276.79,478.43 " fill="none" id="QA-A" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[0ef983fa9e9b78b74170a722ee7ce6b0]
+link QA to P--><path d="M129.99,377.4 C144.37,394.09 159.76,414.02 171,434 C194.78,476.26 171.87,503.57 207,537 C220.91,550.23 238.35,559.76 256.56,566.62 " fill="none" id="QA-P" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[ef9362e4b7a61ceb913a7f6cdc194c0b]
+link Lead to C--><path d="M142.22,472.99 C162.3,465.44 185.52,457.26 207,451 C239.93,441.41 277.37,433.06 307.69,426.93 " fill="none" id="Lead-C" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[8c246a89cd2fd3700a81a706ef9aacc0]
+link Lead to A--><path d="M142.25,494 C173.57,494 214.53,494 252.86,494 " fill="none" id="Lead-A" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[0e093e34b67030ade1f941d11ae21e39]
+link Lead to P--><path d="M142.18,514.1 C162.36,521.58 185.65,529.96 207,537 C231.67,545.14 258.71,553.37 283.4,560.61 " fill="none" id="Lead-P" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[460a29f100dd18c4236cf28815041718]
+@startuml
+left to right direction
+actor "QA engineer / developer" as QA
+actor "Test lead / tutor" as Lead
+rectangle TestPilot {
+  usecase "Manage requirements" as R
+  usecase "Manage test cases and status" as T
+  usecase "Link tests and requirements" as L
+  usecase "Define requirement dependencies" as D
+  usecase "Review coverage" as C
+  usecase "Analyse requirement changes" as A
+  usecase "Generate and export regression plan" as P
+}
+QA - - R
+QA - - T
+QA - - L
+QA - - D
+QA - - C
+QA - - A
+QA - - P
+Lead - - C
+Lead - - A
+Lead - - P
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 05:22:07 PET 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.6+7-LTS
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>
