@@ -5,7 +5,7 @@ A lightweight regression planning and requirements traceability application for 
 ![Rust](https://img.shields.io/badge/Rust-2024-000000?logo=rust)
 ![Axum](https://img.shields.io/badge/Axum-Web%20framework-6956B8)
 ![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite)
-![Development release](https://img.shields.io/badge/Version-0.6.0-8B5CF6)
+![Final release](https://img.shields.io/badge/Version-1.0.0-8B5CF6)
 ![CI](https://github.com/gino23odar/regression-test-planning-app/actions/workflows/ci.yml/badge.svg)
 
 ## Hosted demonstration
@@ -313,8 +313,8 @@ the [final acceptance report](docs/testing/final-acceptance.md).
 
 ### Installation and usage
 
-- [Installation and run manual](docs/manuals/installation.md)
-- [User manual](docs/manuals/user-guide.md)
+- Installation and run manual ([Markdown](docs/manuals/installation.md) | [PDF](docs/manuals/installation.pdf))
+- User manual ([Markdown](docs/manuals/user-guide.md) | [PDF](docs/manuals/user-guide.pdf))
 - [Demonstration workflow](docs/demo-workflow.md)
 
 ### Requirements and design
@@ -359,7 +359,7 @@ the [final acceptance report](docs/testing/final-acceptance.md).
 
 ## Project status
 
-**Current version: 0.6.0 - Finalisation in progress**
+**Current version: 1.0.0 - Final release**
 
 The original functional scope and planned user experience enhancements
 have been implemented.
@@ -368,15 +368,16 @@ The development phase feedback has been incorporated into the
 architecture documentation, technology selection rationale and
 testing documentation.
 
-The application has been deployed to Railway with shared access
+The application is deployed to Railway with shared access
 protection, HTTPS and persistent SQLite storage.
 
 I selected Railway to minimise operational costs, considering the
 limited traffic anticipated for an academic application.
 
-Final acceptance has been completed within the documented scope.
-Remaining activities concern the final release, document export and
-preparation of the academic submission.
+All eight functional and six non-functional requirements passed
+within the documented verification scope. The installation and user
+manuals, project reflection and acceptance evidence are available
+in the repository.
 
 The application manages a single workspace and does not execute
 tests automatically. Regression plans are advisory and are based

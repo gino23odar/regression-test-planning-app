@@ -22,7 +22,7 @@ docker compose version
 
 ### Obtain and build the application
 
-If you received the release source archive, extract it and open a terminal in the directory containing `compose.yaml`; skip the clone commands. Otherwise clone the repository. For a version-specific installation, use the source archive of the matching published release rather than an older development tag.
+If you received the release source archive, extract it and open a terminal in the directory containing `compose.yml`; skip the clone commands. Otherwise clone the repository. For a version-specific installation, use the source archive of the matching published release rather than an older development tag.
 
 ```sh
 git clone https://github.com/gino23odar/regression-test-planning-app.git
