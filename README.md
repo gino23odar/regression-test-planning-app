@@ -276,7 +276,7 @@ See the [quality verification record](docs/testing/quality-verification.md), [re
 
 ## Project status
 
-**Current version: 0.6.0 — Development release**
+**Current version: 0.6.0 - Development release**
 
 The original functional scope and planned user experience enhancements have been implemented.
 

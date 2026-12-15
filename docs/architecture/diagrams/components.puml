@@ -7,7 +7,7 @@ skinparam backgroundColor white
 
 component "Browser\nHTML / CSS / JavaScript" as Browser
 
-rectangle "TestPilot — Rust application" {
+rectangle "TestPilot - Rust application" {
 
     component "Entry and configuration\nmain.rs / config.rs" as Entry
 

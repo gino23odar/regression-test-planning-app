@@ -87,7 +87,7 @@ results are claimed.
 
 ## Acceptance criteria
 
-FB-AC-01–10 are addressed by the corrected documentation, diagram assets,
+FB-AC-01-10 are addressed by the corrected documentation, diagram assets,
 revised presentation and verification checks. The presentation correction
 is retained with the portfolio materials rather than in the source
 repository.

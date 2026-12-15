@@ -45,7 +45,39 @@ async fn main() -> Result<(), BoxError> {
 }
 
 async fn shutdown() {
+    #[cfg(unix)]
+    {
+        use tokio::signal::unix::{SignalKind, signal};
+
+        match signal(SignalKind::terminate()) {
+            Ok(mut terminate) => {
+                tokio::select! {
+                    result = tokio::signal::ctrl_c() => {
+                        if let Err(error) = result {
+                            tracing::error!(
+                                %error,
+                                "Could not listen for shutdown signal"
+                            );
+                        }
+                    }
+                    _ = terminate.recv() => {}
+                }
+
+                return;
+            }
+            Err(error) => {
+                tracing::error!(
+                    %error,
+                    "Could not listen for SIGTERM"
+                );
+            }
+        }
+    }
+
     if let Err(error) = tokio::signal::ctrl_c().await {
-        tracing::error!(%error, "Could not listen for shutdown signal");
+        tracing::error!(
+            %error,
+            "Could not listen for shutdown signal"
+        );
     }
 }

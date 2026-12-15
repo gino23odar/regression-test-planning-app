@@ -59,11 +59,11 @@ Full final acceptance verification remains a separate activity.
 
 ## Related requirements
 
-NFR-03 — Reliability
+NFR-03 - Reliability
 
-NFR-04 — Security
+NFR-04 - Security
 
-NFR-06 — Portability
+NFR-06 - Portability
 
 ## Out of scope
 

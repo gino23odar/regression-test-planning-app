@@ -35,7 +35,7 @@ and the [quality verification record](../testing/quality-verification.md).
 Remaining limitations and finalisation activities are documented
 in [known limitations and remaining work](technical-debt.md).
 
-## Development review — 14 December 2026
+## Development review - 14 December 2026
 
 Feedback received from Holger Klus following the development phase
 submission.

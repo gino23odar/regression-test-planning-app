@@ -70,7 +70,7 @@ The planned development and release verification work for Phase 2 is complete. T
 - [Release interface verification results](../testing/evidence/v0.6.0/release-ui.json)
 - [Phase 2 submission documentation](../phase-2-submission.md)
 
-### Evidence clarification — 14 December 2026
+### Evidence clarification - 14 December 2026
 
 Review of the retained v0.6.0 evidence confirmed successful Google
 Chrome and Firefox core browser scenarios.
