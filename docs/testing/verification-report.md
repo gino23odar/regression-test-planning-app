@@ -273,3 +273,15 @@ The benchmark and supplementary interface evidence record commit
 Outstanding usability, hosted security and final deployment
 acceptance activities will be evaluated separately during
 finalisation.
+
+## Final acceptance verification
+
+Following the integration of hosted deployment and access protection,
+the application is evaluated against the original functional and
+non-functional requirements.
+
+The development release results above are retained as historical
+evidence.
+
+The [final acceptance report](final-acceptance.md) consolidates the
+subsequent verification procedures and observed results.

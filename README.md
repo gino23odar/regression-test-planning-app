@@ -320,6 +320,8 @@ See the [quality verification record](docs/testing/quality-verification.md), [re
 - [Changelog](CHANGELOG.md)
 - [Hosted deployment verification](docs/testing/hosted-deployment.md)
 - [Hosted deployment evidence](docs/testing/evidence/hosted-deployment/)
+- [Final acceptance report](docs/testing/final-acceptance.md)
+- [Final acceptance evidence](docs/testing/evidence/final-acceptance/)
 
 ### Academic project
 
