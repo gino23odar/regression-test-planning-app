@@ -1,4 +1,4 @@
-# 016 — Tutor feedback and documentation refinement
+# Tutor feedback and documentation refinement
 
 ## Objective
 

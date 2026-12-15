@@ -20,7 +20,8 @@ The original estimates were 6 hours for conception, 20 hours for development and
 | Workflow integration | 8 December 2026 | 9 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/18)) |
 | Quality verification implementation | 10 December 2026 | 10 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/19)) |
 | Development baseline preparation | 11 December 2026 | 11 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/20)) |
-| Development submission | 11 December 2026 | Revised target: 11 December 2026 |
+| Development submission | 11 December 2026 | Revised target: 12 December 2026 |
+| Tutor feedback corrections | 14 December 2026 | 14 December 2026 ([merge](https://github.com/gino23odar/regression-test-planning-app/pull/33)) |
 
 The original dates are retained to show schedule variance. Core functionality and its verification take precedence over visual polish and hosted deployment verification. Unverified quality targets remain open.
 
@@ -63,9 +64,21 @@ The development presentation was revised accordingly.
 These corrections did not require changes to the original functional
 scope, application architecture or database schema.
 
+### Hosted deployment
+
+| Milestone | Planned completion | Actual completion / status |
+|---|---|---|
+| Hosted access protection and container adaptation | 15 December 2026 | In progress |
+| Railway deployment and initial verification | 15 December 2026 | Pending |
+
+The estimated effort for hosted deployment is three to four hours,
+excluding unexpected infrastructure or deployment issues.
+
+The existing application architecture and functional scope remain
+unchanged.
+
 ## Remaining finalisation activities
 
-The remaining activities concern hosted deployment, outstanding
 acceptance verification, installation and usage documentation,
 technical debt, project reflection and preparation of the final
 submission archive.
