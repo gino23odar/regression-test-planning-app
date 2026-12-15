@@ -1,0 +1,17 @@
+{
+  "observed_at_utc": "2026-12-15T20:19:46.793069+00:00",
+  "url": "https://web-based-req-and-trace-risk-based-reg-plan.up.railway.app",
+  "mode": "snapshot",
+  "checks": [],
+  "workspace": {
+    "sha256": "e20f03ba5bba9f2b87744330cc843bc5d37869491967212627ffb6dc968fd368",
+    "counts": {
+      "requirements": 7,
+      "test_cases": 8,
+      "requirement_dependencies": 5,
+      "requirement_test_links": 10
+    }
+  },
+  "passed": true,
+  "baseline_match": true
+}
