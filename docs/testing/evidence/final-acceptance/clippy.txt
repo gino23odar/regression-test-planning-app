@@ -1,0 +1,2 @@
+    Checking testpilot v0.6.0 (/home/gino/Documents/random/projects/regression-test-planning-app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.96s

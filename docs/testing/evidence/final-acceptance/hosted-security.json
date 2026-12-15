@@ -1,0 +1,973 @@
+{
+  "observed_at_utc": "2026-12-15T19:30:22.607966+00:00",
+  "url": "https://web-based-req-and-trace-risk-based-reg-plan.up.railway.app",
+  "mode": "security",
+  "checks": [
+    {
+      "case": "health GET",
+      "path": "/health",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "health HEAD",
+      "path": "/health",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated GET",
+      "path": "/",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated HEAD",
+      "path": "/",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials GET",
+      "path": "/",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "authenticated GET",
+      "path": "/",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated GET",
+      "path": "/requirements",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated HEAD",
+      "path": "/requirements",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials GET",
+      "path": "/requirements",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "authenticated GET",
+      "path": "/requirements",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated GET",
+      "path": "/requirements/new",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated HEAD",
+      "path": "/requirements/new",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials GET",
+      "path": "/requirements/new",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "authenticated GET",
+      "path": "/requirements/new",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated GET",
+      "path": "/requirements/1/edit",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated HEAD",
+      "path": "/requirements/1/edit",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials GET",
+      "path": "/requirements/1/edit",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "authenticated GET",
+      "path": "/requirements/1/edit",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated GET",
+      "path": "/requirements/1/delete",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated HEAD",
+      "path": "/requirements/1/delete",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials GET",
+      "path": "/requirements/1/delete",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "authenticated GET",
+      "path": "/requirements/1/delete",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated GET",
+      "path": "/test-cases",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated HEAD",
+      "path": "/test-cases",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials GET",
+      "path": "/test-cases",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "authenticated GET",
+      "path": "/test-cases",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated GET",
+      "path": "/test-cases/new",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated HEAD",
+      "path": "/test-cases/new",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials GET",
+      "path": "/test-cases/new",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "authenticated GET",
+      "path": "/test-cases/new",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated GET",
+      "path": "/test-cases/1/edit",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated HEAD",
+      "path": "/test-cases/1/edit",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials GET",
+      "path": "/test-cases/1/edit",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "authenticated GET",
+      "path": "/test-cases/1/edit",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated GET",
+      "path": "/test-cases/1/delete",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated HEAD",
+      "path": "/test-cases/1/delete",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials GET",
+      "path": "/test-cases/1/delete",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "authenticated GET",
+      "path": "/test-cases/1/delete",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated GET",
+      "path": "/relationships",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated HEAD",
+      "path": "/relationships",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials GET",
+      "path": "/relationships",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "authenticated GET",
+      "path": "/relationships",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated GET",
+      "path": "/coverage",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated HEAD",
+      "path": "/coverage",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials GET",
+      "path": "/coverage",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "authenticated GET",
+      "path": "/coverage",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated GET",
+      "path": "/impact",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated HEAD",
+      "path": "/impact",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials GET",
+      "path": "/impact",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "authenticated GET",
+      "path": "/impact",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated GET",
+      "path": "/regression",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated HEAD",
+      "path": "/regression",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials GET",
+      "path": "/regression",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "authenticated GET",
+      "path": "/regression",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated GET",
+      "path": "/atlas",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated HEAD",
+      "path": "/atlas",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials GET",
+      "path": "/atlas",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "authenticated GET",
+      "path": "/atlas",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated GET",
+      "path": "/api/atlas",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated HEAD",
+      "path": "/api/atlas",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials GET",
+      "path": "/api/atlas",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "authenticated GET",
+      "path": "/api/atlas",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated GET",
+      "path": "/api/atlas/impact/1",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated HEAD",
+      "path": "/api/atlas/impact/1",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials GET",
+      "path": "/api/atlas/impact/1",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "authenticated GET",
+      "path": "/api/atlas/impact/1",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated GET",
+      "path": "/static/css/styles.css",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated HEAD",
+      "path": "/static/css/styles.css",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials GET",
+      "path": "/static/css/styles.css",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "authenticated GET",
+      "path": "/static/css/styles.css",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated GET",
+      "path": "/static/css/atlas.css",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated HEAD",
+      "path": "/static/css/atlas.css",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials GET",
+      "path": "/static/css/atlas.css",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "authenticated GET",
+      "path": "/static/css/atlas.css",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated GET",
+      "path": "/static/js/shell.js",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated HEAD",
+      "path": "/static/js/shell.js",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials GET",
+      "path": "/static/js/shell.js",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "authenticated GET",
+      "path": "/static/js/shell.js",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated GET",
+      "path": "/static/js/atlas.js",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated HEAD",
+      "path": "/static/js/atlas.js",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials GET",
+      "path": "/static/js/atlas.js",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "authenticated GET",
+      "path": "/static/js/atlas.js",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated POST",
+      "path": "/requirements",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials POST",
+      "path": "/requirements",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "foreign origin POST",
+      "path": "/requirements",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "missing origin POST",
+      "path": "/requirements",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated POST",
+      "path": "/requirements/8/edit",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials POST",
+      "path": "/requirements/8/edit",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "foreign origin POST",
+      "path": "/requirements/8/edit",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "missing origin POST",
+      "path": "/requirements/8/edit",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated POST",
+      "path": "/requirements/8/delete",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials POST",
+      "path": "/requirements/8/delete",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "foreign origin POST",
+      "path": "/requirements/8/delete",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "missing origin POST",
+      "path": "/requirements/8/delete",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated POST",
+      "path": "/test-cases",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials POST",
+      "path": "/test-cases",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "foreign origin POST",
+      "path": "/test-cases",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "missing origin POST",
+      "path": "/test-cases",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated POST",
+      "path": "/test-cases/8/edit",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials POST",
+      "path": "/test-cases/8/edit",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "foreign origin POST",
+      "path": "/test-cases/8/edit",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "missing origin POST",
+      "path": "/test-cases/8/edit",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated POST",
+      "path": "/test-cases/8/delete",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials POST",
+      "path": "/test-cases/8/delete",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "foreign origin POST",
+      "path": "/test-cases/8/delete",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "missing origin POST",
+      "path": "/test-cases/8/delete",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated POST",
+      "path": "/relationships/test-links",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials POST",
+      "path": "/relationships/test-links",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "foreign origin POST",
+      "path": "/relationships/test-links",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "missing origin POST",
+      "path": "/relationships/test-links",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated POST",
+      "path": "/relationships/test-links/remove",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials POST",
+      "path": "/relationships/test-links/remove",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "foreign origin POST",
+      "path": "/relationships/test-links/remove",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "missing origin POST",
+      "path": "/relationships/test-links/remove",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated POST",
+      "path": "/relationships/dependencies",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials POST",
+      "path": "/relationships/dependencies",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "foreign origin POST",
+      "path": "/relationships/dependencies",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "missing origin POST",
+      "path": "/relationships/dependencies",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated POST",
+      "path": "/relationships/dependencies/remove",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials POST",
+      "path": "/relationships/dependencies/remove",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "foreign origin POST",
+      "path": "/relationships/dependencies/remove",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "missing origin POST",
+      "path": "/relationships/dependencies/remove",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated POST",
+      "path": "/impact",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials POST",
+      "path": "/impact",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "foreign origin POST",
+      "path": "/impact",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "missing origin POST",
+      "path": "/impact",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "unauthenticated POST",
+      "path": "/regression",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "wrong credentials POST",
+      "path": "/regression",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "foreign origin POST",
+      "path": "/regression",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "missing origin POST",
+      "path": "/regression",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "valid body without auth",
+      "path": "/requirements",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "valid body foreign origin",
+      "path": "/requirements",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "valid body missing origin",
+      "path": "/requirements",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "invalid criticality",
+      "path": "/requirements",
+      "expected": 422,
+      "actual": 422,
+      "passed": true
+    },
+    {
+      "case": "HTTP to HTTPS",
+      "actual": 301,
+      "passed": true
+    },
+    {
+      "case": "workspace unchanged",
+      "passed": true
+    }
+  ],
+  "before": {
+    "sha256": "377bf000a66c640a6a3ab6ae258c0c082880b2af183af75fcd99c9f277d996c1",
+    "counts": {
+      "requirements": 6,
+      "test_cases": 7,
+      "requirement_dependencies": 4,
+      "requirement_test_links": 9
+    }
+  },
+  "after": {
+    "sha256": "377bf000a66c640a6a3ab6ae258c0c082880b2af183af75fcd99c9f277d996c1",
+    "counts": {
+      "requirements": 6,
+      "test_cases": 7,
+      "requirement_dependencies": 4,
+      "requirement_test_links": 9
+    }
+  },
+  "passed": true
+}

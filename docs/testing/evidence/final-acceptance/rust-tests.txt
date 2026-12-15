@@ -1,0 +1,234 @@
+   Compiling testpilot v0.6.0 (/home/gino/Documents/random/projects/regression-test-planning-app)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.43s
+     Running unittests src/lib.rs (target/debug/build/testpilot/b39dadde222deec6/out/testpilot-b39dadde222deec6)
+
+running 35 tests
+test config::tests::accepts_valid_settings ... ok
+test config::tests::rejects_empty_or_in_memory_database ... ok
+test config::tests::rejects_invalid_address ... ok
+test domain::coverage::tests::all_requirements_covered ... ok
+test domain::coverage::tests::empty_requirements_have_no_percentage ... ok
+test domain::coverage::tests::no_links_means_zero_coverage ... ok
+test domain::coverage::tests::outcomes_are_independent_of_coverage ... ok
+test domain::coverage::tests::repeated_links_count_only_once ... ok
+test domain::export::tests::exports_order_reasons_gaps_and_paths ... ok
+test domain::export::tests::gap_only_plan_can_be_exported ... ok
+test domain::export::tests::neutralizes_formula_like_fields ... ok
+test domain::export::tests::quotes_commas_quotes_newlines_and_unicode ... ok
+test domain::impact::tests::cycles_terminate_without_duplicates ... ok
+test domain::impact::tests::direct_path_wins_over_longer_path ... ok
+test domain::impact::tests::diamond_path_is_stable ... ok
+test domain::impact::tests::isolated_root_is_included ... ok
+test domain::impact::tests::follows_dependents_not_prerequisites ... ok
+test domain::impact::tests::multiple_roots_are_each_changed ... ok
+test domain::regression::tests::criticality_takes_precedence_over_status ... ok
+test domain::impact::tests::rejects_invalid_selections_and_graph ... ok
+test domain::regression::tests::equal_criticality_orders_all_statuses_then_code ... ok
+test domain::regression::tests::missing_tests_do_not_hide_coverage_gaps ... ok
+test domain::regression::tests::shared_tests_appear_once_with_all_affected_codes ... ok
+test domain::regression::tests::ranking_and_gaps_are_independent_of_input_order ... ok
+test domain::requirement::tests::rejects_blank_fields ... ok
+test domain::regression::tests::unaffected_links_do_not_contribute_to_rank ... ok
+test domain::requirement::tests::trims_valid_fields ... ok
+test domain::requirement::tests::rejects_invalid_criticality ... ok
+test domain::test_case::tests::trims_valid_fields ... ok
+test domain::test_case::tests::rejects_blank_fields ... ok
+test domain::test_case::tests::validates_all_statuses ... ok
+test web::auth::tests::accepts_loopback_http_for_local_testing ... ok
+test web::auth::tests::accepts_valid_configuration ... ok
+test web::auth::tests::rejects_invalid_credentials ... ok
+test web::auth::tests::rejects_invalid_origins ... ok
+
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/testpilot/a06ff70658457c95/out/testpilot-a06ff70658457c95)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/atlas_http.rs (target/debug/build/testpilot/6796ec1e0bb1c198/out/atlas_http-6796ec1e0bb1c198)
+
+running 4 tests
+test atlas_page_and_assets_are_available ... ok
+test empty_graph_is_json_and_read_only ... ok
+test graph_preserves_types_direction_cycles_shared_and_isolated_records ... ok
+test inspector_fields_and_impact_follow_current_graph ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests/auth_http.rs (target/debug/build/testpilot/dfdf08ede08315cf/out/auth_http-dfdf08ede08315cf)
+
+running 9 tests
+test incorrect_credentials_are_rejected ... ok
+test protected_pages_reject_unauthenticated_requests ... ok
+test all_post_routes_require_the_configured_origin ... ok
+test invalid_origins_cannot_modify_workspace ... ok
+test health_remains_public ... ok
+test unauthenticated_modifications_are_rejected ... ok
+test correct_credentials_allow_workspace_access ... ok
+test local_router_remains_accessible_without_credentials ... ok
+test correct_origin_allows_authenticated_modification ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/coverage.rs (target/debug/build/testpilot/583138b47837a088/out/coverage-583138b47837a088)
+
+running 3 tests
+test deletion_changes_denominator ... ok
+test unlink_and_delete_recalculate_coverage ... ok
+test loads_distinct_coverage_and_outcomes ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/coverage_http.rs (target/debug/build/testpilot/2bdac5a2bd04b486/out/coverage_http-2bdac5a2bd04b486)
+
+running 3 tests
+test empty_coverage_page ... ok
+test removing_last_link_updates_both_views ... ok
+test renders_partial_coverage_and_gaps ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests/demo.rs (target/debug/build/testpilot/c02c49fe1e33cdb3/out/demo-c02c49fe1e33cdb3)
+
+running 4 tests
+test existing_test_only_workspace_is_not_seeded ... ok
+test demo_has_expected_counts_coverage_and_regression_order ... ok
+test reseeding_and_restart_preserve_edits ... ok
+test seed_rolls_back_on_midway_failure ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/export_http.rs (target/debug/build/testpilot/41cc235fda989a07/out/export_http-41cc235fda989a07)
+
+running 3 tests
+test download_requires_a_valid_analysis_but_allows_gap_only_plan ... ok
+test downloaded_csv_matches_rendered_demo_plan ... ok
+test download_remains_original_snapshot_after_edit ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/foundation.rs (target/debug/build/testpilot/1a4fd09b83aefe67/out/foundation-1a4fd09b83aefe67)
+
+running 7 tests
+test database_initialization_rejects_directory_as_file ... ok
+test database_initialization_is_repeatable_and_enables_foreign_keys ... ok
+test unknown_route_returns_404 ... ok
+test home_renders_html ... ok
+test stylesheet_is_served_as_css ... ok
+test health_reports_liveness ... ok
+test shell_script_is_served_as_javascript ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/impact.rs (target/debug/build/testpilot/ffe1b48258d84d3c/out/impact-ffe1b48258d84d3c)
+
+running 2 tests
+test removing_dependency_changes_next_report ... ok
+test snapshot_preserves_propagation_direction ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/impact_http.rs (target/debug/build/testpilot/26a5e17bb3217b5a/out/impact_http-26a5e17bb3217b5a)
+
+running 4 tests
+test empty_workspace_has_guidance ... ok
+test rejects_empty_malformed_and_stale_selection ... ok
+test renders_transitive_impact ... ok
+test multiple_roots_and_cycles_preserve_selection ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/regression.rs (target/debug/build/testpilot/0278456cd97b0ead/out/regression-0278456cd97b0ead)
+
+running 2 tests
+test fresh_snapshot_reflects_status_and_link_changes ... ok
+test snapshot_combines_transitive_impact_and_test_links ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests/regression_http.rs (target/debug/build/testpilot/790f2c85fe05d3ec/out/regression_http-790f2c85fe05d3ec)
+
+running 4 tests
+test empty_workspace_has_guidance ... ok
+test rejects_empty_malformed_and_stale_selection ... ok
+test impact_handoff_preserves_multiple_roots_and_cycles ... ok
+test renders_ranked_tests_paths_and_gaps ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/relationships.rs (target/debug/build/testpilot/c6a110f2ad4852cb/out/relationships-c6a110f2ad4852cb)
+
+running 7 tests
+test rejects_duplicate_and_orphan_test_links ... ok
+test rejects_invalid_dependencies ... ok
+test permits_cycles_and_preserves_direction ... ok
+test deleting_test_cascades_only_its_links ... ok
+test links_many_to_many_and_unlinks_one_pair ... ok
+test upgrades_version_two_and_preserves_relationships_on_restart ... ok
+test deleting_requirement_cascades_only_its_relationships ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests/relationships_http.rs (target/debug/build/testpilot/7df6389ca5c49c6b/out/relationships_http-7df6389ca5c49c6b)
+
+running 4 tests
+test rejects_duplicate_self_and_missing_relationships ... ok
+test displays_and_removes_directed_dependencies ... ok
+test links_appear_in_both_management_views_and_can_be_removed ... ok
+test deletion_routes_cascade_after_confirmation ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/requirements.rs (target/debug/build/testpilot/aa52e3f5e91eecb5/out/requirements-aa52e3f5e91eecb5)
+
+running 6 tests
+test database_rejects_invalid_criticality ... ok
+test upgrades_foundation_database ... ok
+test migration_preserves_records_on_restart ... ok
+test duplicate_codes_do_not_change_existing_records ... ok
+test creates_edits_and_reopens ... ok
+test deletes_only_the_requested_record ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/requirements_http.rs (target/debug/build/testpilot/26c55b5e02bca08e/out/requirements_http-26c55b5e02bca08e)
+
+running 4 tests
+test escapes_user_supplied_html ... ok
+test rejects_duplicate_and_invalid_forms ... ok
+test confirms_before_deleting_and_handles_missing_records ... ok
+test lists_creates_and_edits_requirements ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/test_cases.rs (target/debug/build/testpilot/b28196e0906f5564/out/test_cases-b28196e0906f5564)
+
+running 6 tests
+test database_rejects_invalid_status ... ok
+test migration_preserves_cases_on_restart ... ok
+test duplicate_codes_do_not_change_existing_cases ... ok
+test deletes_only_the_requested_case ... ok
+test upgrades_version_one_without_losing_requirements ... ok
+test creates_edits_and_reopens ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/test_cases_http.rs (target/debug/build/testpilot/be6868af76c86ac7/out/test_cases_http-be6868af76c86ac7)
+
+running 4 tests
+test rejects_duplicate_and_invalid_cases ... ok
+test escapes_test_case_html ... ok
+test confirms_deletion_and_handles_missing_cases ... ok
+test lists_creates_and_updates_outcomes ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/workspace_http.rs (target/debug/build/testpilot/8b5e7608aede1f50/out/workspace_http-8b5e7608aede1f50)
+
+running 1 test
+test overview_uses_current_workspace_coverage_and_outcomes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+

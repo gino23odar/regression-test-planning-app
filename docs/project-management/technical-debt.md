@@ -19,20 +19,42 @@ considered missing functional requirements.
 ## Deployment
 
 The application includes a local container configuration and
-persistent SQLite storage. Public deployment requires access
-protection and HTTPS configuration.
+persistent SQLite storage. The Railway deployment uses HTTPS,
+shared demonstration credentials and request origin validation.
+The final hosted security and restart checks passed.
 
-Hosted access and transport security must be verified before
-the application is made publicly accessible.
+The hosted workspace uses one shared account and is not intended
+for multi-user production use. Availability depends on Railway
+and the available hosting allowance. I will monitor the service
+throughout the evaluation period.
 
 ## Quality evaluation
 
-Independent usability evaluation requires a representative
-first-time participant. Developer verification alone does not
-satisfy the usability acceptance criterion.
+The final automated checks passed: 112 Rust tests, static analysis,
+the release build, the specified performance benchmark and local
+and hosted restart comparisons. The Google Chrome and Firefox
+core browser scenarios also passed.
 
-Browser compatibility is documented according to the actual
-browsers and versions used during verification.
+Three representative QA engineers completed the regression planning
+and CSV export task in 58, 94 and 141 seconds. Two met the original
+120-second target. The junior participant exceeded the target by
+21 seconds, indicating an opportunity to investigate improvements
+to onboarding and discoverability. The small sample does not
+support general conclusions about all users. Confirmation of the
+first-time and unaided walkthrough conditions and consent remains
+necessary to close NFR-01 completely.
+
+The accessible-name inspection identified no unnamed controls in
+the sampled interface states. This is not an exhaustive accessibility
+audit. Browser compatibility is limited to the documented environments.
+The local performance benchmark does not measure concurrent-user
+capacity or hosted network latency.
+
+Further usability evaluation, broader accessibility testing and
+concurrent load testing would improve the quality assessment.
+The original acceptance targets remain unchanged.
+
+See the [final acceptance report](../testing/final-acceptance.md).
 
 ## Reproducibility
 
@@ -44,7 +66,16 @@ the reproducibility of the final release.
 
 ## Finalisation
 
-The remaining work includes incorporating development feedback,
-completing outstanding acceptance activities, preparing the
-hosted application, reviewing installation and usage instructions,
-and producing the final project submission.
+The development feedback corrections, hosted deployment and final
+verification activities have been addressed. The remaining first-use
+usability qualification is recorded in the
+[traceability matrix](../requirements/traceability.md).
+
+The remaining finalisation work consists of reviewing and completing
+the installation and user manuals, preparing the final project
+reflection and submission documents, checking the packaged source
+and deliverables, and publishing the final release. I will also
+verify continued access to the hosted demonstration before submission.
+
+The existing limitations are retained rather than extending the
+functional scope during the finalisation phase.
